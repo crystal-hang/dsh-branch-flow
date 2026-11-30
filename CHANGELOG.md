@@ -12,7 +12,7 @@ All notable changes are recorded here. This project follows [Semantic Versioning
 
 The composer now carries two chips. The existing one answers "where is the worktree" (a git fact). The new one answers "which branch is this conversation working on" (an intention), and it sits immediately to its left, so the row reads requirement · branch · model selector.
 
-- The chip starts as an empty neutral pill. Clicking it opens a compact picker: a search box and every local and remote branch, ordered by the conversation's own choice, then the current branch, then names that follow the naming convention, then recency. Hundreds of branches stay usable because the search field is right there.
+- The chip starts with a grey dot and a one-word placeholder; a chosen branch replaces the placeholder and turns the dot brand-coloured. Clicking it opens a compact picker: a search box plus the panel's own two groups — local branches open, remote-only ones collapsed — each ordered by the conversation's own choice, then the current branch, then names that follow the naming convention, then recency. Hundreds of branches stay usable because the search field is right there.
 - Picking a branch performs no git operation — it records the conversation's target branch and nothing else. The picker says so in one line.
 - Creating a branch in the panel fills the chip automatically: a branch created from this conversation is, by definition, the branch it is about.
 - The choice is stored per workspace **and** per conversation (`localStorage`), so two conversations on the same checkout keep their own branches and a reload does not lose the choice. Storage refusal degrades to per-page memory rather than failing.

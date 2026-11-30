@@ -576,18 +576,18 @@ window.__ModuleLoader__.load({
       '.bf-chip-badge.is-error{background:var(--dsw-alias-state-error-primary);color:#fff}',
       '.bf-chip-track{flex:none;font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
       // ── Requirement chip (left of the branch chip) ──────────────────
-      // Same visual language as the branch chip beside it: same pill geometry,
-      // same tokens, same hover and focus ring — one row must read as one
-      // family. The two differ only in what they carry: this one shows the
-      // conversation's branch name, and a set value additionally takes a brand
-      // hairline so "chosen" is legible without a second colour.
+      // One family with the branch chip: same geometry, same tokens, same hover,
+      // same focus ring — and no visible edge at rest. The only difference is the
+      // leading indicator: a state dot in the same glow language as the branch
+      // chip's, grey while nothing is chosen and brand-coloured once it is.
       '.bf-need{display:inline-flex;align-items:center;gap:6px;height:28px;min-width:0;flex:0 1 auto;max-width:min(38vw,340px);padding:0 9px;margin:0 2px 0 0;border:1px solid transparent;border-radius:999px;background:var(--dsw-alias-state-business-tertiary,var(--dsw-alias-bg-layer-2));color:var(--dsw-alias-label-secondary);font-size:12px;line-height:20px;font-family:inherit;cursor:pointer;white-space:nowrap;box-sizing:border-box;transition:background .16s ease,box-shadow .16s ease,border-color .16s ease,transform .16s ease}',
       '.bf-need:hover{background:color-mix(in srgb,var(--dsw-alias-state-business-tertiary,var(--dsw-alias-bg-layer-2)) 72%,var(--dsw-alias-brand-primary));border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 26%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px color-mix(in srgb,var(--dsw-alias-brand-primary) 14%,transparent);color:var(--dsw-alias-label-primary)}',
       '.bf-need:active{transform:translateY(.5px)}',
       '.bf-need:focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-alias-brand-primary);outline-offset:2px}',
-      '.bf-need.is-set{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 24%,transparent)}',
-      '.bf-need-icon{flex:none;font-size:11px;line-height:1;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
-      '.bf-need.is-set .bf-need-icon{color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary))}',
+      // The dot keeps the branch chip's soft halo: a solid core plus a 2.5px ring
+      // of the same colour at low alpha. Grey until chosen, brand once it is.
+      '.bf-need-dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary));box-shadow:0 0 0 2.5px color-mix(in srgb,var(--dsw-alias-label-secondary) 16%,transparent);transition:background .16s ease,box-shadow .16s ease}',
+      '.bf-need.is-set .bf-need-dot{background:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));box-shadow:0 0 0 2.5px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 18%,transparent)}',
       '.bf-need-label{flex:none;font-size:12px;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
       '.bf-need-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-primary);font-weight:600;letter-spacing:.005em}',
       // ── Layout helpers ──────────────────────────────────────────────
@@ -719,10 +719,14 @@ window.__ModuleLoader__.load({
       '.bf-picker-title{font-size:15px;font-weight:650;color:var(--dsw-alias-label-primary);letter-spacing:.01em;flex:none}',
       '.bf-picker-body{display:flex;flex-direction:column;gap:10px;padding:14px 16px;min-height:0;overflow:hidden}',
       '.bf-picker-list{display:flex;flex-direction:column;gap:1px;min-height:0;max-height:min(46vh,340px);overflow:auto;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:4px;background:var(--dsw-alias-bg-layer-2)}',
-      '.bf-picker-item{display:flex;align-items:center;gap:8px;padding:6px 9px;border:none;border-radius:8px;background:none;color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12px;line-height:20px;text-align:left;cursor:pointer;transition:background .12s ease}',
-      '.bf-picker-item:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,transparent)}',
+      // Rows copy the panel's branch rows exactly: same inherited UI font, same
+      // 12px/600 name. A monospace stack at a fractional size (the first cut used
+      // `ui-monospace` at 11.5px) falls back to a hinted bitmap face on Windows
+      // and renders visibly blurrier than the rest of the panel.
+      '.bf-picker-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border:none;border-radius:8px;background:none;color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12px;line-height:20px;text-align:left;cursor:pointer;transition:background .12s ease}',
+      '.bf-picker-item:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent)}',
       '.bf-picker-item.is-active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,transparent)}',
-      '.bf-picker-item .name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}',
+      '.bf-picker-item .name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}',
       '.bf-picker-item .meta{flex:none;margin-left:auto;color:var(--dsw-alias-label-secondary);font-size:11px}',
       '.bf-picker-foot{display:flex;align-items:center;gap:8px;padding:0 16px 14px;min-width:0}',
       // Respect a reduced-motion preference: the lift and rise are decoration.
@@ -962,35 +966,25 @@ window.__ModuleLoader__.load({
 
     //#region branch list for the picker
     /**
-     * Turn a `view` snapshot into the picker's candidate rows.
+     * Turn a `view` snapshot into the picker's candidate rows, split the same way
+     * the panel splits them: local branches first, remote-only ones second.
      *
-     * Order is what makes a 400-branch list usable: the branch this conversation
-     * already points at, then the current branch, then names that follow the
-     * naming convention (they are the ones a requirement branch is supposed to
-     * look like), then everything else by recency. Remote-only branches are
-     * included because a colleague's branch is a perfectly good requirement
-     * branch — and picking one does not create anything locally.
+     * The two groups answer different questions — a local branch is something you
+     * can work on right now, a remote-only one is a colleague's branch you have
+     * not created yet — so they are kept apart instead of merged into one list
+     * with a tag. Within a group, order is what makes a 400-branch list usable:
+     * the branch this conversation already points at, then the current branch,
+     * then names that follow the naming convention (they are the ones a
+     * requirement branch is supposed to look like), then recency.
      *
      * @param {any} view - a `/branch-flow/view` payload.
      * @param {{ requirement?: string, ruleOk?: (name: string) => boolean }} [options]
-     * @returns {{ name: string, current: boolean, remoteOnly: boolean, updated: string }[]}
+     * @returns {{ local: any[], remote: any[] }}
      */
     function pickerCandidates(view, options = {}) {
-      if (!view) return []
+      if (!view) return { local: [], remote: [] }
       const requirement = options.requirement || ''
       const ruleOk = options.ruleOk || function () { return false }
-      const rows = []
-      const seen = new Set()
-      for (const item of view.branches || []) {
-        if (seen.has(item.name)) continue
-        seen.add(item.name)
-        rows.push({ name: item.name, current: item.current === true, remoteOnly: false, updated: item.updated || '' })
-      }
-      for (const item of view.remoteBranches || []) {
-        if (seen.has(item.name)) continue
-        seen.add(item.name)
-        rows.push({ name: item.name, current: false, remoteOnly: true, updated: item.updated || '' })
-      }
       const rank = row => {
         if (requirement !== '' && row.name === requirement) return 0
         if (row.current) return 1
@@ -999,8 +993,25 @@ window.__ModuleLoader__.load({
       }
       // `Array.prototype.sort` is stable, so equal ranks keep the recency order
       // the host already sorted by (`for-each-ref --sort=-committerdate`).
-      rows.sort(function (a, b) { return rank(a) - rank(b) })
-      return rows
+      const order = rows => {
+        rows.sort(function (a, b) { return rank(a) - rank(b) })
+        return rows
+      }
+      const local = []
+      const localNames = new Set()
+      for (const item of view.branches || []) {
+        if (localNames.has(item.name)) continue
+        localNames.add(item.name)
+        local.push({ name: item.name, current: item.current === true, updated: item.updated || '' })
+      }
+      const remote = []
+      for (const item of view.remoteBranches || []) {
+        // A remote-tracking ref that already has a local branch is the same
+        // branch twice; the local row is the actionable one.
+        if (localNames.has(item.name)) continue
+        remote.push({ name: item.name, current: false, updated: item.updated || '' })
+      }
+      return { local: order(local), remote: order(remote) }
     }
     //#endregion
 
@@ -1202,9 +1213,13 @@ window.__ModuleLoader__.load({
           : t('need.chipUnset'),
         'aria-expanded': picking ? 'true' : 'false',
       },
-        h('span', { className: 'bf-need-icon' }, requirementShown ? '◎' : '◇'),
-        h('span', { className: 'bf-need-label' }, t('need.label')),
-        requirementShown ? h('span', { className: 'bf-need-name' }, requirement) : null,
+        h('span', { className: 'bf-need-dot' }),
+        // The label is a placeholder, not a caption: it only explains the chip
+        // while the chip is empty. Once a branch is chosen the pill carries the
+        // name alone, which is what makes the row read as two branch chips.
+        requirementShown
+          ? h('span', { className: 'bf-need-name' }, requirement)
+          : h('span', { className: 'bf-need-label' }, t('need.label')),
       )
 
       // Two chips, one row: the requirement (intention) then the branch (fact).
@@ -1257,6 +1272,11 @@ window.__ModuleLoader__.load({
       // component and nothing else, and the list is derived from the same
       // snapshot without another read.
       const [query, setQuery] = useState('')
+      // Same collapse defaults as the panel: local branches are what you work
+      // on, so they start open; the remote group is usually the long one and
+      // starts collapsed.
+      const [showLocal, setShowLocal] = useState(true)
+      const [showRemote, setShowRemote] = useState(false)
 
       useEffect(function () {
         if (!open) return undefined
@@ -1276,15 +1296,17 @@ window.__ModuleLoader__.load({
       // the query or the snapshot actually differs. It sits above the early
       // return so every hook runs on every render.
       const needle = query.trim().toLowerCase()
-      const rows = useMemo(function () {
-        if (!open) return []
-        const all = pickerCandidates(view, {
+      const groups = useMemo(function () {
+        if (!open) return { local: [], remote: [] }
+        const split = pickerCandidates(view, {
           requirement: requirement,
           ruleOk: function (name) { return validateBranchName(name, { allowEnvBranches: true }).ok },
         })
-        if (needle === '') return all
-        return all.filter(function (row) { return row.name.toLowerCase().includes(needle) })
+        if (needle === '') return split
+        const match = row => row.name.toLowerCase().includes(needle)
+        return { local: split.local.filter(match), remote: split.remote.filter(match) }
       }, [open, view, requirement, needle])
+      const empty = groups.local.length === 0 && groups.remote.length === 0
 
       if (!open) return null
 
@@ -1292,6 +1314,22 @@ window.__ModuleLoader__.load({
       const choose = function (name) {
         if (requirementBridge.adopt !== null) requirementBridge.adopt(name)
         store.set({ picking: false })
+      }
+
+      /** One branch row; `remoteOnly` only decides which tag it earns. */
+      const rowNode = function (row, remoteOnly) {
+        return h('button', {
+          key: (remoteOnly ? 'r:' : 'l:') + row.name,
+          type: 'button',
+          className: 'bf-picker-item' + (row.name === requirement ? ' is-active' : ''),
+          onClick: function () { choose(row.name) },
+          title: row.name,
+        },
+          h('span', { className: 'name' }, row.name),
+          row.current ? h('span', { className: 'bf-tag' }, t('panel.branch.current')) : null,
+          remoteOnly ? h('span', { className: 'bf-tag' }, t('need.remoteOnly')) : null,
+          h('span', { className: 'meta' }, row.updated),
+        )
       }
 
       return h(React.Fragment, null,
@@ -1345,22 +1383,48 @@ window.__ModuleLoader__.load({
                   }, '✕')
                 : null,
             ),
-            h('div', { className: 'bf-picker-list' }, rows.length === 0
+            // Two groups, exactly like the panel's own branch list: local
+            // branches are the ones you can work on now, remote-only ones are a
+            // colleague's branches you have not created locally yet. Collapsed
+            // group still shows its count, so a search hit inside it is visible.
+            h('div', { className: 'bf-picker-list' }, empty
               ? h('div', { className: 'bf-hint' }, query !== '' ? t('panel.branch.noMatch') : t('panel.branch.empty'))
-              : rows.map(function (row) {
-                  return h('button', {
-                    key: row.name,
-                    type: 'button',
-                    className: 'bf-picker-item' + (row.name === requirement ? ' is-active' : ''),
-                    onClick: function () { choose(row.name) },
-                    title: row.name,
-                  },
-                    h('span', { className: 'name' }, row.name),
-                    row.current ? h('span', { className: 'bf-tag' }, t('panel.branch.current')) : null,
-                    row.remoteOnly ? h('span', { className: 'bf-tag' }, t('need.remoteOnly')) : null,
-                    h('span', { className: 'meta' }, row.updated),
-                  )
-                })),
+              : [
+                  h('div', { key: 'local', className: 'bf-group' },
+                    h('button', {
+                      type: 'button',
+                      className: 'bf-group-head',
+                      onClick: function () { setShowLocal(function (value) { return !value }) },
+                      'aria-expanded': showLocal ? 'true' : 'false',
+                    },
+                      h('span', { className: 'bf-group-caret' + (showLocal ? ' is-open' : '') }, '▸'),
+                      h('span', { className: 'bf-group-name' }, t('panel.branch.groupLocal')),
+                      h('span', { className: 'bf-group-count' }, groups.local.length),
+                    ),
+                    showLocal
+                      ? h('div', { className: 'bf-list' }, groups.local.length === 0
+                          ? h('div', { className: 'bf-hint' }, t('panel.branch.empty'))
+                          : groups.local.map(row => rowNode(row, false)))
+                      : null,
+                  ),
+                  h('div', { key: 'remote', className: 'bf-group' },
+                    h('button', {
+                      type: 'button',
+                      className: 'bf-group-head',
+                      onClick: function () { setShowRemote(function (value) { return !value }) },
+                      'aria-expanded': showRemote ? 'true' : 'false',
+                    },
+                      h('span', { className: 'bf-group-caret' + (showRemote ? ' is-open' : '') }, '▸'),
+                      h('span', { className: 'bf-group-name' }, t('panel.branch.groupRemote')),
+                      h('span', { className: 'bf-group-count' }, groups.remote.length),
+                    ),
+                    showRemote
+                      ? h('div', { className: 'bf-list' }, groups.remote.length === 0
+                          ? h('div', { className: 'bf-hint' }, t('panel.branch.remoteEmpty'))
+                          : groups.remote.map(row => rowNode(row, true)))
+                      : null,
+                  ),
+                ]),
           ),
           h('div', { className: 'bf-picker-foot' },
             h('span', { className: 'bf-hint' }, t('need.footnote')),

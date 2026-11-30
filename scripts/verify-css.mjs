@@ -75,6 +75,35 @@ check('no leftover dock strip rule', !rules.some(rule => rule.startsWith('.bf-do
 check('no leftover bar rule', !rules.some(rule => rule.startsWith('.bf-bar{')))
 check('panel rules survive the move', rules.some(rule => rule.startsWith('.bf-panel{')))
 
+// ------------------------------------------------- requirement chip
+// It sits in the same row as the branch chip, so it must not look like a second
+// control: identical pill, identical hover, and NO visible edge at rest — a
+// permanent border is what made it read as a boxed button while its neighbour
+// reads as a calm capsule.
+const need = rules.find(rule => rule.startsWith('.bf-need{')) ?? ''
+check('requirement chip mirrors the branch pill', (() => {
+  const pick = text => ['height:28px', 'border-radius:999px', 'padding:0 9px', 'font-size:12px', 'line-height:20px']
+    .every(token => text.includes(token))
+  return pick(need) && pick(chip)
+})(), need)
+check('requirement chip has no resting edge', need.includes('border:1px solid transparent'), need)
+check('requirement chip has no conditional edge on set', !rules.some(rule => rule.startsWith('.bf-need.is-set{')), rules.find(rule => rule.startsWith('.bf-need.is-set{')) ?? '')
+check('requirement chip shares the branch chip surface', need.includes('var(--dsw-alias-state-business-tertiary'))
+check('requirement hover matches the branch hover', (() => {
+  const hover = rules.find(rule => rule.startsWith('.bf-need:hover')) ?? ''
+  return hover.includes('color-mix(') && hover.includes('box-shadow') && hover.includes('var(--dsw-alias-brand-primary)')
+})(), rules.find(rule => rule.startsWith('.bf-need:hover')) ?? '')
+check('requirement chip has the same focus ring', rules.some(rule => rule.startsWith('.bf-need:focus-visible') && rule.includes('outline')))
+// Its indicator carries the branch chip's halo rather than a glyph: a solid core
+// plus a 2.5px ring of the same colour at low alpha.
+const needDot = rules.find(rule => rule.startsWith('.bf-need-dot{')) ?? ''
+check('requirement dot has a soft halo', needDot.includes('box-shadow:0 0 0 2.5px'), needDot)
+check('requirement dot glows brand once set', (() => {
+  const set = rules.find(rule => rule.startsWith('.bf-need.is-set .bf-need-dot{')) ?? ''
+  return set.includes('state-business-primary') && set.includes('box-shadow:0 0 0 2.5px')
+})(), rules.find(rule => rule.startsWith('.bf-need.is-set .bf-need-dot{')) ?? '')
+check('requirement dot is not a glyph', !block.includes('bf-need-icon'))
+
 // ---------------------------------------------------------------- buttons
 const button = rules.find(rule => rule.startsWith('.bf-btn{')) ?? ''
 const primary = rules.find(rule => rule.startsWith('.bf-btn.primary{')) ?? ''
@@ -143,6 +172,27 @@ check('search focus grows a ring, not a border', rules.some(rule => rule.startsW
 check('notices tint by state', rules.some(rule => rule.startsWith('.bf-notice.ok') && rule.includes('color-mix(')))
 check('panel sheet rises into place', block.includes('@keyframes bf-rise'))
 check('panel respects reduced motion', block.includes('prefers-reduced-motion'))
+
+// The picker is a sibling of the panel and must not invent a second look: one
+// sheet, one backdrop, one row grammar. A monospace stack at a fractional size
+// is what made its list read as blurry next to the panel's branch rows.
+const pickerSheet = rules.find(rule => rule.startsWith('.bf-picker{')) ?? ''
+const pickerItem = rules.find(rule => rule.startsWith('.bf-picker-item{')) ?? ''
+const pickerName = rules.find(rule => rule.startsWith('.bf-picker-item .name{')) ?? ''
+check('picker sheet matches the panel sheet', pickerSheet.includes('border-radius:20px') && pickerSheet.includes('var(--dsw-alias-bg-overlay)'), pickerSheet)
+check('picker uses the panel z-layer', pickerSheet.includes('z-index:61'), pickerSheet)
+check('picker is not a second backdrop species', !rules.some(rule => rule.startsWith('.bf-picker-backdrop{')))
+const panelItem = rules.find(rule => rule.startsWith('.bf-item{')) ?? ''
+check('picker rows inherit the panel row font', pickerItem.includes('font-family:inherit') && pickerItem.includes('font-size:12px'), pickerItem)
+check('picker rows use the panel row metrics', /padding:5px 8px/.test(pickerItem) && /line-height:20px/.test(pickerItem), pickerItem)
+check('picker row names are not monospace', !pickerName.includes('monospace'), pickerName)
+check('picker row names match the panel name weight', pickerName.includes('font-weight:600'), pickerName)
+// Fractions of a pixel get snapped by the platform and read as soft text, which
+// is exactly what made the picker list look blurry next to the panel. Sizes in
+// the sheet are whole pixels only; the legacy 11.5px route pill is the one
+// pre-existing exception and is called out so a new one cannot slip in...
+const fractional = block.match(/font-size:\d+\.\d+px/g) ?? []
+check('no new fractional font sizes', fractional.every(size => size === 'font-size:11.5px'), fractional.join(','))
 
 console.log(failures === 0 ? '\nALL CSS CHECKS PASSED' : `\n${failures} CSS CHECK(S) FAILED`)
 process.exit(failures === 0 ? 0 : 1)

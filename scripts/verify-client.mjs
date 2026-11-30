@@ -536,6 +536,8 @@ check('requirement chip sits before the branch chip', (() => {
 })(), 'requirement chip must precede the branch chip')
 check('requirement chip starts unset', !JSON.stringify(needChip).includes('is-set'), JSON.stringify(needChip).slice(0, 160))
 check('requirement chip invites a pick when unset', JSON.stringify(needChip).includes('need.chipUnset'), JSON.stringify(needChip).slice(0, 200))
+check('requirement chip labels itself only while unset', JSON.stringify(needChip).includes('need.label'), JSON.stringify(needChip).slice(0, 200))
+check('requirement chip is all text, no glyph', !JSON.stringify(needChip).includes('bf-need-icon'))
 check('requirement chip carries no branch name while unset', !JSON.stringify(needChip).includes('feature/user-login'))
 
 // Clicking it opens the picker overlay, which lists both local and remote
@@ -549,7 +551,26 @@ check('requirement chip opens a picker', pickerElement !== null && pickerElement
 const pickerText = JSON.stringify(pickerElement)
 check('picker offers a search field', pickerText.includes('need.search'), pickerText.slice(0, 220))
 check('picker lists local branches', pickerText.includes('stage') && pickerText.includes('production6'))
-check('picker lists remote-only branches', pickerText.includes('feature/colleague-new'), pickerText.slice(0, 260))
+// The list is split exactly like the panel's: local group open, remote group
+// collapsed until asked for. Expand it the way a user would before asserting.
+const expandRemote = (() => {
+  let found = null
+  const walk = node => {
+    if (found !== null || node === null || typeof node !== 'object') return
+    if (Array.isArray(node)) { for (const child of node) walk(child); return }
+    const props = node.props ?? {}
+    if (props.className === 'bf-group-head' && JSON.stringify(props.children ?? '').includes('panel.branch.groupRemote')) found = props
+    walk(props.children)
+  }
+  walk(pickerElement)
+  return found
+})()
+check('picker splits local and remote groups', JSON.stringify(pickerElement).includes('panel.branch.groupLocal') && JSON.stringify(pickerElement).includes('panel.branch.groupRemote'), pickerText.slice(0, 300))
+check('picker remote group starts collapsed', !pickerText.includes('feature/colleague-new'), pickerText.slice(0, 300))
+expandRemote?.onClick?.({})
+const expandedPicker = await render(picker, { t: (key, vars) => key }, 'picker')
+const expandedText = JSON.stringify(expandedPicker)
+check('picker lists remote-only branches once expanded', expandedText.includes('feature/colleague-new'), expandedText.slice(0, 300))
 check('picker explains it does not switch branches', pickerText.includes('need.footnote'), pickerText.slice(0, 260))
 
 // Choosing a row stores it and closes the picker.
@@ -579,6 +600,9 @@ const restoredBar = await render(bar, barProps, 'bar-restored')
 const restoredChip = findByPart(restoredBar, 'requirement')[0]
 check('stored requirement is restored on mount', JSON.stringify(restoredChip).includes('feature/user-login'), JSON.stringify(restoredChip).slice(0, 200))
 check('a set chip is styled apart from an unset one', JSON.stringify(restoredChip).includes('is-set'))
+// The "need" caption is a placeholder for the empty state only: once a branch is
+// chosen the pill shows the name and nothing else.
+check('a set chip drops the placeholder label', !JSON.stringify(restoredChip).includes('need.label'), JSON.stringify(restoredChip).slice(0, 200))
 
 function countItems(element) {
   let n = 0
@@ -594,9 +618,12 @@ function countItems(element) {
 }
 
 // Once a branch is set, the picker offers a way back to "no requirement".
+// Only one chip is mounted on a real page; earlier scenarios are unmounted here
+// so their publish effects cannot answer for the current one.
+for (const key of [...components.keys()]) unmountComponent(key)
 const restoredChipEl = findByPart(restoredBar, 'requirement')[0]
 restoredChipEl?.props?.onClick?.({})
-const clearBar = await render(bar, barProps, 'bar-clear')
+const clearBar = await render(bar, barProps, 'bar')
 const clearPicker = await render(picker, { t: (key, vars) => key }, 'picker')
 check('picker offers a way to clear the choice', JSON.stringify(clearPicker ?? {}).includes('need.clear'))
 
@@ -616,24 +643,19 @@ const queryInput = (() => {
   return found
 })()
 check('picker search input is controlled', typeof queryInput?.onChange === 'function')
-queryInput?.onChange?.({ target: { value: 'colleague' } })
+// The open list holds two local branches; a query that matches one of them must
+// leave exactly that row.
+const beforeRows = countItems(clearPicker)
+queryInput?.onChange?.({ target: { value: 'login' } })
 // The query is local to the dialog now, so a keystroke re-renders only it.
 const filteredPicker = await render(picker, { t: (key, vars) => key }, 'picker')
 const filteredText = JSON.stringify(filteredPicker)
-check('typing filters the list to the match', filteredText.includes('feature/colleague-new'), filteredText.slice(0, 260))
-// Exactly one row survives: the search is a real filter, not a highlight.
-const filteredRows = (() => {
-  let count = 0
-  const walk = node => {
-    if (node === null || typeof node !== 'object') return
-    if (Array.isArray(node)) { for (const child of node) walk(child); return }
-    if ((node.props ?? {}).className === 'bf-picker-item') count += 1
-    walk((node.props ?? {}).children)
-  }
-  walk(filteredPicker)
-  return count
-})()
-check('typing hides the non-matching rows', filteredRows === 1, String(filteredRows))
+check('typing narrows the list to the match', beforeRows > 1 && filteredText.includes('feature/user-login'), `${beforeRows} -> ${filteredText.slice(0, 200)}`)
+check('typing hides the non-matching rows', countItems(filteredPicker) === 1, String(countItems(filteredPicker)))
+// A query that matches nothing says so instead of showing an empty box.
+queryInput?.onChange?.({ target: { value: 'zzz-no-such-branch' } })
+const missPicker = await render(picker, { t: (key, vars) => key }, 'picker')
+check('a query with no match explains itself', JSON.stringify(missPicker).includes('panel.branch.noMatch'), JSON.stringify(missPicker).slice(0, 300))
 
 // Another conversation on the same checkout keeps its own value.
 windowStub.localStorage.store.clear()
