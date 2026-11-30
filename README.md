@@ -32,7 +32,7 @@ This is a DSH profile bundle. Replace `<profile>` below with your profile name (
 
 ```sh
 # 1) From GitHub (recommended, version-pinnable)
-dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.2.0
+dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.3.0
 
 # 2) From GitHub, latest main
 dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow
@@ -46,15 +46,15 @@ dsh plugin --profile <profile> add dsh-branch-flow
 
 You can also hand the whole directory to `plugin_manager`'s `install_bundle` (pass the absolute path as `target`).
 
-> Installing with a tag such as `#v0.2.0` makes `npm install` check out that tag's commit, so the version is reproducible. Omitting the tag follows the latest commit on `main`, which suits tracking development.
+> Installing with a tag such as `#v0.3.0` makes `npm install` check out that tag's commit, so the version is reproducible. Omitting the tag follows the latest commit on `main`, which suits tracking development.
 
 **Reload the page** after installing. The chip appears inside the composer, immediately left of the model selector.
 
 ### Version
 
-The current version is `0.2.0`, also in the `version` field of [`package.json`](package.json) and in [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases). To upgrade, replace the tag above with the new version number.
+The current version is `0.3.0`, also in the `version` field of [`package.json`](package.json) and in [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases). To upgrade, replace the tag above with the new version number.
 
-See [`CHANGELOG.md`](CHANGELOG.md) for what changed in each release. 0.2.0 fixed the panel getting slower over time: every git call went through the host's subprocess sandbox, which costs a fixed ~1.3 s per call, so a refresh took 6.7 s and concurrent requests queued up. It now calls `git` directly and matches the polling loop to it.
+See [`CHANGELOG.md`](CHANGELOG.md) for what changed in each release. 0.3.0 added the requirement chip — the branch this conversation is about, chosen from a searchable list beside the branch chip. 0.2.0 fixed the panel getting slower over time: every git call went through the host's subprocess sandbox, which costs a fixed ~1.3 s per call, so a refresh took 6.7 s and concurrent requests queued up; it now calls `git` directly.
 
 ### Requirements
 
@@ -65,6 +65,9 @@ See [`CHANGELOG.md`](CHANGELOG.md) for what changed in each release. 0.2.0 fixed
 ## Interface
 
 - **Status chip** (inside the composer, immediately left of the model selector): branch name + status dot (green = clean, yellow = changes, red = conflicts) + change count + `↑`/`↓` ahead/behind. Click it to open the panel. The row above the composer stays free.
+- **Requirement chip** (immediately left of the status chip): which branch *this conversation* is about. Unset it is a quiet neutral capsule, set it takes the brand tint and shows the name — same pill geometry, colour and hover as the branch chip beside it. Clicking it opens a small picker — search box plus every local and remote branch, ordered by what this conversation already points at, then the current branch, then names that follow the convention, then recency. Picking one does not check anything out: it records the conversation's target branch only.
+  - It fills itself when a branch is created from the panel, and it can be cleared back to unset.
+  - The value is stored per workspace **and** per conversation, so two conversations on the same checkout keep their own branches, and it survives a reload.
 - **Panel**: commit changes → push branch → merge into a target branch (headings carry no numbering), plus the branch list and branch creation. Every action is button-driven; the plugin registers no model-facing tools.
 - **The branch list has two collapsible groups**:
   - **Local branches** (expanded by default): switch / delete.
@@ -75,7 +78,7 @@ See [`CHANGELOG.md`](CHANGELOG.md) for what changed in each release. 0.2.0 fixed
 - Each branch row shows only the **branch name + tags + relative time** (no commit hash).
 - **Commit changes lists only files already tracked by Git** (modified / added / deleted / renamed). Untracked files are hidden by default — a real workspace accumulates `AGENTS.md`, `__pycache__/*.pyc`, and build output that never entered Git. The card's top-right corner shows "N files not in Git"; click it to expand when you do want to commit a new file.
 
-The chip mounts at `conversation.input.right`, which the host renders before `conversation.input.model`, so it sits left of the model selector at the same row's button height (28px).
+The chip mounts at `conversation.input.right`, which the host renders before `conversation.input.model`, so it sits left of the model selector at the same row's button height (28px). The requirement chip takes the slot just before it, so the row reads: requirement · branch · model selector.
 
 The chip width **adapts to its content** (`flex: 0 1 auto`, no fixed width), capped at `min(45vw, 420px)` — 420px fits the 50-character branch names the rules allow, and 45vw keeps it inside narrow windows. It truncates only when it genuinely does not fit, and hovering reveals the full branch name.
 
@@ -89,6 +92,7 @@ Controls share one grammar: **pill geometry + tinted brand fill + deeper fill on
 - **Primary buttons** (commit / one-click / merge / create): the only saturated surface — a vertical brand gradient, transparent border, and brand-tinted shadow; hover deepens it and widens the glow.
 - **Danger buttons** (delete / abort merge): a faint red stroke and fill that intensify only on hover — they perform destructive actions and should not compete for attention at rest.
 - **Status chip**: a pill with a brand-tinted fill; the status dot is green/yellow/red with a matching soft glow.
+- **Requirement chip**: the same pill as the status chip — same height, radius, hover and focus ring. It differs only in weight: neutral and quiet while unset, brand-tinted once set, with a small glyph marking the state.
 - **Inputs / selects / search fields (iOS style)**: native chrome removed (`appearance:none`), replaced with a **filled, borderless** surface — neutral fill at 6%, 10px radius, subtle inner shadow. On focus the fill becomes solid and a 4px translucent brand ring grows outward instead of a thicker border. Selects use a CSS-drawn chevron (native arrow removed) with 30px of reserved space.
 - **Panel / cards**: the panel has a 20px radius, deep shadow, and inner stroke; cards use a 16px radius with no hard border, layered by a neutral fill at 3% and a 1px inner stroke.
 - **Notices**: success / warning / error each carry their own tinted fill and stroke.

@@ -27,21 +27,42 @@ const check = (label, condition, detail) => {
 let hookIndex = 0
 let hookState = []
 let pendingEffects = []
+const components = new Map()
+let mountedCleanups = []
 let dirty = false
 function resetHooks() {
   hookIndex = 0
 }
 
+/**
+ * Unmount the previously rendered component.
+ *
+ * Two registrations (the chip and the overlay) subscribe to the same store, and
+ * a test that renders them in turn would otherwise leave the earlier one's
+ * subscriptions alive: they keep firing into the shared hook array and write
+ * values belonging to a component that is no longer on screen. The real
+ * renderer runs effect cleanups on unmount, so the harness must too.
+ */
+function unmountComponent(key) {
+  const mounted = components.get(key)
+  if (mounted === undefined) return
+  components.delete(key)
+  for (const cleanup of mounted.cleanups) {
+    if (typeof cleanup === 'function') cleanup()
+  }
+}
+
 function useState(initial) {
+  const owner = hookState
   const index = hookIndex++
-  if (!(index in hookState)) hookState[index] = typeof initial === 'function' ? initial() : initial
+  if (!(index in owner)) owner[index] = typeof initial === 'function' ? initial() : initial
   const set = (next) => {
-    const value = typeof next === 'function' ? next(hookState[index]) : next
-    if (Object.is(value, hookState[index])) return
-    hookState[index] = value
+    const value = typeof next === 'function' ? next(owner[index]) : next
+    if (Object.is(value, owner[index])) return
+    owner[index] = value
     dirty = true
   }
-  return [hookState[index], set]
+  return [owner[index], set]
 }
 
 function useRef(initial) {
@@ -91,7 +112,25 @@ const React = { createElement: h, Fragment: 'Fragment', useState, useRef, useMem
 async function render(fn, props, label) {
   // Hooks belong to one mounted component: a fresh slot array per render keeps
   // two different components from sharing indices.
-  hookState = []
+  // Each label is one mounted component. Re-rendering it replaces its effects;
+  // rendering a DIFFERENT label leaves the other one mounted, which is what a
+  // page with the chip and the overlay on screen at once actually does.
+  const key = label === undefined ? '__default' : String(label)
+  let mounted = components.get(key)
+  if (mounted === undefined) {
+    mounted = { state: [], cleanups: [] }
+    components.set(key, mounted)
+  } else {
+    // Re-render: drop the previous effects, keep the state, which is what React
+    // does when a component stays mounted and only its props or state changed.
+    const previous = mounted.cleanups
+    mounted.cleanups = []
+    for (const cleanup of previous) {
+      if (typeof cleanup === 'function') cleanup()
+    }
+  }
+  hookState = mounted.state
+  mountedCleanups = mounted.cleanups
   resetHooks()
   let element
   for (let pass = 0; pass < 12; pass += 1) {
@@ -102,8 +141,10 @@ async function render(fn, props, label) {
     const effects = pendingEffects
     pendingEffects = []
     for (const effect of effects) {
+      if (typeof effect.cleanup === 'function') effect.cleanup()
       const cleanup = effect.fn()
       effect.cleanup = cleanup
+      mountedCleanups.push(cleanup)
     }
     await new Promise(resolve => setTimeout(resolve, 0))
     await new Promise(resolve => setTimeout(resolve, 0))
@@ -215,6 +256,10 @@ check('registers the frame overlay panel', registrations.some(item => item.slot 
 
 const bar = registrations.find(item => item.id === 'branch-flow').component
 const panel = registrations.find(item => item.id === 'branch-flow-panel').component
+// The requirement picker is its own frame overlay: the composer is a docked,
+// transformed container, so a fixed-position child would centre on the dock.
+const picker = registrations.find(item => item.id === 'branch-flow-requirement')?.component
+check('registers the requirement picker as a frame overlay', picker !== undefined)
 //#endregion
 
 //#region fixtures
@@ -280,7 +325,9 @@ check('chip is not a full-width dock bar', !styleText.includes('.bf-dock{') && !
 check('chip keeps a state dot', styleText.includes('.bf-chip-dot'))
 check('chip marks conflicts with the error colour', styleText.includes('.bf-chip-badge.is-error'))
 
-// The panel is store-driven: click the bar's main action to open it.
+// The panel is store-driven: click the bar's main action to open it. The tool
+// row now carries two chips (requirement, then branch), so the walker has to
+// name the one it means instead of taking the first onClick it meets.
 function findHandler(element, predicate) {
   if (element === null || typeof element !== 'object') return null
   if (Array.isArray(element)) {
@@ -297,6 +344,20 @@ function findHandler(element, predicate) {
   return findHandler(props.children, predicate)
 }
 
+/** Every element in the tree with the given `data-dsh-part`, in render order. */
+function findByPart(element, part) {
+  const out = []
+  const walk = node => {
+    if (node === null || typeof node !== 'object') return
+    if (Array.isArray(node)) { for (const child of node) walk(child); return }
+    const props = node.props ?? {}
+    if (props['data-dsh-part'] === part) out.push(node)
+    walk(props.children)
+  }
+  walk(element)
+  return out
+}
+
 /** Collect the text of every <style> element in a rendered tree. */
 function findStyleText(element) {
   if (element === null || typeof element !== 'object') return ''
@@ -309,7 +370,15 @@ function findStyleText(element) {
   return findStyleText(props.children)
 }
 
-const openHandler = findHandler(barElement, key => key === 'onClick')
+// Two chips share the tool row: the requirement chip (this conversation's
+// branch) sits before the branch chip (what the worktree is on). Addressing
+// them by `data-dsh-part` keeps the assertions honest about which is which.
+const chipElements = findByPart(barElement, 'chip')
+check('branch chip is addressable by part', chipElements.length === 1, String(chipElements.length))
+const needElements = findByPart(barElement, 'requirement')
+check('requirement chip renders beside the branch chip', needElements.length === 1, String(needElements.length))
+
+const openHandler = chipElements[0]?.props?.onClick
 check('bar exposes an open action', typeof openHandler === 'function')
 openHandler?.({})
 
@@ -437,6 +506,146 @@ check('only-untracked files are not listed as tracked changes', !onlyUntrackedTe
 responses.set('view', { ok: true, value: null })
 const nullElement = await render(panel, { t: (key, vars) => key }, 'panel-null')
 check('panel tolerates a non-repository view', nullElement !== undefined)
+
+// ── requirement chip: this conversation's branch ──────────────────────
+// It answers a different question from the branch chip ("which branch is this
+// conversation about" vs "where is the worktree"), so the two must stay
+// separate elements with separate storage keys.
+responses.set('view', { ok: true, value: {
+  ...view,
+  remoteBranches: [
+    { name: 'feature/colleague-new', head: 'ff00aa1', updated: '5 minutes ago', remote: 'origin' },
+  ],
+} })
+windowStub.localStorage.store.clear()
+const needBar = await render(bar, barProps, 'bar-requirement')
+const needChip = findByPart(needBar, 'requirement')[0]
+check('requirement chip is rendered', needChip !== undefined)
+check('requirement chip is a button', needChip?.type === 'button', String(needChip?.type))
+check('requirement chip sits before the branch chip', (() => {
+  const order = []
+  const walk = node => {
+    if (node === null || typeof node !== 'object') return
+    if (Array.isArray(node)) { for (const child of node) walk(child); return }
+    const part = (node.props ?? {})['data-dsh-part']
+    if (part === 'requirement' || part === 'chip') order.push(part)
+    walk((node.props ?? {}).children)
+  }
+  walk(needBar)
+  return order.join(',') === 'requirement,chip'
+})(), 'requirement chip must precede the branch chip')
+check('requirement chip starts unset', !JSON.stringify(needChip).includes('is-set'), JSON.stringify(needChip).slice(0, 160))
+check('requirement chip invites a pick when unset', JSON.stringify(needChip).includes('need.chipUnset'), JSON.stringify(needChip).slice(0, 200))
+check('requirement chip carries no branch name while unset', !JSON.stringify(needChip).includes('feature/user-login'))
+
+// Clicking it opens the picker overlay, which lists both local and remote
+// branches and can filter them. Picking one stores it under a key that names
+// both the workspace and the conversation.
+needChip?.props?.onClick?.({})
+const pickerBar = await render(bar, barProps, 'bar-picker')
+// The chip publishes the rows; the overlay renders them. Both are mounted.
+const pickerElement = await render(picker, { t: (key, vars) => key }, 'picker')
+check('requirement chip opens a picker', pickerElement !== null && pickerElement !== undefined, String(pickerElement))
+const pickerText = JSON.stringify(pickerElement)
+check('picker offers a search field', pickerText.includes('need.search'), pickerText.slice(0, 220))
+check('picker lists local branches', pickerText.includes('stage') && pickerText.includes('production6'))
+check('picker lists remote-only branches', pickerText.includes('feature/colleague-new'), pickerText.slice(0, 260))
+check('picker explains it does not switch branches', pickerText.includes('need.footnote'), pickerText.slice(0, 260))
+
+// Choosing a row stores it and closes the picker.
+const pickRow = (() => {
+  let found = null
+  const walk = node => {
+    if (found !== null || node === null || typeof node !== 'object') return
+    if (Array.isArray(node)) { for (const child of node) walk(child); return }
+    const props = node.props ?? {}
+    if (node.type === 'button' && JSON.stringify(props.children ?? '').includes('feature/user-login') && typeof props.onClick === 'function') found = props
+    walk(props.children)
+  }
+  walk(pickerElement)
+  return found
+})()
+check('picker rows are clickable', pickRow !== null)
+pickRow?.onClick?.({})
+const storedKey = Array.from(windowStub.localStorage.store.keys()).find(key => key.includes('requirement'))
+check('choosing a branch stores it per workspace and conversation', (() => {
+  if (storedKey === undefined) return false
+  const value = windowStub.localStorage.store.get(storedKey)
+  return value === 'feature/user-login' && storedKey.includes('C:/repo') && storedKey.includes('session-1')
+})(), String(storedKey))
+
+// A stored value is read back on mount and shown on the chip.
+const restoredBar = await render(bar, barProps, 'bar-restored')
+const restoredChip = findByPart(restoredBar, 'requirement')[0]
+check('stored requirement is restored on mount', JSON.stringify(restoredChip).includes('feature/user-login'), JSON.stringify(restoredChip).slice(0, 200))
+check('a set chip is styled apart from an unset one', JSON.stringify(restoredChip).includes('is-set'))
+
+function countItems(element) {
+  let n = 0
+  const walk = node => {
+    if (node === null || typeof node !== 'object') return
+    if (Array.isArray(node)) { for (const c of node) walk(c); return }
+    const cls = (node.props ?? {}).className
+    if (typeof cls === 'string' && cls.startsWith('bf-picker-item')) n += 1
+    walk((node.props ?? {}).children)
+  }
+  walk(element)
+  return n
+}
+
+// Once a branch is set, the picker offers a way back to "no requirement".
+const restoredChipEl = findByPart(restoredBar, 'requirement')[0]
+restoredChipEl?.props?.onClick?.({})
+const clearBar = await render(bar, barProps, 'bar-clear')
+const clearPicker = await render(picker, { t: (key, vars) => key }, 'picker')
+check('picker offers a way to clear the choice', JSON.stringify(clearPicker ?? {}).includes('need.clear'))
+
+// Typing in the picker filters the rows: the query lives on the store, the bar
+// re-derives the rows from it, and the overlay renders them. Both components
+// have to be re-rendered for a keystroke to reach the screen.
+const queryInput = (() => {
+  let found = null
+  const walk = node => {
+    if (found !== null || node === null || typeof node !== 'object') return
+    if (Array.isArray(node)) { for (const child of node) walk(child); return }
+    const props = node.props ?? {}
+    if (node.type === 'input' && props.placeholder === 'need.search') found = props
+    walk(props.children)
+  }
+  walk(clearPicker)
+  return found
+})()
+check('picker search input is controlled', typeof queryInput?.onChange === 'function')
+queryInput?.onChange?.({ target: { value: 'colleague' } })
+// The query is local to the dialog now, so a keystroke re-renders only it.
+const filteredPicker = await render(picker, { t: (key, vars) => key }, 'picker')
+const filteredText = JSON.stringify(filteredPicker)
+check('typing filters the list to the match', filteredText.includes('feature/colleague-new'), filteredText.slice(0, 260))
+// Exactly one row survives: the search is a real filter, not a highlight.
+const filteredRows = (() => {
+  let count = 0
+  const walk = node => {
+    if (node === null || typeof node !== 'object') return
+    if (Array.isArray(node)) { for (const child of node) walk(child); return }
+    if ((node.props ?? {}).className === 'bf-picker-item') count += 1
+    walk((node.props ?? {}).children)
+  }
+  walk(filteredPicker)
+  return count
+})()
+check('typing hides the non-matching rows', filteredRows === 1, String(filteredRows))
+
+// Another conversation on the same checkout keeps its own value.
+windowStub.localStorage.store.clear()
+const otherProps = {
+  ...barProps,
+  sessionId: 'session-2',
+  useSessions: selector => selector({ byId: { 'session-2': { cwd: 'C:/repo' } } }),
+}
+const otherBar = await render(bar, otherProps, 'bar-other-session')
+const otherChip = findByPart(otherBar, 'requirement')[0]
+check('another conversation renders its own chip', otherChip !== undefined)
+check('another conversation does not inherit the choice', !JSON.stringify(otherChip ?? {}).includes('feature/user-login'))
 
 console.log(failures === 0 ? '\nALL CLIENT CHECKS PASSED' : `\n${failures} CLIENT CHECK(S) FAILED`)
 process.exit(failures === 0 ? 0 : 1)

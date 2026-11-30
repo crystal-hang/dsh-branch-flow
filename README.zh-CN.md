@@ -32,7 +32,7 @@
 
 ```sh
 # 1) 从 GitHub 安装（推荐，可锁定版本）
-dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.2.0
+dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.3.0
 
 # 2) 从 GitHub 安装最新 main
 dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow
@@ -46,15 +46,15 @@ dsh plugin --profile <profile> add dsh-branch-flow
 
 也可以把整个目录交给 `plugin_manager` 的 `install_bundle`（`target` 传绝对路径）。
 
-> 用 `#v0.2.0` 这类 tag 安装时，`npm install` 会把仓库切到该 tag 的提交，因此版本可复现；不写 tag 则跟随 `main` 最新提交，适合跟进开发。
+> 用 `#v0.3.0` 这类 tag 安装时，`npm install` 会把仓库切到该 tag 的提交，因此版本可复现；不写 tag 则跟随 `main` 最新提交，适合跟进开发。
 
 安装后需要**刷新页面**，徽标出现在输入框内、模型选择器左侧。
 
 ### 版本
 
-当前版本为 `0.2.0`，同时见 [`package.json`](package.json) 的 `version` 字段与 [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases)。升级时把上面的 tag 换成新版本号即可。
+当前版本为 `0.3.0`，同时见 [`package.json`](package.json) 的 `version` 字段与 [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases)。升级时把上面的 tag 换成新版本号即可。
 
-每个版本改了什么见 [`CHANGELOG.zh-CN.md`](CHANGELOG.zh-CN.md)。0.2.0 修的就是"越用越慢"：原来每次 git 调用都走宿主的子进程沙箱，实测固定约 1.3 秒，于是一次刷新要 6.7 秒、并发请求互相排队；现在直接调用 `git`，并让轮询与之匹配。
+每个版本改了什么见 [`CHANGELOG.zh-CN.md`](CHANGELOG.zh-CN.md)。0.3.0 加了需求徽标——标明本会话在做哪个分支，从分支徽标旁边一个可搜索的列表里选。0.2.0 修的是"越用越慢"：原来每次 git 调用都走宿主的子进程沙箱，实测固定约 1.3 秒，于是一次刷新要 6.7 秒、并发请求互相排队；现在直接调用 `git`。
 
 ### 依赖
 
@@ -65,6 +65,9 @@ dsh plugin --profile <profile> add dsh-branch-flow
 ## 界面
 
 - **状态徽标**（输入框内，模型选择器紧邻左侧）：分支名 + 状态点（绿=干净、黄=有改动、红=有冲突）+ 改动数 + `↑`/`↓` 领先落后；点它打开面板。输入框上方那一行不再占用。
+- **需求徽标**（状态徽标紧邻左侧）：标明**这个会话**在做哪个分支。没指定时是安静的中性胶囊，指定后变成品牌色淡底并显示分支名——和旁边的分支徽标同一套胶囊几何、配色与悬停。点它弹出一个小选择器——搜索框，加上全部本地与远端分支；排序是「本会话已选的 → 当前分支 → 符合命名规范的 → 其余按最近提交」。选中不会切换任何分支，只记录本会话的目标分支。
+  - 在面板里新建分支后会自动填上，也可以清回未指定。
+  - 值按**工作区**和**会话**两个维度分别存储，所以同一个仓库的两个会话各记各的，刷新页面也不会丢。
 - **面板**：提交改动 → 推送分支 → 合并到指定分支（标题不带序号），另有分支列表与新建分支。所有操作都是你点按钮触发，插件不注册任何模型工具。
 - **分支列表分成两个可折叠分组**：
   - **本地分支**（默认展开）：可切换 / 删除。
@@ -75,7 +78,7 @@ dsh plugin --profile <profile> add dsh-branch-flow
 - 每个分支行只显示 **分支名 + 标签 + 相对时间**（不再显示 commit hash）。
 - **提交改动只列已纳入 Git 的文件**（修改 / 新增 / 删除 / 重命名）。未跟踪文件默认隐藏——工作区里常有 `AGENTS.md`、`__pycache__/*.pyc`、构建产物这类没进 Git 的东西；卡片右上角显示「未纳入 Git 的文件 N 个」，需要提交新文件时点一下展开。
 
-徽标挂在 `conversation.input.right`，宿主把它渲染在 `conversation.input.model` 之前，所以它就在模型选择器左边、同一行的按钮尺寸（28px 高）。
+徽标挂在 `conversation.input.right`，宿主把它渲染在 `conversation.input.model` 之前，所以它就在模型选择器左边、同一行的按钮尺寸（28px 高）。需求徽标占它前面一格，整行读作：需求 · 分支 · 模型选择器。
 
 徽标宽度**随内容自适应**（`flex: 0 1 auto`，不写死宽度），上限是 `min(45vw, 420px)`——420px 足够放规则允许的 50 字符分支名，45vw 保证窄窗口下不过界。只有真的放不下时才在末尾省略，且鼠标悬停会显示完整分支名。
 
@@ -89,6 +92,7 @@ dsh plugin --profile <profile> add dsh-branch-flow
 - **主按钮**（提交 / 一键 / 合并 / 创建）：唯一的饱和面，品牌色上下渐变 + 边框透明 + 品牌色投影，hover 加深并扩大光晕。
 - **危险按钮**（删除 / 放弃合并）：平时只是淡红描边淡底，hover 才加强——它执行具有破坏性的操作，不该一直很抢眼。
 - **状态徽标**：品牌色淡底胶囊，状态点是绿/黄/红并带同色柔光。
+- **需求徽标**：与状态徽标同一种胶囊——同样高度、圆角、悬停与聚焦环。区别只在分量：未指定时是安静的中性底，指定后转品牌色淡底，并用一个小字形标出状态。
 - **输入框 / 下拉 / 搜索框（iOS 风格）**：去掉系统控件外观（`appearance:none`），改成**填充式无边框**——6% 中性淡底 + 10px 大圆角 + 轻微内阴影；聚焦时底色变实、长出一圈 4px 半透明品牌光环，而不是描粗边框。下拉列表用 CSS 画的自定义箭头（去掉系统箭头），并留出 30px 让位。
 - **面板 / 卡片**：面板 20px 圆角、深投影 + 内描边；卡片 16px 圆角、无硬边框，靠 3% 中性淡底和 1px 内描边分层。
 - **提示条**：成功/警告/错误各自带对应色的淡底与描边。

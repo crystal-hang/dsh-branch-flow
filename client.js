@@ -191,6 +191,15 @@ window.__ModuleLoader__.load({
       'bar.open': '分支流程',
       'bar.refresh': '刷新',
       'bar.notRepo': '不是 Git 仓库',
+      'need.label': '需求',
+      'need.chipUnset': '还没有指定本会话的需求分支，点击选择',
+      'need.chipCurrent': '本会话需求分支：{branch}，点击更换',
+      'need.pickTitle': '本会话的需求分支',
+      'need.search': '搜索分支名…',
+      'need.remoteOnly': '仅远端',
+      'need.clear': '不指定',
+      'need.cancel': '取消',
+      'need.footnote': '只记录这个会话在做哪个分支，不会切换当前分支，也不改动工作区。',
       'panel.title': '分支流程',
       'panel.subtitle': '基线 {baseline} · 合并目标 {target}',
       'panel.close': '关闭',
@@ -361,6 +370,15 @@ window.__ModuleLoader__.load({
       'bar.open': 'Branch flow',
       'bar.refresh': 'Refresh',
       'bar.notRepo': 'Not a Git repository',
+      'need.label': 'Task',
+      'need.chipUnset': 'No branch picked for this conversation yet — click to choose',
+      'need.chipCurrent': 'This conversation works on {branch} — click to change',
+      'need.pickTitle': 'Branch for this conversation',
+      'need.search': 'Search branches…',
+      'need.remoteOnly': 'remote only',
+      'need.clear': 'None',
+      'need.cancel': 'Cancel',
+      'need.footnote': 'This only records which branch the conversation is about. It does not switch the current branch or touch the worktree.',
       'panel.title': 'Branch flow',
       'panel.subtitle': 'Baseline {baseline} · Merge target {target}',
       'panel.close': 'Close',
@@ -557,6 +575,21 @@ window.__ModuleLoader__.load({
       '.bf-chip-badge{flex:none;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 14%,transparent);color:var(--dsw-alias-state-business-primary,var(--dsw-alias-label-primary));font-size:10px;font-weight:600;line-height:17px;text-align:center;box-sizing:border-box}',
       '.bf-chip-badge.is-error{background:var(--dsw-alias-state-error-primary);color:#fff}',
       '.bf-chip-track{flex:none;font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
+      // ── Requirement chip (left of the branch chip) ──────────────────
+      // Same visual language as the branch chip beside it: same pill geometry,
+      // same tokens, same hover and focus ring — one row must read as one
+      // family. The two differ only in what they carry: this one shows the
+      // conversation's branch name, and a set value additionally takes a brand
+      // hairline so "chosen" is legible without a second colour.
+      '.bf-need{display:inline-flex;align-items:center;gap:6px;height:28px;min-width:0;flex:0 1 auto;max-width:min(38vw,340px);padding:0 9px;margin:0 2px 0 0;border:1px solid transparent;border-radius:999px;background:var(--dsw-alias-state-business-tertiary,var(--dsw-alias-bg-layer-2));color:var(--dsw-alias-label-secondary);font-size:12px;line-height:20px;font-family:inherit;cursor:pointer;white-space:nowrap;box-sizing:border-box;transition:background .16s ease,box-shadow .16s ease,border-color .16s ease,transform .16s ease}',
+      '.bf-need:hover{background:color-mix(in srgb,var(--dsw-alias-state-business-tertiary,var(--dsw-alias-bg-layer-2)) 72%,var(--dsw-alias-brand-primary));border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 26%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px color-mix(in srgb,var(--dsw-alias-brand-primary) 14%,transparent);color:var(--dsw-alias-label-primary)}',
+      '.bf-need:active{transform:translateY(.5px)}',
+      '.bf-need:focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-alias-brand-primary);outline-offset:2px}',
+      '.bf-need.is-set{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 24%,transparent)}',
+      '.bf-need-icon{flex:none;font-size:11px;line-height:1;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
+      '.bf-need.is-set .bf-need-icon{color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary))}',
+      '.bf-need-label{flex:none;font-size:12px;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
+      '.bf-need-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-primary);font-weight:600;letter-spacing:.005em}',
       // ── Layout helpers ──────────────────────────────────────────────
       '.bf-spacer{flex:1;min-width:8px}',
       '.bf-sep{width:1px;height:12px;background:var(--dsw-alias-border-l1);flex:none}',
@@ -676,8 +709,24 @@ window.__ModuleLoader__.load({
       '.bf-steps{display:flex;flex-direction:column;gap:3px;font-size:11px;line-height:1.55;color:var(--dsw-alias-label-secondary)}',
       '.bf-close{margin-left:auto}',
       '.bf-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}',
+      // ── Requirement picker ─────────────────────────────────────────
+      // A compact sibling of the panel, not a different species: same overlay
+      // surface, same 20px sheet, same shadow, same backdrop at 60/61. Only the
+      // size differs — it answers one question, so it opens a small sheet
+      // instead of the full panel.
+      '.bf-picker{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(520px,92vw);max-height:min(78vh,640px);display:flex;flex-direction:column;background:var(--dsw-alias-bg-overlay);border:none;border-radius:20px;box-shadow:0 32px 80px rgba(0,0,0,.32),0 4px 16px rgba(0,0,0,.14),inset 0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent);pointer-events:auto;z-index:61;overflow:hidden;color:var(--dsw-alias-label-primary);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,ui-sans-serif,system-ui,var(--ds-font-family-sans,sans-serif);animation:bf-rise .2s cubic-bezier(.2,.8,.3,1)}',
+      '.bf-picker-head{display:flex;align-items:center;gap:10px;padding:14px 16px 13px;border-bottom:1px solid var(--dsw-alias-border-l1);background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 5%,transparent),transparent)}',
+      '.bf-picker-title{font-size:15px;font-weight:650;color:var(--dsw-alias-label-primary);letter-spacing:.01em;flex:none}',
+      '.bf-picker-body{display:flex;flex-direction:column;gap:10px;padding:14px 16px;min-height:0;overflow:hidden}',
+      '.bf-picker-list{display:flex;flex-direction:column;gap:1px;min-height:0;max-height:min(46vh,340px);overflow:auto;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:4px;background:var(--dsw-alias-bg-layer-2)}',
+      '.bf-picker-item{display:flex;align-items:center;gap:8px;padding:6px 9px;border:none;border-radius:8px;background:none;color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12px;line-height:20px;text-align:left;cursor:pointer;transition:background .12s ease}',
+      '.bf-picker-item:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,transparent)}',
+      '.bf-picker-item.is-active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,transparent)}',
+      '.bf-picker-item .name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}',
+      '.bf-picker-item .meta{flex:none;margin-left:auto;color:var(--dsw-alias-label-secondary);font-size:11px}',
+      '.bf-picker-foot{display:flex;align-items:center;gap:8px;padding:0 16px 14px;min-width:0}',
       // Respect a reduced-motion preference: the lift and rise are decoration.
-      '@media (prefers-reduced-motion:reduce){.bf-backdrop,.bf-panel{animation:none}.bf-btn,.bf-chip,.bf-toggle,.bf-input,.bf-select{transition:none}.bf-btn:active:not(:disabled),.bf-chip:active{transform:none}}',
+      '@media (prefers-reduced-motion:reduce){.bf-backdrop,.bf-panel,.bf-picker{animation:none}.bf-btn,.bf-chip,.bf-need,.bf-toggle,.bf-input,.bf-select{transition:none}.bf-btn:active:not(:disabled),.bf-chip:active,.bf-need:active{transform:none}}',
     ].join('\n')
 
     function Styles() {
@@ -802,9 +851,78 @@ window.__ModuleLoader__.load({
     }
     //#endregion
 
+    //#region requirement (per-conversation branch)
+
+    /**
+     * Where the chosen requirement branch for one conversation is stored.
+     *
+     * The choice describes an intention about this conversation, not a property
+     * of the repository: two conversations on the same checkout routinely chase
+     * two different branches. So the key carries both the workspace and the
+     * session, and the value survives a page reload because losing it would mean
+     * re-picking from a list of hundreds of branches.
+     *
+     * @param {string} path - the workspace root the chip resolved.
+     * @param {string} sessionId - the conversation the chip is rendered for.
+     * @returns {string} the localStorage key, or '' when either half is unknown.
+     */
+    function requirementKey(path, sessionId) {
+      if (!path) return ''
+      return 'dsh-branch-flow:requirement:' + path + ':' + (sessionId === undefined || sessionId === null ? '' : String(sessionId))
+    }
+
+    /** Read the stored requirement branch, or '' when none is set. */
+    function readRequirement(key) {
+      if (key === '') return ''
+      try {
+        const value = window.localStorage?.getItem(key)
+        return typeof value === 'string' ? value : ''
+      } catch {
+        return ''
+      }
+    }
+
+    /**
+     * Persist (or clear) the requirement branch. Storage refusal is not an error
+     * here: the choice still applies for the life of the page.
+     * @param {string} key
+     * @param {string} value - '' removes the entry.
+     */
+    function writeRequirement(key, value) {
+      if (key === '') return
+      try {
+        if (value === '') window.localStorage?.removeItem(key)
+        else window.localStorage?.setItem(key, value)
+      } catch {
+        // Private-mode refusal: the in-memory state is the fallback.
+      }
+    }
+
+    /**
+     * The one wire between the bar chip and the panel.
+     *
+     * The chip owns the stored value (it is the surface that shows it), but the
+     * panel is where a branch gets created, and a branch created there is this
+     * conversation's requirement branch. They are separate slot registrations
+     * with no shared React tree, so the bar parks its setter here and the panel
+     * calls it after a successful create; `null` means no bar is mounted.
+     */
+    const requirementBridge = { adopt: null }
+    //#endregion
+
     //#region store
     const store = {
-      state: { open: false, path: '', send: null },
+      state: {
+        open: false, path: '', send: null,
+        // The requirement picker lives in `shell.overlay`, a sibling slot with no
+        // shared React tree. It needs the repository snapshot (to list branches)
+        // and the conversation's current choice (to mark the active row), so the
+        // bar publishes those two facts here and the overlay reads them.
+        // The search query is NOT here: it belongs to the picker, and keeping it
+        // local means a keystroke re-renders one small dialog instead of the
+        // composer row.
+        picking: false, view: null, pickRequirement: '',
+      },
       listeners: new Set(),
       set(patch) {
         store.state = Object.assign({}, store.state, patch)
@@ -816,14 +934,73 @@ window.__ModuleLoader__.load({
       },
     }
 
-    function useStore() {
-      const [state, setState] = useState(store.state)
+    /**
+     * Subscribe to one slice of the store.
+     *
+     * The bar renders on every conversation and lives next to a poll, so it must
+     * not re-render because the panel changed something it does not show. The
+     * selector is held in a ref so a fresh closure per render does not resubscribe
+     * or serve a stale value; `Object.is` on the result decides whether React is
+     * asked to render at all.
+     *
+     * @param {(state: any) => any} select
+     */
+    function useStoreSelect(select) {
+      const selectRef = useRef(select)
+      selectRef.current = select
+      const [value, setValue] = useState(function () { return selectRef.current(store.state) })
       useEffect(function () {
-        const off = store.subscribe(function () { setState(store.state) })
-        setState(store.state)
+        const off = store.subscribe(function () {
+          const next = selectRef.current(store.state)
+          setValue(function (prev) { return Object.is(prev, next) ? prev : next })
+        })
         return off
       }, [])
-      return state
+      return value
+    }
+    //#endregion
+
+    //#region branch list for the picker
+    /**
+     * Turn a `view` snapshot into the picker's candidate rows.
+     *
+     * Order is what makes a 400-branch list usable: the branch this conversation
+     * already points at, then the current branch, then names that follow the
+     * naming convention (they are the ones a requirement branch is supposed to
+     * look like), then everything else by recency. Remote-only branches are
+     * included because a colleague's branch is a perfectly good requirement
+     * branch — and picking one does not create anything locally.
+     *
+     * @param {any} view - a `/branch-flow/view` payload.
+     * @param {{ requirement?: string, ruleOk?: (name: string) => boolean }} [options]
+     * @returns {{ name: string, current: boolean, remoteOnly: boolean, updated: string }[]}
+     */
+    function pickerCandidates(view, options = {}) {
+      if (!view) return []
+      const requirement = options.requirement || ''
+      const ruleOk = options.ruleOk || function () { return false }
+      const rows = []
+      const seen = new Set()
+      for (const item of view.branches || []) {
+        if (seen.has(item.name)) continue
+        seen.add(item.name)
+        rows.push({ name: item.name, current: item.current === true, remoteOnly: false, updated: item.updated || '' })
+      }
+      for (const item of view.remoteBranches || []) {
+        if (seen.has(item.name)) continue
+        seen.add(item.name)
+        rows.push({ name: item.name, current: false, remoteOnly: true, updated: item.updated || '' })
+      }
+      const rank = row => {
+        if (requirement !== '' && row.name === requirement) return 0
+        if (row.current) return 1
+        if (ruleOk(row.name)) return 2
+        return 3
+      }
+      // `Array.prototype.sort` is stable, so equal ranks keep the recency order
+      // the host already sorted by (`for-each-ref --sort=-committerdate`).
+      rows.sort(function (a, b) { return rank(a) - rank(b) })
+      return rows
     }
     //#endregion
 
@@ -875,14 +1052,15 @@ window.__ModuleLoader__.load({
       })
       const [view, setView] = useState(undefined)
       const [error, setError] = useState(null)
-      const open = useStore().open
+      // Only the panel's open flag: publishing picker rows into the store must
+      // not re-render the chip row, which is the component doing the publishing.
+      const open = useStoreSelect(function (state) { return state.open })
       // The chip is present on every conversation, so its poll is the most
       // frequent thing this plugin does. Two guards keep it cheap: one read in
       // flight at a time, and no state replacement when the answer is unchanged
       // (a new object identity would re-render the chip and every sibling).
       const inFlight = useRef(false)
       const viewKey = useRef('')
-
       const refresh = useCallback(function () {
         if (!cwd) { setView(null); return }
         if (inFlight.current) return undefined
@@ -937,8 +1115,66 @@ window.__ModuleLoader__.load({
       }, [actions])
 
       const openPanel = function () {
-        store.set({ open: true, path: cwd, send: send })
+        // The panel is a modal; leaving the picker behind it would stack two
+        // overlays and two backdrops.
+        store.set({ open: true, picking: false, path: cwd, send: send })
       }
+
+      // ── requirement branch (this conversation's target) ──────────────
+      // Set by the create-branch form, or picked from the existing branches.
+      // It is an intention, not a git fact: nothing here checks the branch out.
+      const reqKey = requirementKey(cwd, sessionId)
+      const [requirement, setRequirement] = useState('')
+      // The key is the identity of the stored slot; a new conversation or a new
+      // workspace must reload rather than keep showing the previous choice.
+      const reqKeyRef = useRef('')
+      useEffect(function () {
+        if (reqKeyRef.current === reqKey) return
+        reqKeyRef.current = reqKey
+        setRequirement(readRequirement(reqKey))
+      }, [reqKey])
+
+      const adoptRequirement = useCallback(function (name) {
+        const next = typeof name === 'string' ? name : ''
+        setRequirement(next)
+        writeRequirement(reqKey, next)
+      }, [reqKey])
+
+      // The panel creates branches too, and a branch created there is this
+      // conversation's requirement branch by definition. The two components do
+      // not share a React tree, so the bar publishes its setter here and the
+      // panel calls it after a successful create.
+      useEffect(function () {
+        requirementBridge.adopt = adoptRequirement
+        return function () {
+          if (requirementBridge.adopt === adoptRequirement) requirementBridge.adopt = null
+        }
+      }, [adoptRequirement])
+
+      // The picker is a separate registration in `shell.overlay`: the composer
+      // is a docked, transformed container, so a `position:fixed` child of it
+      // would be positioned against the dock instead of the viewport. It needs
+      // the snapshot and the current choice; both are published below, and only
+      // these flags are selected here so publishing does not re-render the row.
+      const picking = useStoreSelect(function (state) { return state.picking })
+
+      // Publish the snapshot and the current choice while the picker is open.
+      // The snapshot is the same object identity the poll produced, so a poll
+      // that changed nothing (the signature guard upstream already dropped it)
+      // cannot cause a publish at all.
+      const pickSnapshot = picking ? view : null
+      useEffect(function () {
+        store.set({ view: pickSnapshot, pickRequirement: requirement })
+      }, [pickSnapshot, requirement])
+
+      // Opening the picker re-reads the repository first: the 30 s tick may be
+      // up to half a minute stale, and the branch someone is looking for is
+      // often the one a colleague pushed a moment ago.
+      useEffect(function () {
+        if (!picking) return undefined
+        refresh()
+        return undefined
+      }, [picking, refresh])
 
       if (!cwd) return null
       if (view === undefined) return null
@@ -948,11 +1184,33 @@ window.__ModuleLoader__.load({
       }
 
       const dirty = view.dirtyFiles + view.untrackedFiles
-      // One compact chip in the composer tool row, immediately left of the
-      // model selector: branch, a state dot, and the ahead/behind distance.
-      // The whole chip opens the panel; no separate bar row is rendered.
+      const requirementShown = requirement !== ''
+
+      const needChip = h('button', {
+        type: 'button',
+        className: 'bf-need' + (requirementShown ? ' is-set' : ''),
+        'data-dsh-plugin': 'branch-flow',
+        'data-dsh-part': 'requirement',
+        onClick: function () {
+          store.set({ picking: !picking })
+        },
+        title: requirementShown
+          ? t('need.chipCurrent', { branch: requirement })
+          : t('need.chipUnset'),
+        'aria-label': requirementShown
+          ? t('need.chipCurrent', { branch: requirement })
+          : t('need.chipUnset'),
+        'aria-expanded': picking ? 'true' : 'false',
+      },
+        h('span', { className: 'bf-need-icon' }, requirementShown ? '◎' : '◇'),
+        h('span', { className: 'bf-need-label' }, t('need.label')),
+        requirementShown ? h('span', { className: 'bf-need-name' }, requirement) : null,
+      )
+
+      // Two chips, one row: the requirement (intention) then the branch (fact).
       return h(React.Fragment, null,
         h(Styles),
+        needChip,
         h('button', {
           type: 'button',
           className: 'bf-chip',
@@ -979,6 +1237,139 @@ window.__ModuleLoader__.load({
     }
     //#endregion
 
+    //#region requirement picker (frame overlay)
+    /**
+     * The requirement picker, mounted in `shell.overlay`.
+     *
+     * It is its own registration rather than a child of the chip because the
+     * composer is a docked container that establishes a containing block: a
+     * `position:fixed` descendant would be centred on the dock, not the window.
+     * The rows arrive through the store, produced by the chip that owns the
+     * `view`; the choice goes back through `requirementBridge` because the
+     * stored value belongs to the chip.
+     */
+    function RequirementPicker(props) {
+      const t = props.t || makeT(zh)
+      const open = useStoreSelect(function (state) { return state.picking })
+      const view = useStoreSelect(function (state) { return state.view })
+      const requirement = useStoreSelect(function (state) { return state.pickRequirement })
+      // The search query is local to the dialog: a keystroke re-renders this
+      // component and nothing else, and the list is derived from the same
+      // snapshot without another read.
+      const [query, setQuery] = useState('')
+
+      useEffect(function () {
+        if (!open) return undefined
+        const onKey = function (event) {
+          if (event.key === 'Escape') store.set({ picking: false })
+        }
+        window.addEventListener('keydown', onKey)
+        return function () { window.removeEventListener('keydown', onKey) }
+      }, [open])
+
+      // A fresh open starts from an empty search box; reopening is a new intent.
+      useEffect(function () {
+        if (open) setQuery('')
+      }, [open])
+
+      // Candidates are derived only while the dialog is on screen, and only when
+      // the query or the snapshot actually differs. It sits above the early
+      // return so every hook runs on every render.
+      const needle = query.trim().toLowerCase()
+      const rows = useMemo(function () {
+        if (!open) return []
+        const all = pickerCandidates(view, {
+          requirement: requirement,
+          ruleOk: function (name) { return validateBranchName(name, { allowEnvBranches: true }).ok },
+        })
+        if (needle === '') return all
+        return all.filter(function (row) { return row.name.toLowerCase().includes(needle) })
+      }, [open, view, requirement, needle])
+
+      if (!open) return null
+
+      const close = function () { store.set({ picking: false }) }
+      const choose = function (name) {
+        if (requirementBridge.adopt !== null) requirementBridge.adopt(name)
+        store.set({ picking: false })
+      }
+
+      return h(React.Fragment, null,
+        h(Styles),
+        h('div', {
+          className: 'bf-backdrop',
+          'data-dsh-plugin': 'branch-flow',
+          onClick: close,
+        }),
+        h('div', {
+          className: 'bf-picker',
+          role: 'dialog',
+          'aria-label': t('need.pickTitle'),
+          'data-dsh-plugin': 'branch-flow',
+          'data-dsh-part': 'picker',
+        },
+          h('div', { className: 'bf-picker-head' },
+            h('span', { className: 'bf-picker-title' }, t('need.pickTitle')),
+            h('span', { className: 'bf-spacer' }),
+            requirement !== ''
+              ? h('button', {
+                  type: 'button',
+                  className: 'bf-btn',
+                  onClick: function () { choose('') },
+                }, t('need.clear'))
+              : null,
+            h('button', {
+              type: 'button',
+              className: 'bf-btn',
+              onClick: close,
+            }, t('need.cancel')),
+          ),
+          h('div', { className: 'bf-picker-body' },
+            h('div', { className: 'bf-search' },
+              h('span', { className: 'bf-search-icon' }, '⌕'),
+              h('input', {
+                className: 'bf-search-input',
+                value: query,
+                placeholder: t('need.search'),
+                onChange: function (event) { setQuery(event.target.value) },
+                spellCheck: false,
+                'aria-label': t('need.search'),
+              }),
+              query !== ''
+                ? h('button', {
+                    type: 'button',
+                    className: 'bf-search-clear',
+                    onClick: function () { setQuery('') },
+                    title: t('panel.branch.searchClear'),
+                    'aria-label': t('panel.branch.searchClear'),
+                  }, '✕')
+                : null,
+            ),
+            h('div', { className: 'bf-picker-list' }, rows.length === 0
+              ? h('div', { className: 'bf-hint' }, query !== '' ? t('panel.branch.noMatch') : t('panel.branch.empty'))
+              : rows.map(function (row) {
+                  return h('button', {
+                    key: row.name,
+                    type: 'button',
+                    className: 'bf-picker-item' + (row.name === requirement ? ' is-active' : ''),
+                    onClick: function () { choose(row.name) },
+                    title: row.name,
+                  },
+                    h('span', { className: 'name' }, row.name),
+                    row.current ? h('span', { className: 'bf-tag' }, t('panel.branch.current')) : null,
+                    row.remoteOnly ? h('span', { className: 'bf-tag' }, t('need.remoteOnly')) : null,
+                    h('span', { className: 'meta' }, row.updated),
+                  )
+                })),
+          ),
+          h('div', { className: 'bf-picker-foot' },
+            h('span', { className: 'bf-hint' }, t('need.footnote')),
+          ),
+        ),
+      )
+    }
+    //#endregion
+
     //#region panel
     function BranchPanel(props) {
       const t = props.t || makeT(zh)
@@ -987,10 +1378,11 @@ window.__ModuleLoader__.load({
       // effects do not re-run (and re-fetch) on every render.
       const tRef = useRef(t)
       tRef.current = t
-      const state = useStore()
-      const open = state.open
-      const path = state.path
-      const send = state.send
+      // Selected fields only: the picker publishes its snapshot through the same
+      // store, and the panel must not re-render because of it.
+      const open = useStoreSelect(function (state) { return state.open })
+      const path = useStoreSelect(function (state) { return state.path })
+      const send = useStoreSelect(function (state) { return state.send })
 
       const [view, setView] = useState(null)
       const [loading, setLoading] = useState(false)
@@ -1532,6 +1924,9 @@ window.__ModuleLoader__.load({
             }
             setNewName('')
             setNewDescription('')
+            // A branch created from this panel is, by definition, the branch
+            // this conversation is about — record it without a second click.
+            if (requirementBridge.adopt !== null) requirementBridge.adopt(check.name)
             return value
           })
         }).then(function (value) { return refresh().then(function () { return value }) })
@@ -2170,6 +2565,29 @@ window.__ModuleLoader__.load({
           })
         } catch {
           // No frame-wide overlay declared; nothing to render.
+        }
+
+        // The requirement picker is a frame overlay too, not a child of the
+        // chip: the composer docks into a transformed container, which would
+        // make a `position:fixed` child centre on the dock rather than the
+        // window. It registers just before the panel so the panel wins when
+        // both are somehow open.
+        try {
+          scope.slots.inject('shell.overlay', function () {
+            try {
+              return scope.slots.register({
+                name: 'shell.overlay',
+                id: 'branch-flow-requirement',
+                order: 110,
+                locale: NS,
+              }, RequirementPicker)
+            } catch {
+              return function () {}
+            }
+          })
+        } catch {
+          // Same as above: the chip still records the choice, it just cannot
+          // show the list in this shell.
         }
       })
     }

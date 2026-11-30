@@ -4,6 +4,24 @@ English · [中文](CHANGELOG.zh-CN.md)
 
 All notable changes are recorded here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.3.0 — 2026-11-30
+
+### Added
+
+**A requirement chip beside the branch chip: which branch is this conversation about.**
+
+The composer now carries two chips. The existing one answers "where is the worktree" (a git fact). The new one answers "which branch is this conversation working on" (an intention), and it sits immediately to its left, so the row reads requirement · branch · model selector.
+
+- The chip starts as an empty neutral pill. Clicking it opens a compact picker: a search box and every local and remote branch, ordered by the conversation's own choice, then the current branch, then names that follow the naming convention, then recency. Hundreds of branches stay usable because the search field is right there.
+- Picking a branch performs no git operation — it records the conversation's target branch and nothing else. The picker says so in one line.
+- Creating a branch in the panel fills the chip automatically: a branch created from this conversation is, by definition, the branch it is about.
+- The choice is stored per workspace **and** per conversation (`localStorage`), so two conversations on the same checkout keep their own branches and a reload does not lose the choice. Storage refusal degrades to per-page memory rather than failing.
+- The picker can be cleared back to "unset", and it uses its own overlay layer so it works whether or not the panel is open.
+
+### Documentation
+
+- README (both languages): the interface section documents the second chip, its ordering rules, its storage scope, and the fact that picking does not touch the worktree.
+
 ## 0.2.0 — 2026-10-29
 
 ### Fixed
