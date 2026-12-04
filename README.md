@@ -32,7 +32,7 @@ This is a DSH profile bundle. Replace `<profile>` below with your profile name (
 
 ```sh
 # 1) From GitHub (recommended, version-pinnable)
-dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.3.0
+dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.4.0
 
 # 2) From GitHub, latest main
 dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow
@@ -46,13 +46,13 @@ dsh plugin --profile <profile> add dsh-branch-flow
 
 You can also hand the whole directory to `plugin_manager`'s `install_bundle` (pass the absolute path as `target`).
 
-> Installing with a tag such as `#v0.3.0` makes `npm install` check out that tag's commit, so the version is reproducible. Omitting the tag follows the latest commit on `main`, which suits tracking development.
+> Installing with a tag such as `#v0.4.0` makes `npm install` check out that tag's commit, so the version is reproducible. Omitting the tag follows the latest commit on `main`, which suits tracking development.
 
 **Reload the page** after installing. The chip appears inside the composer, immediately left of the model selector.
 
 ### Version
 
-The current version is `0.3.0`, also in the `version` field of [`package.json`](package.json) and in [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases). To upgrade, replace the tag above with the new version number.
+The current version is `0.4.0`, also in the `version` field of [`package.json`](package.json) and in [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases). To upgrade, replace the tag above with the new version number.
 
 See [`CHANGELOG.md`](CHANGELOG.md) for what changed in each release. 0.3.0 added the requirement chip — the branch this conversation is about, chosen from a searchable list beside the branch chip. 0.2.0 fixed the panel getting slower over time: every git call went through the host's subprocess sandbox, which costs a fixed ~1.3 s per call, so a refresh took 6.7 s and concurrent requests queued up; it now calls `git` directly.
 
@@ -70,12 +70,15 @@ See [`CHANGELOG.md`](CHANGELOG.md) for what changed in each release. 0.3.0 added
   - The value is stored per workspace **and** per conversation, so two conversations on the same checkout keep their own branches, and it survives a reload.
 - **Panel**: commit changes → push branch → merge into a target branch (headings carry no numbering), plus the branch list and branch creation. Every action is button-driven; the plugin registers no model-facing tools.
 - **The branch list has two collapsible groups**:
-  - **Local branches** (expanded by default): switch / delete.
+  - **Local branches** (expanded by default): update / switch / delete.
   - **Remote branches** (**collapsed by default**): branches a colleague pushed that you have not created locally yet (present in `origin/*`, absent from `refs/heads`). An active repository may carry hundreds, hence collapsed; clicking "switch" creates the local tracking branch (`git switch -c <name> --track origin/<name>`).
   - Each group carries its own count badge (the heading shows only the group name and count, with no extra description).
 - **Branch search**: one box filters both groups (case-insensitive substring match) with a one-click clear. While searching, both groups stay expandable; even a collapsed group's count badge shows its match count so you know to expand it.
-- **Refresh branches**: a title-bar button that runs `git fetch --prune` and re-reads, so a branch a colleague just pushed appears immediately.
-- Each branch row shows only the **branch name + tags + relative time** (no commit hash).
+- **Refresh branches**: an icon in the branch card header that runs `git fetch --prune` and re-reads, so a branch a colleague just pushed appears immediately.
+- **Update a branch without switching to it**: every local branch that is behind its remote shows an `⤓` glyph; clicking it fast-forwards that branch to `origin/<name>`. The current branch and the working tree are untouched. A diverged branch is refused rather than merged, and the current branch is refused with a pointer to "pull and update local".
+
+  The mechanism is `git update-ref`, chosen after measuring the alternative. A temporary worktree with `merge --ff-only` inside it does not work: a merge in a detached worktree moves the worktree's HEAD, not the branch ref. `scripts/verify-worktree-update.mjs` pins the behaviour and records why the worktree approach was rejected.
+- Each branch row is a fixed five-column grid: **name + tags, a recency meter, both counters, the relative date, and the actions**. The meter is a three-bar mark whose height and colour encode how long since the branch last moved (1/3/7/14/30/90 day bands). A branch more than 50 commits behind takes the warning colour; ordinary drift stays neutral.
 - **Commit changes lists only files already tracked by Git** (modified / added / deleted / renamed). Untracked files are hidden by default — a real workspace accumulates `AGENTS.md`, `__pycache__/*.pyc`, and build output that never entered Git. The card's top-right corner shows "N files not in Git"; click it to expand when you do want to commit a new file.
 
 The chip mounts at `conversation.input.right`, which the host renders before `conversation.input.model`, so it sits left of the model selector at the same row's button height (28px). The requirement chip takes the slot just before it, so the row reads: requirement · branch · model selector.

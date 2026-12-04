@@ -32,7 +32,7 @@
 
 ```sh
 # 1) 从 GitHub 安装（推荐，可锁定版本）
-dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.3.0
+dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.4.0
 
 # 2) 从 GitHub 安装最新 main
 dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow
@@ -46,13 +46,13 @@ dsh plugin --profile <profile> add dsh-branch-flow
 
 也可以把整个目录交给 `plugin_manager` 的 `install_bundle`（`target` 传绝对路径）。
 
-> 用 `#v0.3.0` 这类 tag 安装时，`npm install` 会把仓库切到该 tag 的提交，因此版本可复现；不写 tag 则跟随 `main` 最新提交，适合跟进开发。
+> 用 `#v0.4.0` 这类 tag 安装时，`npm install` 会把仓库切到该 tag 的提交，因此版本可复现；不写 tag 则跟随 `main` 最新提交，适合跟进开发。
 
 安装后需要**刷新页面**，徽标出现在输入框内、模型选择器左侧。
 
 ### 版本
 
-当前版本为 `0.3.0`，同时见 [`package.json`](package.json) 的 `version` 字段与 [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases)。升级时把上面的 tag 换成新版本号即可。
+当前版本为 `0.4.0`，同时见 [`package.json`](package.json) 的 `version` 字段与 [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases)。升级时把上面的 tag 换成新版本号即可。
 
 每个版本改了什么见 [`CHANGELOG.zh-CN.md`](CHANGELOG.zh-CN.md)。0.3.0 加了需求徽标——标明本会话在做哪个分支，从分支徽标旁边一个可搜索的列表里选。0.2.0 修的是"越用越慢"：原来每次 git 调用都走宿主的子进程沙箱，实测固定约 1.3 秒，于是一次刷新要 6.7 秒、并发请求互相排队；现在直接调用 `git`。
 
@@ -70,12 +70,15 @@ dsh plugin --profile <profile> add dsh-branch-flow
   - 值按**工作区**和**会话**两个维度分别存储，所以同一个仓库的两个会话各记各的，刷新页面也不会丢。
 - **面板**：提交改动 → 推送分支 → 合并到指定分支（标题不带序号），另有分支列表与新建分支。所有操作都是你点按钮触发，插件不注册任何模型工具。
 - **分支列表分成两个可折叠分组**：
-  - **本地分支**（默认展开）：可切换 / 删除。
+  - **本地分支**（默认展开）：可更新 / 切换 / 删除。
   - **远端分支**（**默认折叠**）：同事已推、你本地还没建过的分支（`origin/*` 里有、`refs/heads` 里没有）。一个活跃仓库可能有几百个，所以默认收起；点「切换」会自动建本地跟踪分支（`git switch -c <名> --track origin/<名>`）。
   - 两组各带自己的数量徽章（标题只写组名和数量，没有额外说明文字）。
 - **分支搜索**：一个输入框同时过滤两组（大小写不敏感的子串匹配），带一键清空。搜索时两组始终可展开，即使某个分组被折叠，它的数量徽章也会显示命中数，让你知道去展开它。
-- **刷新分支**：标题栏按钮，先 `git fetch --prune` 再重新读取，所以同事新推的分支立刻出现。
-- 每个分支行只显示 **分支名 + 标签 + 相对时间**（不再显示 commit hash）。
+- **刷新分支**：分支卡片标题右侧的图标，先 `git fetch --prune` 再重新读取，所以同事新推的分支立刻出现。
+- **不切换分支就能更新它**：落后于远端的本地分支右侧有一个 `⤓` 图标，点击把它快进到 `origin/<name>`，当前分支与工作区都不受影响。分叉的分支拒绝执行而不是合并；当前分支也拒绝，并提示改用「拉取并更新本地」。
+
+  机制是 `git update-ref`，这是实测之后选的：临时 worktree 里跑 `merge --ff-only` 无效——分离 HEAD 的 worktree 里 merge 只移动该 worktree 的 HEAD，不移动分支引用。`scripts/verify-worktree-update.mjs` 固化了这些行为，并记录了 worktree 方案为何被否决。
+- 每个分支行是五列定宽网格：**名称与标签、活跃度条、双向计数、相对日期、动作区**。活跃度条是三根条形，高度与颜色编码最近一次提交有多久（1/3/7/14/30/90 天分档）。落后超过 50 个提交才用告警色，普通落后保持中性。
 - **提交改动只列已纳入 Git 的文件**（修改 / 新增 / 删除 / 重命名）。未跟踪文件默认隐藏——工作区里常有 `AGENTS.md`、`__pycache__/*.pyc`、构建产物这类没进 Git 的东西；卡片右上角显示「未纳入 Git 的文件 N 个」，需要提交新文件时点一下展开。
 
 徽标挂在 `conversation.input.right`，宿主把它渲染在 `conversation.input.model` 之前，所以它就在模型选择器左边、同一行的按钮尺寸（28px 高）。需求徽标占它前面一格，整行读作：需求 · 分支 · 模型选择器。

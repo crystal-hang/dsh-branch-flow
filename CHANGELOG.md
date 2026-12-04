@@ -4,6 +4,141 @@ English · [中文](CHANGELOG.zh-CN.md)
 
 All notable changes are recorded here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.4.0 — 2026-12-04
+
+### Changed
+
+**The panel was rebuilt around one question: what is this branch waiting on.**
+
+The old panel opened with a row of four equal numbers, then three cards of equal
+weight, and a branch list whose rows carried five controls each. Everything
+competed, so nothing led.
+
+- **A hero block** states the branch you are on at 21px — the largest text in the
+  panel — with an overline for its state and a line naming its upstream and
+  baseline.
+- **One figure** carries the accent colour: how many commits the branch is
+  missing from the merge target. Everything else drops to a 36px strip.
+- **The title bar is gone.** Refresh and close became two icon buttons in the
+  hero's top-right corner; the title itself carried no information, and the
+  baseline/target pair it repeated already appears under the branch name.
+- **Buttons gained intent.** Each card has one filled primary action,
+  top-lit bordered alternatives, and utilities that stay flat until hovered.
+- **Branch rows are a fixed five-column grid**: name and tags, a recency meter,
+  both counters, the relative date, and the actions. Fixed tracks are what make
+  the columns line up down the list; `auto` tracks sized themselves per row and
+  shifted every column to their left.
+- **The current branch has a rail**: a 2px accent bar, a 5% tint and a bolder
+  name, so "you are here" is readable while scanning instead of depending on a
+  small tag at the end of the row.
+- **Drift is graded.** A branch more than 50 commits behind takes the warning
+  colour; ordinary drift stays neutral. Before, `↓1` and `↓4034` looked equally
+  urgent.
+- **A recency meter** sits after the name: a three-bar mark whose height and
+  colour encode how long since the branch last moved (1/3/7/14/30/90 day bands).
+- Checkboxes are painted rather than native, so they follow the theme radius and
+  palette; the AI buttons carry an animated star.
+
+### Added
+
+- **Per-branch update.** Every local branch that is behind its remote shows a
+  small `⤓` glyph; clicking it fast-forwards that branch without switching to it
+  and without touching the working tree.
+
+  The mechanism is `git update-ref`, chosen after measuring the obvious
+  alternative. A temporary worktree with `merge --ff-only` inside it does NOT
+  work: a merge in a detached worktree moves the worktree's HEAD, not the branch
+  ref (measured on a throwaway repository — `behind` went 1 → 1). `update-ref`
+  moves the ref directly, which is exactly a fast-forward and nothing more.
+
+  A diverged branch is refused rather than merged, and the current branch is
+  refused with a pointer to the pull button. `scripts/verify-worktree-update.mjs`
+  pins all of this, including a check that records why the worktree approach was
+  rejected.
+
+### Fixed
+
+- The stylesheet was split into `CHIP_STYLE` and `PANEL_STYLE`, but the chip half
+  lost its `.join('\n')` and was passed to `<style>` as an array. React joins
+  array children with commas, so the browser kept the first rule and discarded
+  the rest — the composer row and the requirement picker rendered unstyled with
+  no error anywhere. Both sheets are now strings, and `verify-css` asserts it.
+- The requirement picker mounted only the chip sheet while rendering buttons, a
+  search field, group headers and a scrim that lived only in the panel sheet, so
+  it rendered bare. The shared control rules are now in the chip sheet.
+- The hero's figure read `view.ahead` (distance to the upstream) while its label
+  said "not yet in the merge target". It now reads the target branch's own row,
+  and shows `—` when the target is not in the local list.
+- A date like `51 minutes ago` overflowed to the left and covered the counters:
+  the cell carried `justify-self: end`, which sizes a grid item to max-content
+  before pinning it. The cell now fills its track and clips its own text.
+- The notice bar had no render site at all — `setNotice` was called from nine
+  places and read from none, so the update button flashed and said nothing.
+- `update-branch` was the only verb that omitted `path`, so every click returned
+  `bad-request: missing workspace path`.
+- Three hooks were declared after an early `return`, which changes the hook count
+  between renders. `verify-hooks` caught it.
+
+### Notes
+
+- The notice is a single line with a state dot and a 2px rail rather than a
+  tinted box: a success message should not carry the same weight as an error.
+- Every colour still derives from a host theme token through `color-mix`.
+- Motion is confined to the update glyph (drift on hover, press, pulse while
+  working) and the AI star, and `prefers-reduced-motion` disables all of it.
+
+## 0.4.0 — 2026-12-03
+
+### Changed
+
+**The panel was rebuilt around one question: what is this branch waiting on.**
+
+The old panel opened with a horizontal strip of four equal numbers, then three
+cards of equal weight, and a branch list whose rows carried five separate
+controls. Everything competed, so nothing led. The rewrite gives the panel a
+reading order.
+
+- **A hero block** states the branch you are on at 21px — the largest text in the
+  panel — with an overline saying whether it is clean, dirty, or conflicted, and
+  a line naming its upstream and baseline.
+- **One figure** carries the accent colour: how many commits the branch has that
+  the merge target does not. It is the number that decides whether the work can
+  land. Everything else — worktree state, branch counts, file count, conflicts —
+  drops to a single 36px strip at low volume.
+- **Buttons gained intent.** Each card now has exactly one filled primary action;
+  alternatives are a top-lit bordered surface; utilities (refresh, close, select
+  all/none, pull remote) carry no chrome until hovered. Before, five identical
+  grey buttons in a row read as five equal choices.
+- **The message field became a stacked block**: label and actions on their own
+  line, the input full width beneath it. It used to be a single row where the
+  field shrank to nothing between two labels.
+- **The merge target moved onto the route line**, beside the source and target
+  pills it describes, instead of occupying a full-width row above them.
+- **Branch rows** put the name and its tags together on the left, the
+  ahead/behind counters with both directions always visible in the middle, and
+  the relative time on the right. A branch that is level shows `≡` rather than
+  disappearing behind conditional rendering.
+- **Card titles** gained a 2px accent tick and a fading rule, so a section starts
+  somewhere specific instead of floating in the card.
+
+### Fixed
+
+- The hero's figure was reading `view.ahead`, which is the distance to the
+  **upstream**, while its label said "ahead of the merge target". It now reads
+  the target branch's own row from the snapshot, and shows `—` when the target is
+  not in the local branch list rather than inventing a number.
+- A row that was level with its upstream rendered nothing at all; it now shows an
+  explicit `≡`.
+
+### Notes
+
+- The stylesheet is split in two: `CHIP_STYLE` (composer row and requirement
+  picker) and `PANEL_STYLE` (the panel skin). The panel's stylesheet mounts only
+  while the panel is open, so a closed panel costs nothing.
+- Every colour still derives from a host theme token through `color-mix`; no
+  literal palette was introduced. `verify-css` enforces this and was extended for
+  the new structure.
+
 ## 0.3.0 — 2026-11-30
 
 ### Added

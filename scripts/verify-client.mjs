@@ -319,11 +319,11 @@ check('chip shows the branch name', barText.includes('feature/user-login'), barT
 check('chip reads the workspace view', fetchCalls.some(call => call.verb === 'view'), JSON.stringify(fetchCalls.map(c => c.verb)))
 
 // The chip is an inline tool-row control, not the old full-width dock strip.
-const styleText = findStyleText(barElement)
-check('chip uses the compact tool-row metrics', /\.bf-chip\{[^}]*height:28px/.test(styleText), styleText.match(/\.bf-chip\{[^}]*\}/)?.[0])
-check('chip is not a full-width dock bar', !styleText.includes('.bf-dock{') && !styleText.includes('.bf-bar{'))
-check('chip keeps a state dot', styleText.includes('.bf-chip-dot'))
-check('chip marks conflicts with the error colour', styleText.includes('.bf-chip-badge.is-error'))
+const chipStyleText = findStyleText(barElement)
+check('chip uses the compact tool-row metrics', /\.bf-chip\{[^}]*height:28px/.test(chipStyleText), chipStyleText.match(/\.bf-chip\{[^}]*\}/)?.[0])
+check('chip is not a full-width dock bar', !chipStyleText.includes('.bf-dock{') && !chipStyleText.includes('.bf-bar{'))
+check('chip keeps a state dot', chipStyleText.includes('.bf-chip-dot'))
+check('chip marks conflicts with the error colour', chipStyleText.includes('.bf-chip-badge.is-error'))
 
 // The panel is store-driven: click the bar's main action to open it. The tool
 // row now carries two chips (requirement, then branch), so the walker has to
@@ -384,6 +384,11 @@ openHandler?.({})
 
 const panelElement = await render(panel, { t: (key, vars) => key }, 'panel')
 check('panel renders without throwing', panelElement !== undefined && panelElement !== null)
+const panelStyleText = findStyleText(panelElement)
+// The chip sheet and the panel sheet are separate on purpose; assertions about
+// the panel read the panel sheet, and the ones about the composer row read the
+// chip sheet.
+const styleText = chipStyleText + panelStyleText
 const panelText = JSON.stringify(panelElement)
 check('panel lists changed files', panelText.includes('src/auth/login.ts'), panelText.slice(0, 200))
 check('panel offers the one-click flow', panelText.includes('panel.oneClick'), panelText.slice(0, 200))
@@ -408,8 +413,13 @@ check('branch card offers a refresh action', panelText.includes('panel.branch.re
 check('remote group renders even before any remote-only branch exists', panelText.includes('panel.branch.groupRemote'))
 
 // The header states the branch as a distinct pill rather than plain subtext.
-check('header shows the branch as a pill', styleText.includes('.bf-branch-pill'), styleText.slice(0, 200))
-check('header title is emphasised', /\.bf-title\{[^}]*font-size:15px/.test(styleText), styleText.match(/\.bf-title\{[^}]*\}/)?.[0])
+// The branch moved out of the header pill and into the hero, where it is the
+// largest piece of text in the panel.
+check('header shows the branch in the hero', styleText.includes('.bf-hero-name'), styleText.slice(0, 200))
+// The panel has no title bar any more: the hero is the first block, and it is
+// what carries the emphasis (a 21px branch name).
+check('the hero carries the emphasis', /\.bf-hero-name\{[^}]*font:[^;]*21px/.test(styleText), styleText.match(/\.bf-hero-name\{[^}]*\}/)?.[0])
+check('the panel has no title bar', !styleText.includes('.bf-head{'), styleText.match(/\.bf-head\{[^}]*\}/)?.[0])
 
 check('branch creation states that it fetches first', panelText.includes('panel.create.fetchesFirst'))
 

@@ -200,6 +200,27 @@ window.__ModuleLoader__.load({
       'need.clear': '不指定',
       'need.cancel': '取消',
       'need.footnote': '只记录这个会话在做哪个分支，不会切换当前分支，也不改动工作区。',
+      'panel.baselineLabel': '基线',
+      'panel.targetLabel': '合并目标',
+      'panel.hero.current': '当前分支',
+      'panel.hero.clean': '工作区干净',
+      'panel.hero.dirty': '{count} 个改动未提交',
+      'panel.hero.conflicts': '{count} 个冲突',
+      'panel.hero.tracking': '跟踪',
+      'panel.hero.noUpstream': '尚未关联远端',
+      'panel.hero.baseline': '基线',
+      'panel.hero.gapTo': '距 {target} 尚未合并',
+      'panel.hero.commits': '提交',
+      'panel.hero.commitsUnmerged': '个提交',
+      'panel.hero.behindUpstream': '落后远端 {count}',
+      'panel.hero.upToDate': '与远端一致',
+      'panel.strip.worktree': '工作区',
+      'panel.strip.clean': '干净',
+      'panel.strip.changes': '{count} 个改动',
+      'panel.strip.local': '本地',
+      'panel.strip.remote': '仅远端',
+      'panel.strip.files': '改动文件',
+      'panel.strip.conflicts': '冲突',
       'panel.title': '分支流程',
       'panel.subtitle': '基线 {baseline} · 合并目标 {target}',
       'panel.close': '关闭',
@@ -226,7 +247,6 @@ window.__ModuleLoader__.load({
       'panel.branch.search': '搜索分支名…',
       'panel.branch.searchClear': '清空搜索',
       'panel.branch.noMatch': '没有匹配的分支',
-      'panel.branch.refreshHint': '先拉取远端，再重新读取分支列表（同事新推的分支会出现在这里）',
       'panel.branch.refreshLocalOnly': '远端拉取失败，仅刷新了本地视图',
       'panel.branch.refreshed': '分支列表已刷新，共 {count} 个',
       'panel.branch.groupLocal': '本地分支',
@@ -272,9 +292,21 @@ window.__ModuleLoader__.load({
       'panel.stageProtected': '{branch} 是基线分支，不能直接合并',
       'panel.stageOnStage': '当前已经在 {target} 上',
       'panel.stageDetached': '分离 HEAD 状态下无法合并',
+      'panel.branch.lastCommit': '最近提交：{age} 前',
+      'panel.branch.localAside': '↑↓ 对比上游',
+      'panel.branch.remoteOnly': '仅远端',
+      'panel.branch.remoteOnly': 'Remote only',
+      'panel.branch.remoteAside': '点击展开后切换会创建本地分支',
       'panel.branch.current': '当前',
       'panel.branch.environment': '环境',
       'panel.branch.protected': '受保护',
+      'panel.branch.update': '更新到远端',
+      'panel.branch.updateHint': '更新该分支',
+      'panel.branch.updating': '更新中…',
+      'panel.branch.updated': '{branch} 已更新到 {upstream}',
+      'panel.branch.upToDate': '{branch} 已是最新',
+      'panel.branch.updateCurrent': '{branch} 是当前分支，请用「拉取并更新本地」',
+      'panel.branch.updateFailed': '更新 {branch} 失败：{detail}',
       'panel.branch.switch': '切换',
       'panel.branch.delete': '删除',
       'panel.branch.deleteConfirm': '删除本地分支 {branch}？',
@@ -284,6 +316,7 @@ window.__ModuleLoader__.load({
       'panel.create.description': '英文简述',
       'panel.create.placeholder': 'user-login',
       'panel.create.preview': '将创建',
+      'panel.create.describe': '需求描述',
       'panel.create.describePlaceholder': '用一句话描述需求，例如：给学员列表加导出功能',
       'panel.create.ai': 'AI 生成分支名',
       'panel.create.aiBusy': '生成中…',
@@ -379,6 +412,27 @@ window.__ModuleLoader__.load({
       'need.clear': 'None',
       'need.cancel': 'Cancel',
       'need.footnote': 'This only records which branch the conversation is about. It does not switch the current branch or touch the worktree.',
+      'panel.baselineLabel': 'Baseline',
+      'panel.targetLabel': 'Merge target',
+      'panel.hero.current': 'Current branch',
+      'panel.hero.clean': 'Clean worktree',
+      'panel.hero.dirty': '{count} uncommitted',
+      'panel.hero.conflicts': '{count} conflicts',
+      'panel.hero.tracking': 'Tracking',
+      'panel.hero.noUpstream': 'No upstream yet',
+      'panel.hero.baseline': 'Baseline',
+      'panel.hero.gapTo': 'Not yet in {target}',
+      'panel.hero.commits': 'commits',
+      'panel.hero.commitsUnmerged': 'commits',
+      'panel.hero.behindUpstream': '{count} behind remote',
+      'panel.hero.upToDate': 'Up to date',
+      'panel.strip.worktree': 'Worktree',
+      'panel.strip.clean': 'Clean',
+      'panel.strip.changes': '{count} changes',
+      'panel.strip.local': 'Local',
+      'panel.strip.remote': 'Remote only',
+      'panel.strip.files': 'Files',
+      'panel.strip.conflicts': 'Conflicts',
       'panel.title': 'Branch flow',
       'panel.subtitle': 'Baseline {baseline} · Merge target {target}',
       'panel.close': 'Close',
@@ -405,7 +459,6 @@ window.__ModuleLoader__.load({
       'panel.branch.search': 'Search branches…',
       'panel.branch.searchClear': 'Clear search',
       'panel.branch.noMatch': 'No matching branch',
-      'panel.branch.refreshHint': 'Fetch the remote, then re-read the branch list (branches your colleagues pushed show up here)',
       'panel.branch.refreshLocalOnly': 'Fetch failed; only the local view was refreshed',
       'panel.branch.refreshed': 'Branch list refreshed: {count} branches',
       'panel.branch.groupLocal': 'Local',
@@ -454,6 +507,13 @@ window.__ModuleLoader__.load({
       'panel.branch.current': 'current',
       'panel.branch.environment': 'environment',
       'panel.branch.protected': 'protected',
+      'panel.branch.update': 'Update from remote',
+      'panel.branch.updateHint': 'Update this branch',
+      'panel.branch.updating': 'Updating…',
+      'panel.branch.updated': '{branch} updated to {upstream}',
+      'panel.branch.upToDate': '{branch} is already up to date',
+      'panel.branch.updateCurrent': '{branch} is the current branch — use “Pull and update local”',
+      'panel.branch.updateFailed': 'Could not update {branch}: {detail}',
       'panel.branch.switch': 'Switch',
       'panel.branch.delete': 'Delete',
       'panel.branch.deleteConfirm': 'Delete local branch {branch}?',
@@ -463,6 +523,7 @@ window.__ModuleLoader__.load({
       'panel.create.description': 'Short description',
       'panel.create.placeholder': 'user-login',
       'panel.create.preview': 'Will create',
+      'panel.create.describe': 'Describe the work',
       'panel.create.describePlaceholder': 'Describe the work in one line, e.g. add export to the student list',
       'panel.create.ai': 'AI suggest name',
       'panel.create.aiBusy': 'Generating…',
@@ -555,15 +616,21 @@ window.__ModuleLoader__.load({
     //#endregion
 
     //#region styles
-    // One visual grammar for every control in this plugin: pill geometry, a
-    // brand-tinted surface, and a hover that deepens the fill. Colours come
-    // from host theme tokens only, mixed with color-mix so light and dark
-    // themes both derive their own shades instead of hard-coding two palettes.
-    const STYLE = [
+    // One visual grammar, ported from the preview set.
+    //
+    // The panel is built from a single light model: surfaces are lighter at the
+    // top, shadows offset down, and exactly one figure in the hero carries the
+    // accent colour. Buttons have three intents (primary filled / soft top-lit /
+    // quiet until hovered) so a row never reads as five equal choices.
+    //
+    // Every colour derives from a host theme token through color-mix, which is
+    // what keeps light and dark correct without a second palette. verify-css
+    // enforces that rule.
+    //#endregion
+    //#region styles: chip and requirement picker (composer row)
+
+    const CHIP_STYLE = [
       // ── Chip (composer tool row) ────────────────────────────────────
-      // The chip lives in the composer tool row (`conversation.input.right`,
-      // immediately left of the model selector). It follows the host brand-chip
-      // language: a calm tinted capsule that lifts on hover.
       '.bf-chip{display:inline-flex;align-items:center;gap:6px;height:28px;min-width:0;flex:0 1 auto;max-width:min(45vw,420px);padding:0 9px;margin:0 2px 0 0;border:1px solid transparent;border-radius:999px;background:var(--dsw-alias-state-business-tertiary,var(--dsw-alias-bg-layer-2));color:var(--dsw-alias-label-secondary);font-size:12px;line-height:20px;font-family:inherit;cursor:pointer;white-space:nowrap;box-sizing:border-box;transition:background .16s ease,box-shadow .16s ease,border-color .16s ease,transform .16s ease}',
       '.bf-chip:hover{background:color-mix(in srgb,var(--dsw-alias-state-business-tertiary,var(--dsw-alias-bg-layer-2)) 72%,var(--dsw-alias-brand-primary));border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 26%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px color-mix(in srgb,var(--dsw-alias-brand-primary) 14%,transparent);color:var(--dsw-alias-label-primary)}',
       '.bf-chip:active{transform:translateY(.5px)}',
@@ -575,166 +642,345 @@ window.__ModuleLoader__.load({
       '.bf-chip-badge{flex:none;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 14%,transparent);color:var(--dsw-alias-state-business-primary,var(--dsw-alias-label-primary));font-size:10px;font-weight:600;line-height:17px;text-align:center;box-sizing:border-box}',
       '.bf-chip-badge.is-error{background:var(--dsw-alias-state-error-primary);color:#fff}',
       '.bf-chip-track{flex:none;font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
+
       // ── Requirement chip (left of the branch chip) ──────────────────
-      // One family with the branch chip: same geometry, same tokens, same hover,
-      // same focus ring — and no visible edge at rest. The only difference is the
-      // leading indicator: a state dot in the same glow language as the branch
-      // chip's, grey while nothing is chosen and brand-coloured once it is.
       '.bf-need{display:inline-flex;align-items:center;gap:6px;height:28px;min-width:0;flex:0 1 auto;max-width:min(38vw,340px);padding:0 9px;margin:0 2px 0 0;border:1px solid transparent;border-radius:999px;background:var(--dsw-alias-state-business-tertiary,var(--dsw-alias-bg-layer-2));color:var(--dsw-alias-label-secondary);font-size:12px;line-height:20px;font-family:inherit;cursor:pointer;white-space:nowrap;box-sizing:border-box;transition:background .16s ease,box-shadow .16s ease,border-color .16s ease,transform .16s ease}',
       '.bf-need:hover{background:color-mix(in srgb,var(--dsw-alias-state-business-tertiary,var(--dsw-alias-bg-layer-2)) 72%,var(--dsw-alias-brand-primary));border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 26%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px color-mix(in srgb,var(--dsw-alias-brand-primary) 14%,transparent);color:var(--dsw-alias-label-primary)}',
       '.bf-need:active{transform:translateY(.5px)}',
       '.bf-need:focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-alias-brand-primary);outline-offset:2px}',
-      // The dot keeps the branch chip's soft halo: a solid core plus a 2.5px ring
-      // of the same colour at low alpha. Grey until chosen, brand once it is.
       '.bf-need-dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary));box-shadow:0 0 0 2.5px color-mix(in srgb,var(--dsw-alias-label-secondary) 16%,transparent);transition:background .16s ease,box-shadow .16s ease}',
       '.bf-need.is-set .bf-need-dot{background:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));box-shadow:0 0 0 2.5px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 18%,transparent)}',
       '.bf-need-label{flex:none;font-size:12px;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
       '.bf-need-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-primary);font-weight:600;letter-spacing:.005em}',
-      // ── Layout helpers ──────────────────────────────────────────────
+
+      // ── Requirement picker (frame overlay) ──────────────────────────
+      '.bf-picker{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(520px,92vw);max-height:min(78vh,640px);display:flex;flex-direction:column;background:var(--dsw-alias-bg-overlay);border:none;border-radius:var(--dsw-radius-panel,20px);box-shadow:0 32px 80px rgba(0,0,0,.32),0 4px 16px rgba(0,0,0,.14),inset 0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent);pointer-events:auto;z-index:61;overflow:hidden;color:var(--dsw-alias-label-primary);font-size:13px;font-family:inherit;animation:bf-rise .2s cubic-bezier(.2,.8,.3,1)}',
+      '.bf-picker-head{display:flex;align-items:center;gap:10px;padding:14px 16px 13px;border-bottom:1px solid var(--dsw-alias-border-l1)}',
+      '.bf-picker-title{font-size:15px;font-weight:650;letter-spacing:.01em;flex:none}',
+      '.bf-picker-body{display:flex;flex-direction:column;gap:10px;padding:14px 16px;min-height:0;overflow:hidden}',
+      '.bf-picker-list{display:flex;flex-direction:column;gap:1px;min-height:0;max-height:min(46vh,340px);overflow:auto;border-radius:9px;padding:4px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 3%,var(--dsw-alias-bg-layer-2));box-shadow:0 0 0 1px var(--dsw-alias-border-l1)}',
+      '.bf-picker-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border:none;border-radius:6px;background:none;color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12px;line-height:20px;text-align:left;cursor:pointer;transition:background .12s ease}',
+      '.bf-picker-item:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,transparent)}',
+      '.bf-picker-item.is-active{background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 10%,transparent)}',
+      '.bf-picker-item .name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}',
+      '.bf-picker-item .meta{flex:none;margin-left:auto;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary));font-size:11px}',
+      '.bf-picker-foot{display:flex;align-items:center;gap:8px;padding:0 16px 14px;min-width:0}',
+      // ── Shared control surface (the picker renders buttons, a search field
+      // and group headers, and it mounts only this sheet) ──────────────
       '.bf-spacer{flex:1;min-width:8px}',
-      '.bf-sep{width:1px;height:12px;background:var(--dsw-alias-border-l1);flex:none}',
-      // ── Buttons: one base, three intents ────────────────────────────
-      // A single button grammar: pill radius, 1px tinted edge, tinted fill, and a
-      // hover that deepens the fill rather than only recolouring the border.
-      '.bf-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-size:12px;font-weight:500;line-height:20px;font-family:inherit;cursor:pointer;white-space:nowrap;box-sizing:border-box;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .12s ease,color .15s ease}',
-      '.bf-btn:hover:not(:disabled){border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 30%,var(--dsw-alias-border-l1));background:color-mix(in srgb,var(--dsw-alias-brand-primary) 8%,var(--dsw-alias-bg-layer-2));box-shadow:0 1px 2px rgba(0,0,0,.05)}',
+      '.bf-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 12px 1px;border:none;border-radius:8px;font:inherit;font-size:12.5px;font-weight:500;letter-spacing:0;line-height:1;cursor:pointer;white-space:nowrap;box-sizing:border-box;background:linear-gradient(180deg,var(--dsw-alias-bg-overlay) 0%,color-mix(in srgb,var(--dsw-alias-label-primary) 3%,var(--dsw-alias-bg-overlay)) 100%);color:var(--dsw-alias-label-primary);box-shadow:0 0 0 1px var(--dsw-alias-border-l2),0 1px 0 color-mix(in srgb,#fff 90%,transparent) inset,0 1px 2px color-mix(in srgb,#000 4%,transparent);transition:background .14s ease,box-shadow .14s ease,transform .1s ease}',
+      '.bf-btn:hover:not(:disabled){background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-label-primary) 2%,var(--dsw-alias-bg-overlay)) 0%,color-mix(in srgb,var(--dsw-alias-label-primary) 6%,var(--dsw-alias-bg-overlay)) 100%);box-shadow:0 0 0 1px var(--dsw-alias-border-l3),0 1px 0 color-mix(in srgb,#fff 90%,transparent) inset,0 2px 5px color-mix(in srgb,#000 7%,transparent)}',
       '.bf-btn:active:not(:disabled){transform:translateY(.5px)}',
-      '.bf-btn:focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-alias-brand-primary);outline-offset:2px}',
-      '.bf-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}',
-      // Primary: a deep, low-saturation fill rather than a bright brand block.
-      // A near-black gradient reads as "premium" and keeps the eye on content;
-      // brand colour survives only in the glow and the focus ring.
-      '.bf-btn.primary{border-color:transparent;background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-label-primary) 84%,var(--dsw-alias-brand-primary)) 0%,color-mix(in srgb,var(--dsw-alias-label-primary) 94%,var(--dsw-alias-brand-primary)) 100%);color:var(--dsw-alias-bg-base);box-shadow:0 1px 2px rgba(0,0,0,.18),0 3px 12px color-mix(in srgb,#000 22%,transparent);text-shadow:none}',
-      '.bf-btn.primary:hover:not(:disabled){background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-label-primary) 88%,var(--dsw-alias-brand-primary)) 0%,color-mix(in srgb,var(--dsw-alias-label-primary) 97%,var(--dsw-alias-brand-primary)) 100%);box-shadow:0 2px 6px rgba(0,0,0,.22),0 6px 20px color-mix(in srgb,var(--dsw-alias-brand-primary) 22%,transparent)}',
-      // Danger stays quiet until hovered: it deletes things, it should not shout.
-      '.bf-btn.danger{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 18%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 5%,transparent)}',
-      '.bf-btn.danger:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 12%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 38%,transparent);box-shadow:0 1px 6px color-mix(in srgb,var(--dsw-alias-state-error-primary) 16%,transparent)}',
-      // ── Overlay, panel, header ──────────────────────────────────────
-      '.bf-backdrop{position:fixed;inset:0;background:color-mix(in srgb,#000 34%,transparent);backdrop-filter:blur(2px);pointer-events:auto;z-index:60;animation:bf-fade .16s ease}',
-      '@keyframes bf-fade{from{opacity:0}to{opacity:1}}',
-      '@keyframes bf-rise{from{opacity:0;transform:translate(-50%,calc(-50% + 8px))}to{opacity:1;transform:translate(-50%,-50%)}}',
-      '.bf-panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(880px,92vw);max-height:84vh;display:flex;flex-direction:column;background:var(--dsw-alias-bg-overlay);border:none;border-radius:20px;box-shadow:0 32px 80px rgba(0,0,0,.32),0 4px 16px rgba(0,0,0,.14),inset 0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent);pointer-events:auto;z-index:61;overflow:hidden;color:var(--dsw-alias-label-primary);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,ui-sans-serif,system-ui,var(--ds-font-family-sans,sans-serif);animation:bf-rise .2s cubic-bezier(.2,.8,.3,1)}',
-      // A hairline of brand colour across the header edge ties the sheet together.
-      '.bf-head{display:flex;align-items:center;gap:10px;padding:14px 16px 13px;border-bottom:1px solid var(--dsw-alias-border-l1);background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 5%,transparent),transparent)}',
-      '.bf-title{font-size:15px;font-weight:650;color:var(--dsw-alias-label-primary);letter-spacing:.01em;flex:none}',
-      '.bf-sub{font-size:12px;color:var(--dsw-alias-label-secondary);flex:none}',
-      '.bf-branch-pill{display:inline-flex;align-items:center;gap:6px;height:24px;max-width:220px;padding:0 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 24%,transparent);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,transparent);color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:600;line-height:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}',
-      '.bf-body{padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:12px}',
-      // ── Cards ───────────────────────────────────────────────────────
-      '.bf-card{position:relative;border:none;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 3%,var(--dsw-alias-bg-layer-1));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 6%,transparent)}',
-      // A conflict is the one state that must not look like the others: a red
-      // edge and a tinted fill mark the card as blocking before any text is read.
-      '.bf-card-conflict{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 7%,var(--dsw-alias-bg-layer-1));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-error-primary) 32%,transparent)}',
-      '.bf-conflict-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--dsw-alias-state-error-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--dsw-alias-state-error-primary) 18%,transparent)}',
-      '.bf-files-conflict{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 5%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 22%,transparent)}',
-      '.bf-card-title{font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary);display:flex;align-items:center;gap:8px;letter-spacing:.01em}',
-      '.bf-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}',
-      // ── File list and toggles ───────────────────────────────────────
-      '.bf-files{max-height:170px;overflow:auto;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:4px;background:var(--dsw-alias-bg-layer-2)}',
-      '.bf-file{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:7px;font-size:12px;cursor:pointer;transition:background .12s ease}',
-      '.bf-file:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,transparent)}',
-      '.bf-file.bf-file-active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,transparent)}',
-      '.bf-file input[type=checkbox],.bf-file input[type=radio]{accent-color:var(--dsw-alias-brand-primary);cursor:pointer;margin:0;flex:none}',
-      '.bf-toggle{height:22px;display:inline-flex;align-items:center;gap:4px;padding:0 9px;border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 22%,var(--dsw-alias-border-l1));border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent);color:var(--dsw-alias-state-business-primary,var(--dsw-alias-label-secondary));font-size:11px;font-weight:500;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .14s ease,border-color .14s ease}',
-      '.bf-toggle:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-brand-primary) 13%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 36%,transparent)}',
-      '.bf-file span.path{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl;text-align:left}',
-      '.bf-tag{font-size:10px;font-weight:500;padding:1px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2);white-space:nowrap}',
-      '.bf-tag.conflict{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 45%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 10%,transparent)}',
-      // ── Inputs (iOS-style: filled, no hard border, soft inner shadow) ──
-      // iOS fields are flat fills with generous radii and a focus ring that
-      // grows outward, never a heavy outline. The native control chrome is
-      // removed so `select` matches the text fields instead of the OS widget.
-      //
-      // Fills use background-color, never the `background` shorthand: the
-      // shorthand resets background-image, which would erase the select chevron
-      // painted below and let the native arrow show through.
-      '.bf-input,.bf-select{appearance:none;-webkit-appearance:none;height:34px;border-radius:10px;border:1px solid transparent;background-color:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,var(--dsw-alias-bg-layer-2));color:var(--dsw-alias-label-primary);padding:0 11px;font-size:13px;line-height:20px;font-family:-apple-system,BlinkMacSystemFont,ui-sans-serif,system-ui,var(--ds-font-family-sans,sans-serif);box-sizing:border-box;box-shadow:inset 0 1px 2px color-mix(in srgb,#000 4%,transparent);transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease}',
-      '.bf-input::placeholder{color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
-      '.bf-input:hover:not(:disabled),.bf-select:hover:not(:disabled){background-color:color-mix(in srgb,var(--dsw-alias-label-primary) 9%,var(--dsw-alias-bg-layer-2))}',
-      '.bf-input:focus,.bf-select:focus{outline:none;background-color:var(--dsw-alias-bg-layer-2);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 55%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--dsw-alias-brand-primary) 15%,transparent)}',
-      '.bf-input:disabled,.bf-select:disabled{opacity:.5;cursor:not-allowed}',
-      '.bf-input.msg{flex:1;min-width:220px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}',
-      // A custom chevron replaces the native arrow the appearance reset removed.
-      // The right padding reserves its space so long option text never runs under it.
-      '.bf-select{padding-right:32px;background-image:linear-gradient(45deg,transparent 50%,var(--dsw-alias-label-secondary) 50%),linear-gradient(135deg,var(--dsw-alias-label-secondary) 50%,transparent 50%);background-position:calc(100% - 16px) calc(50% + 1px),calc(100% - 11px) calc(50% + 1px);background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}',
-      '.bf-select:focus{background-image:linear-gradient(45deg,transparent 50%,var(--dsw-alias-label-primary) 50%),linear-gradient(135deg,var(--dsw-alias-label-primary) 50%,transparent 50%)}',
-      '.bf-select::-ms-expand{display:none}',
-      // The popup list is drawn by the OS, not by the select box. Without an
-      // explicit surface it falls back to the system dark palette, which is the
-      // black flash seen when the list opens and closes.
-      '.bf-select option{background-color:var(--dsw-alias-bg-overlay);color:var(--dsw-alias-label-primary)}',
-      '.bf-select option:checked{background-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 16%,var(--dsw-alias-bg-overlay));color:var(--dsw-alias-label-primary)}',
-      // A select that shares the row with a label: it grows, then truncates its
-      // own text, so a 50-character branch name never widens the card.
-      '.bf-select-grow{flex:1 1 auto;min-width:0;max-width:100%;text-overflow:ellipsis}',
-      // The merge route: source → target as two pills. Each pill truncates
-      // independently, and the arrow keeps its own space so the row stays tidy.
-      '.bf-route{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:nowrap}',
-      '.bf-route-pill{min-width:0;max-width:min(46%,320px);height:24px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent);color:var(--dsw-alias-label-secondary);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}',
-      '.bf-route-pill.is-target{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,transparent);color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));font-weight:500}',
-      '.bf-route-arrow{flex:none;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary));font-size:12px;line-height:1}',
-      // ── Notes and text ──────────────────────────────────────────────
-      '.bf-hint{font-size:11px;line-height:1.5;color:var(--dsw-alias-label-secondary)}',
-      '.bf-hint.ok{color:var(--dsw-alias-state-success-primary)}',
-      '.bf-hint.err{color:var(--dsw-alias-state-error-primary)}',
-      '.bf-list{display:flex;flex-direction:column;max-height:220px;overflow:auto;gap:1px}',
-      // Search field: the iOS "inset rounded search" look — flat fill, no
-      // border at rest, and a ring that appears only on focus.
-      '.bf-search{display:flex;align-items:center;gap:7px;height:34px;padding:0 11px;border:1px solid transparent;border-radius:10px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,var(--dsw-alias-bg-layer-2));box-shadow:inset 0 1px 2px color-mix(in srgb,#000 4%,transparent);transition:background .16s ease,border-color .16s ease,box-shadow .16s ease}',
-      '.bf-search:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 9%,var(--dsw-alias-bg-layer-2))}',
-      '.bf-search:focus-within{background:var(--dsw-alias-bg-layer-2);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 55%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--dsw-alias-brand-primary) 15%,transparent)}',
-      '.bf-search-icon{flex:none;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary));font-size:14px;line-height:1}',
-      '.bf-search-input{flex:1;min-width:0;height:100%;border:none;outline:none;background:none;color:var(--dsw-alias-label-primary);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,ui-sans-serif,system-ui,var(--ds-font-family-sans,sans-serif);padding:0}',
-      '.bf-search-input::placeholder{color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
-      '.bf-search-clear{flex:none;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:none;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 12%,transparent);color:var(--dsw-alias-bg-layer-2);font-size:9px;line-height:1;font-family:inherit;cursor:pointer;transition:background .14s ease}',
+      '.bf-btn:disabled{opacity:.45;cursor:not-allowed}',
+      // A disabled primary keeps its shape and its label: fading a filled button
+      // to 45% reads as a rendering bug, not as "not available yet".
+      '.bf-btn.primary:disabled{opacity:1;background:color-mix(in srgb,var(--dsw-alias-label-primary) 22%,var(--dsw-alias-bg-overlay));color:color-mix(in srgb,var(--dsw-alias-bg-overlay) 88%,var(--dsw-alias-label-primary));box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 12%,transparent) inset;cursor:not-allowed}',
+      '.bf-btn:focus-visible{outline:2px solid color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 70%,transparent);outline-offset:1.5px}',
+      '.bf-btn.primary{font-weight:500;background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-label-primary) 92%,#fff) 0%,var(--dsw-alias-label-primary) 62%,color-mix(in srgb,var(--dsw-alias-label-primary) 96%,#000) 100%);color:var(--dsw-alias-bg-base);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 88%,#000) inset,0 1px 0 color-mix(in srgb,#fff 22%,transparent) inset,0 1px 2px color-mix(in srgb,#000 20%,transparent)}',
+      '.bf-btn.quiet{background:none;color:var(--dsw-alias-label-secondary);box-shadow:none;font-weight:450;padding:0 10px 1px}',
+      '.bf-btn.quiet:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,transparent);color:var(--dsw-alias-label-primary);box-shadow:0 0 0 1px var(--dsw-alias-border-l1)}',
+      '.bf-btn.danger{background:none;color:var(--dsw-alias-state-error-primary);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-error-primary) 18%,transparent)}',
+      '.bf-search{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-label-primary) 2%,var(--dsw-alias-bg-overlay)) 0%,var(--dsw-alias-bg-overlay) 100%);box-shadow:0 0 0 1px var(--dsw-alias-border-l2),0 1px 2px color-mix(in srgb,#000 5%,transparent) inset;transition:box-shadow .15s ease}',
+      '.bf-search:focus-within{box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 55%,transparent),0 0 0 3px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 13%,transparent)}',
+      '.bf-search-glyph{flex:none;font-size:12px;line-height:1;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-search-input{flex:1;min-width:0;height:100%;border:none;outline:none;background:none;color:var(--dsw-alias-label-primary);font-size:12.5px;font-family:inherit;padding:0}',
+      '.bf-search-input::placeholder{color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-search-clear{flex:none;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:none;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 12%,transparent);color:var(--dsw-alias-bg-overlay);font-size:9px;line-height:1;font-family:inherit;cursor:pointer}',
       '.bf-search-clear:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 22%,transparent)}',
-      // Two collapsible groups: a quiet header row that reads as a section, not
-      // as another control competing with the branch rows below it.
-      '.bf-group{display:flex;flex-direction:column;gap:2px}',
-      '.bf-group+.bf-group{margin-top:10px;padding-top:10px;border-top:1px solid var(--dsw-alias-border-l1)}',
-      '.bf-group-head{display:flex;align-items:center;gap:8px;width:100%;height:26px;padding:0 8px;border:none;border-radius:7px;background:none;color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12px;font-weight:600;line-height:20px;cursor:pointer;text-align:left;transition:background .12s ease}',
-      '.bf-group-head:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent)}',
-      '.bf-group-caret{flex:none;width:10px;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary));font-size:10px;transition:transform .14s ease}',
+      '.bf-list{display:flex;flex-direction:column;max-height:220px;overflow:auto;gap:1px}',
+      '.bf-group{display:flex;flex-direction:column}',
+      '.bf-group+.bf-group{margin-top:12px;padding-top:12px;border-top:1px solid var(--dsw-alias-border-l1)}',
+      '.bf-group-head{display:flex;align-items:center;gap:8px;padding:5px 8px;margin:0 -8px 3px;border:none;background:none;border-radius:7px;font:inherit;font-size:12px;font-weight:650;color:var(--dsw-alias-label-primary);cursor:pointer;text-align:left;transition:background .12s ease}',
+      '.bf-group-head:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,transparent)}',
+      '.bf-group-caret{flex:none;font-size:9px;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary));width:9px;transition:transform .14s ease}',
       '.bf-group-caret.is-open{transform:rotate(90deg)}',
       '.bf-group-name{flex:none}',
-      '.bf-group-count{flex:none;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,transparent);color:var(--dsw-alias-state-business-primary,var(--dsw-alias-label-secondary));font-size:10px;font-weight:600;line-height:17px;text-align:center;box-sizing:border-box}',
-      '.bf-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;font-size:12px;transition:background .12s ease}',
-      '.bf-item:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent)}',
-      '.bf-item .name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-      '.bf-item .meta{color:var(--dsw-alias-label-secondary);font-size:11px}',
-      '.bf-notice{padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.5;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2)}',
-      '.bf-notice.ok{color:var(--dsw-alias-state-success-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 38%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-success-primary) 9%,transparent)}',
-      '.bf-notice.err{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 40%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 9%,transparent)}',
-      '.bf-notice.warn{color:var(--dsw-alias-state-warn-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 40%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 9%,transparent)}',
-      '.bf-steps{display:flex;flex-direction:column;gap:3px;font-size:11px;line-height:1.55;color:var(--dsw-alias-label-secondary)}',
-      '.bf-close{margin-left:auto}',
-      '.bf-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}',
-      // ── Requirement picker ─────────────────────────────────────────
-      // A compact sibling of the panel, not a different species: same overlay
-      // surface, same 20px sheet, same shadow, same backdrop at 60/61. Only the
-      // size differs — it answers one question, so it opens a small sheet
-      // instead of the full panel.
-      '.bf-picker{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(520px,92vw);max-height:min(78vh,640px);display:flex;flex-direction:column;background:var(--dsw-alias-bg-overlay);border:none;border-radius:20px;box-shadow:0 32px 80px rgba(0,0,0,.32),0 4px 16px rgba(0,0,0,.14),inset 0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent);pointer-events:auto;z-index:61;overflow:hidden;color:var(--dsw-alias-label-primary);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,ui-sans-serif,system-ui,var(--ds-font-family-sans,sans-serif);animation:bf-rise .2s cubic-bezier(.2,.8,.3,1)}',
-      '.bf-picker-head{display:flex;align-items:center;gap:10px;padding:14px 16px 13px;border-bottom:1px solid var(--dsw-alias-border-l1);background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 5%,transparent),transparent)}',
-      '.bf-picker-title{font-size:15px;font-weight:650;color:var(--dsw-alias-label-primary);letter-spacing:.01em;flex:none}',
-      '.bf-picker-body{display:flex;flex-direction:column;gap:10px;padding:14px 16px;min-height:0;overflow:hidden}',
-      '.bf-picker-list{display:flex;flex-direction:column;gap:1px;min-height:0;max-height:min(46vh,340px);overflow:auto;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:4px;background:var(--dsw-alias-bg-layer-2)}',
-      // Rows copy the panel's branch rows exactly: same inherited UI font, same
-      // 12px/600 name. A monospace stack at a fractional size (the first cut used
-      // `ui-monospace` at 11.5px) falls back to a hinted bitmap face on Windows
-      // and renders visibly blurrier than the rest of the panel.
-      '.bf-picker-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border:none;border-radius:8px;background:none;color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12px;line-height:20px;text-align:left;cursor:pointer;transition:background .12s ease}',
-      '.bf-picker-item:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent)}',
-      '.bf-picker-item.is-active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,transparent)}',
-      '.bf-picker-item .name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}',
-      '.bf-picker-item .meta{flex:none;margin-left:auto;color:var(--dsw-alias-label-secondary);font-size:11px}',
-      '.bf-picker-foot{display:flex;align-items:center;gap:8px;padding:0 16px 14px;min-width:0}',
-      // Respect a reduced-motion preference: the lift and rise are decoration.
-      '@media (prefers-reduced-motion:reduce){.bf-backdrop,.bf-panel,.bf-picker{animation:none}.bf-btn,.bf-chip,.bf-need,.bf-toggle,.bf-input,.bf-select{transition:none}.bf-btn:active:not(:disabled),.bf-chip:active,.bf-need:active{transform:none}}',
+      '.bf-group-count{flex:none;min-width:18px;height:16px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 10%,transparent);color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));font:600 9.5px/16px var(--font-sans,-apple-system,sans-serif);text-align:center;box-sizing:border-box;font-variant-numeric:tabular-nums}',
+      '.bf-group-aside{font-size:10px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-tag{flex:none;font:500 9px/15px var(--font-sans,-apple-system,sans-serif);padding:0 5px;height:15px;border-radius:4px;box-shadow:0 0 0 1px var(--dsw-alias-border-l2);color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary));white-space:nowrap;text-transform:uppercase;letter-spacing:.05em;box-sizing:border-box}',
+      '.bf-tag.env{box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-warn-primary) 34%,transparent);color:var(--dsw-alias-state-warn-primary)}',
+      '.bf-hint{font-size:11px;line-height:1.5;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary));letter-spacing:-.004em}',
+      '.bf-hint b{color:var(--dsw-alias-label-secondary);font-weight:550}',
+      // The picker is a modal too: it needs its own scrim.
+      '.bf-backdrop{position:fixed;inset:0;background:color-mix(in srgb,#000 34%,transparent);backdrop-filter:blur(2px);pointer-events:auto;z-index:60;animation:bf-fade .16s ease}',
+      '@keyframes bf-fade{from{opacity:0}to{opacity:1}}',
     ].join('\n')
 
+    // The panel is skinned separately: it is a different surface from the
+    // composer row, and its styles are only needed while it is open.
+    const PANEL_STYLE = [
+      // ── shell ──────────────────────────────────────────────────────
+      '@keyframes bf-fade{from{opacity:0}to{opacity:1}}',
+      '@keyframes bf-rise{from{opacity:0;transform:translate(-50%,calc(-50% + 8px))}to{opacity:1;transform:translate(-50%,-50%)}}',
+      '.bf-backdrop{position:fixed;inset:0;background:color-mix(in srgb,#000 34%,transparent);backdrop-filter:blur(2px);pointer-events:auto;z-index:60;animation:bf-fade .16s ease}',
+      '.bf-panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(1000px,94vw);max-height:86vh;display:flex;flex-direction:column;background:var(--dsw-alias-bg-overlay);border:none;border-radius:var(--dsw-radius-panel,28px);box-shadow:0 1px 2px color-mix(in srgb,#000 8%,transparent),0 24px 64px -16px color-mix(in srgb,#000 34%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent);pointer-events:auto;z-index:61;overflow:hidden;color:var(--dsw-alias-label-primary);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",ui-sans-serif,system-ui,var(--ds-font-family-sans,sans-serif);animation:bf-rise .2s cubic-bezier(.2,.8,.3,1)}',
+
+      // ── header ─────────────────────────────────────────────────────
+
+      // ── hero ───────────────────────────────────────────────────────
+      // The hero is the panel's first block now, so it owns the top rounding.
+      '.bf-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:flex-end;gap:20px;padding:20px 22px 17px;border-bottom:1px solid var(--dsw-alias-border-l2);background:linear-gradient(102deg,color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 5%,transparent) 0%,transparent 58%);border-radius:var(--dsw-radius-panel,28px) var(--dsw-radius-panel,28px) 0 0;flex:none}',
+      // Icon buttons: the only chrome in the panel that is not a labelled control.
+      '.bf-tools{position:absolute;top:9px;right:12px;display:flex;align-items:center;gap:2px;z-index:2}',
+      '.bf-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:none;border-radius:7px;background:none;color:var(--dsw-alias-label-secondary);font:inherit;font-size:15px;line-height:1;cursor:pointer;transition:background .14s ease,color .14s ease,transform .18s ease}',
+      '.bf-icon-btn:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-label-primary) 8%,transparent);color:var(--dsw-alias-label-primary)}',
+      // A quarter turn on the refresh glyph: the cheapest possible signal that the
+      // click did something, and it costs one transform.
+      '.bf-icon-btn:first-child:hover:not(:disabled){transform:rotate(45deg)}',
+      '.bf-icon-btn:active:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-label-primary) 12%,transparent)}',
+      '.bf-icon-btn:disabled{opacity:.4;cursor:not-allowed}',
+      '.bf-icon-btn:focus-visible{outline:2px solid color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 70%,transparent);outline-offset:1px}',
+      // Close turns red only when reached for, matching the old behaviour.
+      '.bf-icon-btn.bf-close:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 12%,transparent);color:var(--dsw-alias-state-error-primary)}',
+      '.bf-hero-main{display:flex;flex-direction:column;gap:7px;min-width:0}',
+      '.bf-hero-overline{display:flex;align-items:center;gap:7px;font-size:9.5px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-hero-overline .live{display:inline-flex;align-items:center;gap:5px;letter-spacing:.06em;color:var(--dsw-alias-state-success-primary)}',
+      '.bf-hero-overline .live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--dsw-alias-state-success-primary);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--dsw-alias-state-success-primary) 20%,transparent)}',
+      '.bf-hero-overline .live.is-warn{color:var(--dsw-alias-state-error-primary)}',
+      '.bf-hero-overline .live.is-warn::before{background:var(--dsw-alias-state-error-primary);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--dsw-alias-state-error-primary) 22%,transparent)}',
+      '.bf-hero-name{display:flex;align-items:center;gap:9px;min-width:0;font:620 21px/1.3 ui-monospace,SFMono-Regular,"Cascadia Mono",Menlo,monospace;letter-spacing:-.03em;color:var(--dsw-alias-label-primary)}',
+      '.bf-hero-name .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.bf-hero-name .detached{color:var(--dsw-alias-state-warn-primary)}',
+      '.bf-hero-base{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary));flex-wrap:wrap}',
+      '.bf-hero-base code{font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dsw-alias-label-secondary);background:none;padding:0}',
+      '.bf-hero-base .mid{color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      // Reserved corner for the two icon buttons, so the figure never runs under them.
+      '.bf-hero-figure{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none;padding-right:66px}',
+      '.bf-hero-figure .k{font-size:9.5px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary));white-space:nowrap}',
+      '.bf-hero-figure .n{display:flex;align-items:baseline;gap:4px;font:640 30px/1.05 var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary)}',
+      '.bf-hero-figure .n small{font-size:11px;font-weight:500;letter-spacing:0;color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
+      '.bf-hero-figure .n.is-warn{color:var(--dsw-alias-state-warn-primary)}',
+      '.bf-hero-figure .n.is-ok{color:var(--dsw-alias-state-success-primary)}',
+      '.bf-hero-figure .delta{font:500 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+
+      // ── quiet strip ────────────────────────────────────────────────
+      '.bf-strip{display:flex;align-items:center;gap:0;padding:0 22px;height:36px;border-bottom:1px solid var(--dsw-alias-border-l1);background:color-mix(in srgb,var(--dsw-alias-label-primary) 1.5%,var(--dsw-alias-bg-overlay));flex:none;overflow:hidden}',
+      '.bf-strip .kv{display:flex;align-items:baseline;gap:5px;white-space:nowrap;min-width:0}',
+      '.bf-strip .kv+.kv{margin-left:16px;padding-left:16px;border-left:1px solid var(--dsw-alias-border-l1)}',
+      '.bf-strip .k{font-size:9.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-strip .v{font:600 12px/1 var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary)}',
+      '.bf-strip .v.is-ok{color:var(--dsw-alias-state-success-primary)}',
+      '.bf-strip .v.is-warn{color:var(--dsw-alias-state-warn-primary)}',
+      '.bf-strip .v.is-err{color:var(--dsw-alias-state-error-primary)}',
+
+      // ── body + cards ───────────────────────────────────────────────
+      '.bf-body{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:0}',
+      '.bf-card{display:flex;flex-direction:column;gap:11px;padding:14px 15px 15px;border-radius:var(--dsw-radius-lg,16px);background:var(--dsw-alias-bg-overlay);box-shadow:0 1px 0 color-mix(in srgb,#fff 90%,transparent) inset,0 1px 2px color-mix(in srgb,#000 4%,transparent),0 3px 8px -3px color-mix(in srgb,#000 7%,transparent),0 0 0 1px var(--dsw-alias-border-l1)}',
+      '.bf-card-title{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-card-title .tick{flex:none;width:2px;height:8px;border-radius:1px;background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 45%,transparent)}',
+      '.bf-card-title .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--dsw-alias-border-l2),transparent 85%)}',
+      '.bf-card-conflict{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 6%,var(--dsw-alias-bg-overlay));box-shadow:0 1px 0 color-mix(in srgb,#fff 60%,transparent) inset,0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-error-primary) 30%,transparent)}',
+      '.bf-conflict-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--dsw-alias-state-error-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--dsw-alias-state-error-primary) 18%,transparent)}',
+      '.bf-spacer{flex:1;min-width:8px}',
+      '.bf-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}',
+
+      // ── buttons ────────────────────────────────────────────────────
+      '.bf-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 12px 1px;border:none;border-radius:8px;font:inherit;font-size:12.5px;font-weight:500;letter-spacing:0;line-height:1;cursor:pointer;white-space:nowrap;box-sizing:border-box;background:linear-gradient(180deg,var(--dsw-alias-bg-overlay) 0%,color-mix(in srgb,var(--dsw-alias-label-primary) 3%,var(--dsw-alias-bg-overlay)) 100%);color:var(--dsw-alias-label-primary);box-shadow:0 0 0 1px var(--dsw-alias-border-l2),0 1px 0 color-mix(in srgb,#fff 90%,transparent) inset,0 1px 2px color-mix(in srgb,#000 4%,transparent);transition:background .14s ease,box-shadow .14s ease,transform .1s ease}',
+      '.bf-btn:hover:not(:disabled){background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-label-primary) 2%,var(--dsw-alias-bg-overlay)) 0%,color-mix(in srgb,var(--dsw-alias-label-primary) 6%,var(--dsw-alias-bg-overlay)) 100%);box-shadow:0 0 0 1px var(--dsw-alias-border-l3),0 1px 0 color-mix(in srgb,#fff 90%,transparent) inset,0 2px 5px color-mix(in srgb,#000 7%,transparent)}',
+      '.bf-btn:active:not(:disabled){transform:translateY(.5px);box-shadow:0 0 0 1px var(--dsw-alias-border-l3),0 1px 2px color-mix(in srgb,#000 10%,transparent) inset}',
+      '.bf-btn:disabled{opacity:.45;cursor:not-allowed}',
+      '.bf-btn:focus-visible{outline:2px solid color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 70%,transparent);outline-offset:1.5px}',
+      '.bf-btn.primary{font-weight:500;background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-label-primary) 92%,#fff) 0%,var(--dsw-alias-label-primary) 62%,color-mix(in srgb,var(--dsw-alias-label-primary) 96%,#000) 100%);color:var(--dsw-alias-bg-base);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 88%,#000) inset,0 1px 0 color-mix(in srgb,#fff 22%,transparent) inset,0 1px 2px color-mix(in srgb,#000 20%,transparent),0 3px 8px -2px color-mix(in srgb,var(--dsw-alias-label-primary) 40%,transparent)}',
+      '.bf-btn.primary:hover:not(:disabled){background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-label-primary) 86%,#fff) 0%,color-mix(in srgb,var(--dsw-alias-label-primary) 96%,#fff) 62%,var(--dsw-alias-label-primary) 100%);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 88%,#000) inset,0 1px 0 color-mix(in srgb,#fff 26%,transparent) inset,0 2px 4px color-mix(in srgb,#000 22%,transparent),0 6px 16px -3px color-mix(in srgb,var(--dsw-alias-label-primary) 46%,transparent)}',
+      '.bf-btn.primary:active:not(:disabled){box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-label-primary) 88%,#000) inset,0 1px 3px color-mix(in srgb,#000 30%,transparent) inset}',
+      '.bf-btn.quiet{background:none;color:var(--dsw-alias-label-secondary);box-shadow:none;font-weight:450;padding:0 10px 1px}',
+      '.bf-btn.quiet:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,transparent);color:var(--dsw-alias-label-primary);box-shadow:0 0 0 1px var(--dsw-alias-border-l1)}',
+      '.bf-close:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 10%,transparent);color:var(--dsw-alias-state-error-primary);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-error-primary) 26%,transparent)}',
+      '.bf-btn.danger{background:none;color:var(--dsw-alias-state-error-primary);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-error-primary) 18%,transparent)}',
+      '.bf-btn.danger:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 12%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-error-primary) 38%,transparent)}',
+
+      // ── fields ─────────────────────────────────────────────────────
+      '.bf-input,.bf-select{appearance:none;-webkit-appearance:none;height:32px;border-radius:8px;border:none;background:color-mix(in srgb,var(--dsw-alias-label-primary) 4.5%,var(--dsw-alias-bg-layer-2));color:var(--dsw-alias-label-primary);padding:0 11px;font-size:12.5px;line-height:20px;font-family:inherit;box-sizing:border-box;box-shadow:0 1px 2px color-mix(in srgb,#000 7%,transparent) inset,0 0 0 1px var(--dsw-alias-border-l1);transition:box-shadow .15s ease,background .15s ease}',
+      '.bf-input::placeholder{color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-input:focus,.bf-select:focus{outline:none;background:var(--dsw-alias-bg-overlay);box-shadow:0 1px 2px color-mix(in srgb,#000 4%,transparent) inset,0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 52%,transparent),0 0 0 3px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 12%,transparent)}',
+      '.bf-input:disabled,.bf-select:disabled{opacity:.5;cursor:not-allowed}',
+      '.bf-input.msg{width:100%;height:34px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}',
+      '.bf-select{padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--dsw-alias-label-secondary) 50%),linear-gradient(135deg,var(--dsw-alias-label-secondary) 50%,transparent 50%);background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}',
+      '.bf-select option{background-color:var(--dsw-alias-bg-overlay);color:var(--dsw-alias-label-primary)}',
+      '.bf-select-grow{flex:1;min-width:0;max-width:100%;text-overflow:ellipsis}',
+      '.bf-search{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-label-primary) 2%,var(--dsw-alias-bg-overlay)) 0%,var(--dsw-alias-bg-overlay) 100%);box-shadow:0 0 0 1px var(--dsw-alias-border-l2),0 1px 2px color-mix(in srgb,#000 5%,transparent) inset;transition:box-shadow .15s ease}',
+      '.bf-search:focus-within{box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 55%,transparent),0 0 0 3px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 13%,transparent)}',
+      '.bf-search-glyph{flex:none;font-size:12px;line-height:1;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-search-input{flex:1;min-width:0;height:100%;border:none;outline:none;background:none;color:var(--dsw-alias-label-primary);font-size:12.5px;font-family:inherit;padding:0}',
+      '.bf-search-input::placeholder{color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-search-clear{flex:none;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:none;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 12%,transparent);color:var(--dsw-alias-bg-overlay);font-size:9px;line-height:1;font-family:inherit;cursor:pointer}',
+      '.bf-search-clear:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 22%,transparent)}',
+
+      // ── lists, notes, groups ───────────────────────────────────────
+      '.bf-hint{font-size:11px;line-height:1.5;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary));letter-spacing:-.004em}',
+      '.bf-hint b{color:var(--dsw-alias-label-secondary);font-weight:550}',
+      '.bf-hint.ok{color:var(--dsw-alias-state-success-primary)}',
+      '.bf-hint.err{color:var(--dsw-alias-state-error-primary)}',
+      // One line, one accent, no ring. The state is carried by a dot and a 2px
+      // rail; the text stays the normal label colour so a success message does
+      // not shout like an error.
+      '.bf-notice{display:flex;align-items:flex-start;gap:8px;padding:9px 22px 9px 20px;font-size:12px;line-height:1.45;color:var(--dsw-alias-label-secondary);background:color-mix(in srgb,var(--dsw-alias-label-primary) 3%,var(--dsw-alias-bg-overlay));box-shadow:inset 2px 0 0 var(--dsw-alias-border-l2),inset 0 -1px 0 var(--dsw-alias-border-l1);flex:none;animation:bf-notice-in .18s ease-out}',
+      '.bf-notice::before{content:"";flex:none;width:5px;height:5px;margin-top:6px;border-radius:50%;background:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary))}',
+      '.bf-notice.ok{box-shadow:inset 2px 0 0 color-mix(in srgb,var(--dsw-alias-state-success-primary) 70%,transparent),inset 0 -1px 0 var(--dsw-alias-border-l1)}',
+      '.bf-notice.ok::before{background:var(--dsw-alias-state-success-primary);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--dsw-alias-state-success-primary) 16%,transparent)}',
+      '.bf-notice.err{color:var(--dsw-alias-label-primary);box-shadow:inset 2px 0 0 color-mix(in srgb,var(--dsw-alias-state-error-primary) 75%,transparent),inset 0 -1px 0 var(--dsw-alias-border-l1)}',
+      '.bf-notice.err::before{background:var(--dsw-alias-state-error-primary);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--dsw-alias-state-error-primary) 16%,transparent)}',
+      '.bf-notice.warn{color:var(--dsw-alias-label-primary);box-shadow:inset 2px 0 0 color-mix(in srgb,var(--dsw-alias-state-warn-primary) 85%,transparent),inset 0 -1px 0 var(--dsw-alias-border-l1)}',
+      '.bf-notice.warn::before{background:var(--dsw-alias-state-warn-primary);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--dsw-alias-state-warn-primary) 16%,transparent)}',
+      '@keyframes bf-notice-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}',
+      '.bf-list{display:flex;flex-direction:column;max-height:220px;overflow:auto;gap:1px}',
+      '.bf-group{display:flex;flex-direction:column}',
+      '.bf-group+.bf-group{margin-top:12px;padding-top:12px;border-top:1px solid var(--dsw-alias-border-l1)}',
+      '.bf-group-head{display:flex;align-items:center;gap:8px;padding:5px 8px;margin:0 -8px 3px;border:none;background:none;border-radius:7px;font:inherit;font-size:12px;font-weight:650;color:var(--dsw-alias-label-primary);cursor:pointer;text-align:left;transition:background .12s ease}',
+      '.bf-group-head:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,transparent)}',
+      '.bf-group-caret{flex:none;font-size:9px;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary));width:9px;transition:transform .14s ease}',
+      '.bf-group-caret.is-open{transform:rotate(90deg)}',
+      '.bf-group-name{flex:none}',
+      '.bf-group-count{flex:none;min-width:18px;height:16px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 10%,transparent);color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));font:600 9.5px/16px var(--font-sans,-apple-system,sans-serif);text-align:center;box-sizing:border-box;font-variant-numeric:tabular-nums}',
+      '.bf-group-aside{font-size:10px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+
+      // ── branch rows ────────────────────────────────────────────────
+      // Fixed columns, not flex: the counters and the date must line up down the
+      // list, and a content-sized flex row cannot do that.
+      // Every track is clamped: a long name, a wide counter and a long date all
+      // truncate inside their own cell instead of pushing a neighbour out of the
+      // panel. This is what keeps the row stable on any branch name.
+      '.bf-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 30px 62px 76px 112px;align-items:center;column-gap:8px;height:34px;padding:0 8px;border-radius:7px;font-size:12px;box-sizing:border-box;transition:background .12s ease}',
+      // The rail is drawn by a pseudo-element so it costs nothing when absent and
+      // can animate its height in without shifting the row.
+      '.bf-item::before{content:"";position:absolute;left:0;top:50%;width:2px;height:0;margin-top:0;border-radius:0 2px 2px 0;background:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));transition:height .18s cubic-bezier(.2,.8,.3,1),margin-top .18s cubic-bezier(.2,.8,.3,1)}',
+      '.bf-item.is-current{background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 5%,transparent)}',
+      '.bf-item.is-current::before{height:18px;margin-top:-9px}',
+      '.bf-item.is-current .name{color:var(--dsw-alias-label-primary);font-weight:600}',
+      // Hover on a non-current row grows a neutral rail, so the same affordance
+      // says "this is where you are" and "this is where you could go".
+      '.bf-item:not(.is-current):hover::before{height:14px;margin-top:-7px;background:color-mix(in srgb,var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary)) 55%,transparent)}',
+      '.bf-item>*{min-width:0}',
+      // One track holds both actions, laid out as a flex row: an `auto` track per
+      // button lets a single-button row stretch its control across the free space.
+      '.bf-item .bf-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:0}',
+      // The per-row update glyph: quiet until the row is hovered, so the list
+      // stays a list and not a toolbar. It is the only control that appears on
+      // hover, which is what keeps the action column from looking crowded.
+      // A bordered chip rather than a bare glyph: the arrow alone disappeared into
+      // the row. It now reads as a control you can press, tinted with the accent
+      // colour because it is the only row action that changes repository state.
+      '.bf-icon-btn.bf-row-update{width:20px;height:20px;font-size:12px;font-weight:600;border-radius:5px;background:none;color:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 62%,var(--dsw-alias-label-secondary));box-shadow:none;transition:color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s cubic-bezier(.2,.8,.3,1)}',
+      '.bf-icon-btn.bf-row-update:hover:not(:disabled){color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 10%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 22%,transparent);transform:translateY(1px)}',
+      '.bf-icon-btn.bf-row-update:active:not(:disabled){transform:translateY(2px) scale(.94);background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 18%,transparent)}',
+      // While the host is fetching, the glyph pulses rather than spinning: a spin
+      // at this size reads as noise, a slow opacity breath reads as "working".
+      '.bf-icon-btn.bf-row-update.is-working{animation:bf-pulse 1.1s ease-in-out infinite}',
+      '@keyframes bf-pulse{0%,100%{opacity:.35}50%{opacity:1}}',
+      // The row itself eases its background so a hover does not snap.
+      '.bf-item{transition:background .16s ease}',
+      // A freshly updated row flashes its rail once, so the click has a visible
+      // result even when the panel is scrolled away from the notice.
+      '.bf-item.is-just-updated::before{height:18px;margin-top:-9px;background:var(--dsw-alias-state-success-primary);animation:bf-flash .9s ease-out}',
+      '@keyframes bf-flash{0%{opacity:1}100%{opacity:.35}}',
+
+
+      // A branch that is level with its remote has nothing to pull: keep the
+      // glyph visible on hover but visibly inert.
+      '.bf-item:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent)}',
+      '.bf-item-head{min-width:0;display:flex;align-items:center;gap:8px}',
+      '.bf-item .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 11.5px/1.4 ui-monospace,SFMono-Regular,"Cascadia Mono",Menlo,monospace;letter-spacing:-.01em;color:var(--dsw-alias-label-secondary)}',
+      '.bf-item .meta{width:100%;min-width:0;font-size:10.5px;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary));text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}',
+      '.bf-item .track{width:100%;min-width:0;display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;font:500 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}',
+      // 12 weekly bars: the branch's recent life, readable without parsing a date.
+      // A single bar whose height and colour encode recency. A per-week histogram
+      // was measured at 501 ms for 8 branches (one `git log` each) and grows
+      // linearly, so this uses `committerdate`, which `for-each-ref` already
+      // returns in the same call.
+      '.bf-spark{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:20px;flex:none;padding:0 1px}',
+      '.bf-spark i{width:6px;min-height:4px;border-radius:2px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 16%,transparent)}',
+      '.bf-spark i.warm{background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 55%,transparent)}',
+      '.bf-spark i.hot{background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 85%,transparent)}',
+      '.bf-item .track .up{color:var(--dsw-alias-state-success-primary)}',
+      '.bf-item .track .down{color:var(--dsw-alias-label-secondary)}',
+      // Past the threshold the drift is the thing to act on: the counter takes the
+      // warning colour and a tinted pill, so it is visible while scanning.
+      '.bf-item .track .down.is-stale{color:var(--dsw-alias-state-warn-primary);font-weight:600}',
+      '.bf-item .track .flat{color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-item .track b{font-weight:600}',
+      '.bf-tag{flex:none;font:500 9px/15px var(--font-sans,-apple-system,sans-serif);padding:0 5px;height:15px;border-radius:4px;box-shadow:0 0 0 1px var(--dsw-alias-border-l2);color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary));white-space:nowrap;text-transform:uppercase;letter-spacing:.05em;box-sizing:border-box}',
+      '.bf-tag.env{box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-warn-primary) 34%,transparent);color:var(--dsw-alias-state-warn-primary)}',
+      '.bf-tag.conflict{box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-error-primary) 45%,transparent);color:var(--dsw-alias-state-error-primary);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 10%,transparent)}',
+      '.bf-toggle{height:22px;display:inline-flex;align-items:center;gap:4px;padding:0 9px;box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 22%,var(--dsw-alias-border-l1));border:none;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 5%,transparent);color:var(--dsw-alias-label-secondary);font-size:11px;font-weight:500;font-family:inherit;cursor:pointer;white-space:nowrap}',
+      '.bf-toggle:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 12%,transparent)}',
+
+      // ── files ──────────────────────────────────────────────────────
+      '.bf-files{max-height:170px;overflow:auto;border-radius:9px;padding:4px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 3%,var(--dsw-alias-bg-layer-2));box-shadow:0 0 0 1px var(--dsw-alias-border-l1)}',
+      '.bf-file{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:6px;font-size:12px;cursor:pointer;transition:background .12s ease}',
+      '.bf-file:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent)}',
+      '.bf-file.bf-file-active{background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 9%,transparent)}',
+      '.bf-file input[type=checkbox],.bf-file input[type=radio]{accent-color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));cursor:pointer;margin:0;flex:none}',
+      '.bf-file span.path{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl;text-align:left;font:500 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dsw-alias-label-secondary)}',
+      '.bf-files-conflict{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 5%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-error-primary) 22%,transparent)}',
+
+      // ── route ──────────────────────────────────────────────────────
+      '.bf-route{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:nowrap}',
+      '.bf-route-pill{min-width:0;max-width:min(48vw,360px);height:26px;padding:0 10px;border-radius:7px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 4%,var(--dsw-alias-bg-layer-2));color:var(--dsw-alias-label-secondary);font:500 11px/26px ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box;box-shadow:0 1px 2px color-mix(in srgb,#000 5%,transparent) inset,0 0 0 1px var(--dsw-alias-border-l1)}',
+      '.bf-route-pill.is-target{background:color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 10%,transparent);color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));font-weight:600;box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 22%,transparent)}',
+      '.bf-route-arrow{flex:none;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary));font-size:11px;line-height:1}',
+
+      // ── stacked field (message + its actions) ─────────────────────
+      '.bf-field-block{display:flex;flex-direction:column;gap:6px;min-width:0}',
+      // When there are no tracked changes the card contains one line of text and
+      // the message block; padding should not make that look like an empty form.
+      '.bf-card.is-empty{padding-top:12px;padding-bottom:12px;gap:8px}',
+      '.bf-field-head{display:flex;align-items:center;gap:6px;min-width:0}',
+      '.bf-field-head .bf-btn{height:24px;padding:0 9px 1px;font-size:11.5px;border-radius:6px}',
+      // The AI glyph: the only mark in the panel that animates on hover. It
+      // stays a quiet accent so the two model-backed buttons are identifiable
+      // without competing with the primary action.
+      '.bf-btn-ai{padding-left:9px}',
+      '.bf-btn-ai .glyph{flex:none;display:inline-block;font-size:10px;line-height:1;color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));opacity:.8;transition:transform .34s cubic-bezier(.2,.8,.3,1),opacity .2s ease}',
+      '.bf-btn-ai:hover:not(:disabled) .glyph{transform:scale(1.2) rotate(14deg);opacity:1}',
+      '.bf-btn-ai:disabled .glyph{opacity:.4}',
+      // In a list row the buttons are compact: a 30px control would set the row
+      // height and make a 34px row impossible.
+      '.bf-item .bf-btn{height:24px;padding:0 7px 1px;font-size:11px;border-radius:6px;flex:none;white-space:nowrap;max-width:48px;overflow:hidden;text-overflow:ellipsis}',
+      '.bf-item .bf-btn.danger{height:24px;padding:0 7px 1px;font-size:11px;border-radius:6px;flex:none;white-space:nowrap;max-width:48px;overflow:hidden;text-overflow:ellipsis}',
+      // ── merge route row: pills, then the target picker ────────────
+      // The pills carry the two branch names the card is about; they get priority
+      // over the selector, which can drop to its own line.
+      '.bf-route-row{display:flex;align-items:center;gap:8px 10px;min-width:0;flex-wrap:wrap}',
+      '.bf-route-row .bf-route{flex:0 1 auto;min-width:0;order:1}',
+      '.bf-route-row .bf-spacer{order:2;min-width:0}',
+      '.bf-route-row>.bf-hint{order:3}',
+      '.bf-route-row .bf-select{order:4}',
+      '.bf-route-row .bf-select{flex:0 1 auto;width:auto;min-width:120px;max-width:220px;height:28px;font-size:12px}',
+      // ── misc ───────────────────────────────────────────────────────
+      '.bf-steps{display:flex;flex-direction:column;gap:3px;font-size:11px;line-height:1.55;color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary))}',
+      '.bf-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}',
+      // A painted checkbox: the native control is the one piece of browser chrome
+      // left in the panel, and it does not follow the theme radius or colours.
+      // The real input stays in the DOM for keyboard and a11y, visually hidden.
+      '.bf-check{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dsw-alias-label-secondary);cursor:pointer;user-select:none}',
+      '.bf-check input{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}',
+      '.bf-check-box{flex:none;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:5px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,var(--dsw-alias-bg-layer-2));box-shadow:0 0 0 1px var(--dsw-alias-border-l2),0 1px 2px color-mix(in srgb,#000 6%,transparent) inset;color:transparent;font-size:10px;font-weight:700;line-height:1;transition:background .14s ease,box-shadow .14s ease,color .14s ease}',
+      // checked state is expressed by the sibling selector, so no JS is involved
+      '.bf-check input:checked+.bf-check-box{background:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 80%,#000),0 1px 2px color-mix(in srgb,#000 18%,transparent);color:var(--dsw-alias-bg-base)}',
+      '.bf-check:hover .bf-check-box{box-shadow:0 0 0 1px var(--dsw-alias-border-l3),0 1px 2px color-mix(in srgb,#000 6%,transparent) inset}',
+      '.bf-check:hover input:checked+.bf-check-box{box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 80%,#000),0 2px 6px color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 34%,transparent)}',
+      '.bf-check input:focus-visible+.bf-check-box{outline:2px solid color-mix(in srgb,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)) 70%,transparent);outline-offset:2px}',
+      '.bf-check input:disabled+.bf-check-box{opacity:.45}',
+      '.bf-check input:disabled~.bf-check-text{opacity:.55;cursor:not-allowed}',
+      '.bf-check-text{line-height:1.4}',
+      // the busy spinner for the branch-refresh icon
+      '.bf-card-title .bf-icon-btn{margin-left:2px}',
+      '.bf-icon-btn.is-busy{color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));animation:bf-spin 1s linear infinite}',
+      '@keyframes bf-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}',
+
+      // ── responsive + motion ────────────────────────────────────────
+      '@media (max-width:760px){.bf-hero{grid-template-columns:1fr;gap:12px}.bf-hero-figure{align-items:flex-start}.bf-strip{height:auto;padding:9px 22px;flex-wrap:wrap;gap:6px 0}.bf-strip .kv+.kv{margin-left:12px;padding-left:12px}}',
+      '@media (prefers-reduced-motion:reduce){.bf-backdrop,.bf-panel,.bf-picker{animation:none}.bf-icon-btn,.bf-icon-btn.is-busy{animation:none}.bf-icon-btn:hover:not(:disabled){transform:none}.bf-row-update{transition:none;animation:none}.bf-icon-btn.bf-row-update:hover:not(:disabled),.bf-icon-btn.bf-row-update:active:not(:disabled){transform:none}.bf-item.is-just-updated::before{animation:none}.bf-notice{animation:none}.bf-btn,.bf-toggle,.bf-input,.bf-select,.bf-search,.bf-group-caret,.bf-chip,.bf-need{transition:none}.bf-btn:active:not(:disabled){transform:none}}',
+    ].join('\n')
+
+    // The composer row and the frame overlay use the light set; the panel pulls
+    // in its own skin only while it is mounted, so a closed panel costs nothing.
     function Styles() {
-      return h('style', { 'data-dsh-plugin': 'branch-flow' }, STYLE)
+      return h('style', { 'data-dsh-plugin': 'branch-flow' }, CHIP_STYLE)
+    }
+
+    function PanelStyles() {
+      return h('style', { 'data-dsh-plugin': 'branch-flow' }, PANEL_STYLE)
     }
     //#endregion
 
@@ -961,6 +1207,67 @@ window.__ModuleLoader__.load({
         return off
       }, [])
       return value
+    }
+    //#endregion
+
+    //#region row signals
+    /**
+     * How much drift before a branch reads as "needs attention".
+     *
+     * The number is a judgement, not a rule from git: a branch 20 commits behind
+     * is normal on an active repository, 60 is a merge waiting to happen. Kept
+     * next to the meter so the two thresholds agree.
+     */
+    const STALE_BEHIND = 50
+
+    /**
+     * Whether a branch has anything to fast-forward to.
+     *
+     * True when the branch has an upstream and is behind it. A branch that is
+     * level (behind === 0) is done; one with no upstream has no target. A diverged
+     * branch stays true so the click still explains why it cannot be updated —
+     * hiding the control would leave the staleness invisible.
+     */
+    function canUpdate(branch) {
+      if (!branch || typeof branch !== 'object') return false
+      if (!branch.upstream) return false
+      return typeof branch.behind === 'number' && branch.behind > 0
+    }
+
+    /** The class for a behind-count, or '' when it is ordinary drift. */
+    function behindTone(count) {
+      return typeof count === 'number' && count >= STALE_BEHIND ? ' is-stale' : ''
+    }
+    //#endregion
+
+    //#region recency meter
+    /**
+     * How recently a branch last moved, as a single bar.
+     *
+     * The bar height follows a curve rather than a linear day count: linear makes
+     * everything older than a month identical, which is exactly the information a
+     * long-lived branch list needs to show. Measured against a real repository so
+     * the steps land where branches actually sit.
+     *
+     * @param {number} committedAt - seconds since the epoch, 0 when unknown.
+     * @returns {{ heightPct: number, level: string, label: string } | null}
+     */
+    function recencyOf(committedAt) {
+      if (!committedAt || committedAt <= 0) return null
+      const days = Math.floor((Date.now() / 1000 - committedAt) / 86400)
+      const steps = [
+        [1, 1, 'hot'],
+        [3, 0.85, 'hot'],
+        [7, 0.68, 'warm'],
+        [14, 0.5, 'warm'],
+        [30, 0.33, ''],
+        [90, 0.18, ''],
+      ]
+      const TRACK = 16
+      for (const [limit, ratio, level] of steps) {
+        if (days <= limit) return { px: Math.max(3, Math.round(ratio * TRACK)), level, label: days + 'd' }
+      }
+      return { px: 3, level: '', label: days + 'd' }
     }
     //#endregion
 
@@ -1364,7 +1671,7 @@ window.__ModuleLoader__.load({
           ),
           h('div', { className: 'bf-picker-body' },
             h('div', { className: 'bf-search' },
-              h('span', { className: 'bf-search-icon' }, '⌕'),
+              h('span', { className: 'bf-search-glyph' }, '⌕'),
               h('input', {
                 className: 'bf-search-input',
                 value: query,
@@ -1570,12 +1877,25 @@ window.__ModuleLoader__.load({
       // Keep the merge target valid while the branch list settles: the chosen
       // target must still exist and must not be the source branch.
       useEffect(function () {
+
         if (view === null) return
         const names = view.branches.map(function (item) { return item.name })
         if (names.indexOf(mergeTarget) === -1 || mergeTarget === view.branch) {
           setMergeTarget(view.stageBranch || 'stage')
         }
       }, [view, mergeTarget])
+
+      // The row that is being fast-forwarded, and the row that just finished.
+      // Two separate values on purpose: the pulse belongs to the wait, the flash
+      // to the result, and one must not overwrite the other.
+      const [updatingBranch, setUpdatingBranch] = useState('')
+      const [updatedBranch, setUpdatedBranch] = useState('')
+      // Handle for the "just updated" flash, cleared on unmount so a closed panel
+      // cannot receive a late setState.
+      const flashTimer = useRef(0)
+      useEffect(function () {
+        return function () { if (flashTimer.current) window.clearTimeout(flashTimer.current) }
+      }, [])
 
       // While the panel is open, re-read the repository on a short visible-tab
       // tick so an external commit or switch shows up; a running job owns the
@@ -2035,6 +2355,43 @@ window.__ModuleLoader__.load({
         report(landed ? 'ok' : 'warn', landed ? t('panel.conflict.sent') : t('error.transport'))
       }
 
+      // Fast-forward one branch to its remote without leaving the current one.
+      // The host does this with `update-ref`, so the worktree and the checked-out
+      // branch are untouched; a diverged branch is refused rather than merged.
+      const doUpdateBranch = function (name) {
+        if (busyNow) return
+        setUpdatingBranch(name)
+        setBusy(t('panel.branch.updating'))
+        setNotice(null)
+        post('update-branch', { path: path, name: name }).then(function (result) {
+          setBusy('')
+          setUpdatingBranch('')
+          if (!result.ok) {
+            if (result.error && result.error.code === 'is-current') {
+              report('warn', t('panel.branch.updateCurrent', { branch: name }))
+              return
+            }
+            if (result.error && result.error.code === 'diverged') {
+              report('warn', errorText(t, result.error))
+              return
+            }
+            report('err', t('panel.branch.updateFailed', { branch: name, detail: errorText(t, result.error) }))
+            return
+          }
+          const value = result.value
+          report('ok', value.fastForwarded
+            ? t('panel.branch.updated', { branch: name, upstream: value.upstream })
+            : t('panel.branch.upToDate', { branch: name }))
+          if (value.fastForwarded) {
+            setUpdatedBranch(name)
+            // Cleared on a timer so the rail settles instead of staying lit.
+            if (flashTimer.current) window.clearTimeout(flashTimer.current)
+            flashTimer.current = window.setTimeout(function () { setUpdatedBranch('') }, 1200)
+          }
+          return refresh()
+        })
+      }
+
       const toggleFile = function (filePath) {
         setSelected(function (previous) {
           const next = new Set(previous || [])
@@ -2108,6 +2465,109 @@ window.__ModuleLoader__.load({
       }
       const newCheck = validateBranchName(newPrefix + '/' + newName, { allowEnvBranches: false })
 
+      // ── the one figure that matters ────────────────────────────────
+      // How far ahead of the merge target you are is the number that decides
+      // whether the work can land; how far behind the baseline is a repository
+      // fact and lives in the strip. Exactly one of them gets the accent colour.
+      const behindUpstream = view && typeof view.behind === 'number' ? view.behind : 0
+      // How far this branch is from the merge target. The snapshot carries
+      // per-branch ahead/behind against the upstream, not against an arbitrary
+      // other branch, so the only honest source is the target's own row: it
+      // records how far IT is behind, which is this branch's lead over it.
+      // Falling back to 0 when the target is not in the local list keeps the
+      // hero from inventing a number.
+      const targetRow = view && Array.isArray(view.branches)
+        ? view.branches.find(function (item) { return item.name === target })
+        : null
+      const heroValue = targetRow && typeof targetRow.behind === 'number' ? targetRow.behind : 0
+      const heroKnown = targetRow !== null && targetRow !== undefined
+      const heroTone = branch === '' || !heroKnown ? '' : (heroValue > 0 ? 'is-warn' : 'is-ok')
+      const branchLabel = view === null ? '' : (view.detached ? t('bar.detached') : branch)
+      const upstreamLabel = view === null || !view.upstream ? '' : view.upstream
+
+      // Window controls live in the hero's top-right corner: the title bar is
+      // gone, so these are the only two icon buttons in the panel.
+      const heroTools = h('div', { className: 'bf-tools' },
+        h('button', {
+          type: 'button', className: 'bf-icon-btn',
+          onClick: function () { refresh() },
+          disabled: busyNow,
+          title: t('panel.refresh'),
+          'aria-label': t('panel.refresh'),
+        }, '⟳'),
+        h('button', {
+          type: 'button', className: 'bf-icon-btn bf-close',
+          onClick: function () { store.set({ open: false }) },
+          title: t('panel.close'),
+          'aria-label': t('panel.close'),
+        }, '✕'),
+      )
+
+      const heroBlock = view === null ? null : h('div', { className: 'bf-hero' },
+        heroTools,
+        h('div', { className: 'bf-hero-main' },
+          h('div', { className: 'bf-hero-overline' },
+            h('span', { className: 'live' + (view.conflicts > 0 ? ' is-warn' : '') }, t('panel.hero.current')),
+            h('span', null, '·'),
+            h('span', null, view.conflicts > 0
+              ? t('panel.hero.conflicts', { count: view.conflicts })
+              : (view.dirtyFiles + view.untrackedFiles > 0
+                  ? t('panel.hero.dirty', { count: view.dirtyFiles + view.untrackedFiles })
+                  : t('panel.hero.clean'))),
+          ),
+          h('div', { className: 'bf-hero-name' },
+            h('span', { className: 'txt' + (view.detached ? ' detached' : '') }, branchLabel),
+          ),
+          h('div', { className: 'bf-hero-base' },
+            upstreamLabel === ''
+              ? h('span', null, t('panel.hero.noUpstream'))
+              : h(React.Fragment, null,
+                  h('span', null, t('panel.hero.tracking')),
+                  h('code', null, upstreamLabel),
+                ),
+            h('span', { className: 'mid' }, '·'),
+            h('span', null, t('panel.hero.baseline')),
+            h('code', null, baseline),
+          ),
+        ),
+        h('div', { className: 'bf-hero-figure' },
+          h('span', { className: 'k' }, t('panel.hero.gapTo', { target: target })),
+          h('span', { className: 'n ' + heroTone },
+            heroKnown ? String(heroValue) : '—',
+            heroKnown ? h('small', null, t('panel.hero.commitsUnmerged')) : null,
+          ),
+          h('span', { className: 'delta' }, behindUpstream > 0
+            ? t('panel.hero.behindUpstream', { count: behindUpstream })
+            : t('panel.hero.upToDate')),
+        ),
+      )
+
+      const stripBlock = view === null ? null : h('div', { className: 'bf-strip' },
+        h('span', { className: 'kv' },
+          h('span', { className: 'k' }, t('panel.strip.worktree')),
+          h('span', { className: 'v ' + (view.dirtyFiles + view.untrackedFiles > 0 ? 'is-warn' : 'is-ok') },
+            view.dirtyFiles + view.untrackedFiles > 0
+              ? t('panel.strip.changes', { count: view.dirtyFiles + view.untrackedFiles })
+              : t('panel.strip.clean')),
+        ),
+        h('span', { className: 'kv' },
+          h('span', { className: 'k' }, t('panel.strip.local')),
+          h('span', { className: 'v' }, String((view.branches || []).length)),
+        ),
+        h('span', { className: 'kv' },
+          h('span', { className: 'k' }, t('panel.strip.remote')),
+          h('span', { className: 'v' }, String((view.remoteBranches || []).length)),
+        ),
+        h('span', { className: 'kv' },
+          h('span', { className: 'k' }, t('panel.strip.files')),
+          h('span', { className: 'v' }, String((view.files || []).length)),
+        ),
+        h('span', { className: 'kv' },
+          h('span', { className: 'k' }, t('panel.strip.conflicts')),
+          h('span', { className: 'v ' + (view.conflicts > 0 ? 'is-err' : '') }, String(view.conflicts)),
+        ),
+      )
+
       const body = view === null
         ? h('div', { className: 'bf-card' }, h('span', { className: 'bf-hint' }, loading ? t('panel.loading') : t('bar.notRepo')))
         : h(React.Fragment, null,
@@ -2143,8 +2603,9 @@ window.__ModuleLoader__.load({
                 )
               : null,
 
-            h('div', { className: 'bf-card' },
+            h('div', { className: 'bf-card' + (allFiles.length === 0 ? ' is-empty' : '') },
               h('div', { className: 'bf-card-title' },
+                h('span', { className: 'tick' }),
                 t('panel.section.commit'),
                 h('span', { className: 'bf-spacer' }),
                 hiddenUntracked > 0
@@ -2166,11 +2627,11 @@ window.__ModuleLoader__.load({
                         h('span', { className: 'bf-hint' }, t('panel.files', { count: files.length })),
                         h('span', { className: 'bf-spacer' }),
                         h('button', {
-                          type: 'button', className: 'bf-btn',
+                          type: 'button', className: 'bf-btn quiet',
                           onClick: function () { setSelected(new Set(files.map(function (file) { return file.path }))) },
                         }, t('panel.files.all')),
                         h('button', {
-                          type: 'button', className: 'bf-btn',
+                          type: 'button', className: 'bf-btn quiet',
                           onClick: function () { setSelected(new Set()) },
                         }, t('panel.files.none')),
                       ),
@@ -2188,8 +2649,23 @@ window.__ModuleLoader__.load({
                         )
                       })),
                     ),
-              h('div', { className: 'bf-row' },
-                h('span', { className: 'bf-hint' }, t('panel.message')),
+              h('div', { className: 'bf-field-block' },
+                h('div', { className: 'bf-field-head' },
+                  h('span', { className: 'bf-hint' }, t('panel.message')),
+                  h('span', { className: 'bf-spacer' }),
+                  h('button', {
+                    type: 'button', className: 'bf-btn quiet',
+                    onClick: function () { setMessage(autoMessage); setMessageTouched(true) },
+                    disabled: busyNow || autoMessage === '',
+                  }, t('panel.message.auto')),
+                  h('button', {
+                    type: 'button', className: 'bf-btn bf-btn-ai',
+                    onClick: doAi,
+                    disabled: busyNow || aiBusy,
+                  }, aiBusy
+                    ? t('panel.message.aiBusy')
+                    : h(React.Fragment, null, h('span', { className: 'glyph' }, '✦'), t('panel.message.ai'))),
+                ),
                 h('input', {
                   className: 'bf-input msg',
                   value: messageTouched ? message : autoMessage,
@@ -2198,16 +2674,6 @@ window.__ModuleLoader__.load({
                   spellCheck: false,
                   disabled: busyNow,
                 }),
-                h('button', {
-                  type: 'button', className: 'bf-btn',
-                  onClick: function () { setMessage(autoMessage); setMessageTouched(true) },
-                  disabled: busyNow || autoMessage === '',
-                }, t('panel.message.auto')),
-                h('button', {
-                  type: 'button', className: 'bf-btn',
-                  onClick: doAi,
-                  disabled: busyNow || aiBusy,
-                }, aiBusy ? t('panel.message.aiBusy') : t('panel.message.ai')),
               ),
               validation === null
                 ? null
@@ -2235,11 +2701,21 @@ window.__ModuleLoader__.load({
             ),
 
             h('div', { className: 'bf-card' },
-              h('div', { className: 'bf-card-title' }, t('panel.section.merge', { target: mergeTarget })),
-              h('div', { className: 'bf-row' },
+              h('div', { className: 'bf-card-title' },
+                h('span', { className: 'tick' }),
+                t('panel.section.merge', { target: mergeTarget }),
+                h('span', { className: 'rule' }),
+              ),
+              h('div', { className: 'bf-route-row' },
+                h('div', { className: 'bf-route' },
+                  h('span', { className: 'bf-route-pill', title: branch || t('bar.detached') }, branch || t('bar.detached')),
+                  h('span', { className: 'bf-route-arrow' }, '→'),
+                  h('span', { className: 'bf-route-pill is-target', title: mergeTarget }, mergeTarget),
+                ),
+                h('span', { className: 'bf-spacer' }),
                 h('span', { className: 'bf-hint' }, t('panel.mergeInto')),
                 h('select', {
-                  className: 'bf-select bf-select-grow',
+                  className: 'bf-select',
                   value: mergeTarget,
                   onChange: function (event) { setMergeTarget(event.target.value) },
                   disabled: busyNow,
@@ -2247,14 +2723,6 @@ window.__ModuleLoader__.load({
                 }, mergeTargets.map(function (item) {
                   return h('option', { key: item, value: item }, item)
                 })),
-              ),
-              // The route is shown as two pills rather than one long sentence:
-              // a long branch name truncates inside its own pill instead of
-              // stretching the row and pushing the arrow off-centre.
-              h('div', { className: 'bf-route' },
-                h('span', { className: 'bf-route-pill', title: branch || t('bar.detached') }, branch || t('bar.detached')),
-                h('span', { className: 'bf-route-arrow' }, '→'),
-                h('span', { className: 'bf-route-pill is-target', title: mergeTarget }, mergeTarget),
               ),
               h('div', { className: 'bf-hint' },
                 mergeBlocked === 'baseline'
@@ -2296,15 +2764,16 @@ window.__ModuleLoader__.load({
 
             h('div', { className: 'bf-card' },
               h('div', { className: 'bf-card-title' },
+                h('span', { className: 'tick' }),
                 t('panel.section.branches'),
-                h('span', { className: 'bf-spacer' }),
+                h('span', { className: 'rule' }),
                 h('button', {
                   type: 'button',
-                  className: 'bf-btn',
+                  className: 'bf-icon-btn' + (busy === t('panel.job.branches') ? ' is-busy' : ''),
                   onClick: doRefreshBranches,
                   disabled: busyNow,
-                  title: t('panel.branch.refreshHint'),
-                }, busy === t('panel.job.branches') ? t('panel.job.branches') : t('panel.branch.refresh')),
+                  'aria-label': t('panel.branch.refresh'),
+                }, '⟳'),
               ),
 
               // One search box for both groups: a repository can carry hundreds
@@ -2344,36 +2813,77 @@ window.__ModuleLoader__.load({
                   h('span', { className: 'bf-group-caret' + (showLocal ? ' is-open' : '') }, '▸'),
                   h('span', { className: 'bf-group-name' }, t('panel.branch.groupLocal')),
                   h('span', { className: 'bf-group-count' }, filteredLocal.length),
+                  h('span', { className: 'bf-spacer' }),
+                  h('span', { className: 'bf-group-aside' }, t('panel.branch.localAside')),
                 ),
                 showLocal
                   ? h('div', { className: 'bf-list' }, filteredLocal.length === 0
                       ? h('div', { className: 'bf-hint' }, branchQuery !== '' ? t('panel.branch.noMatch') : t('panel.branch.empty'))
                       : filteredLocal.map(function (item) {
-                          return h('div', { key: item.name, className: 'bf-item' },
-                            h('span', { className: 'name', title: item.name }, item.name),
-                            item.current ? h('span', { className: 'bf-tag' }, t('panel.branch.current')) : null,
-                            item.environment ? h('span', { className: 'bf-tag' }, t('panel.branch.environment')) : null,
-                            h('span', { className: 'bf-spacer' }),
+                          return h('div', {
+                            key: item.name,
+                            className: 'bf-item'
+                              + (item.current ? ' is-current' : '')
+                              + (updatedBranch === item.name ? ' is-just-updated' : ''),
+                          },
+                            h('div', { className: 'bf-item-head' },
+                              h('span', { className: 'name', title: item.name }, item.name),
+                              item.current ? h('span', { className: 'bf-tag' }, t('panel.branch.current')) : null,
+                              item.environment ? h('span', { className: 'bf-tag env' }, t('panel.branch.environment')) : null,
+                            ),
+                            // A single recency bar: how recently this branch moved.
+                            (function () {
+                              const rec = recencyOf(item.committedAt)
+                              if (rec === null) return h('span', { className: 'bf-spark' })
+                              // Three bars: the tall middle one is the recency, the two
+                              // shorter ones give the mark a shape so it reads as a meter
+                              // rather than a stray pixel.
+                              return h('span', { className: 'bf-spark', title: t('panel.branch.lastCommit', { age: rec.label }) },
+                                h('i', { style: { height: Math.max(4, Math.round(rec.px * 0.45)) + 'px' } }),
+                                h('i', { className: rec.level, style: { height: rec.px + 'px' } }),
+                                h('i', { style: { height: Math.max(4, Math.round(rec.px * 0.7)) + 'px' } }),
+                              )
+                            })(),
+                            // Both directions, always: a branch can carry its own
+                            // commits and still be missing the target's.
+                            h('span', { className: 'track' },
+                              item.ahead > 0 ? h('span', { className: 'up' }, '↑', h('b', null, item.ahead)) : null,
+                              item.behind > 0 ? h('span', { className: 'down' + behindTone(item.behind) }, '↓', h('b', null, item.behind)) : null,
+                              item.ahead === 0 && item.behind === 0 ? h('span', { className: 'flat' }, '≡') : null,
+                            ),
                             h('span', { className: 'meta' }, item.updated),
-                            item.ahead > 0 ? h('span', { className: 'meta' }, '↑' + item.ahead) : null,
-                            item.behind > 0 ? h('span', { className: 'meta' }, '↓' + item.behind) : null,
-                            item.current
-                              ? null
-                              : h('button', {
-                                  type: 'button', className: 'bf-btn',
-                                  onClick: function () { doSwitch(item.name) },
-                                  disabled: busyNow,
-                                }, t('panel.branch.switch')),
-                            !item.current && !item.protected
-                              ? h('button', {
-                                  type: 'button', className: 'bf-btn danger',
-                                  onClick: function () {
-                                    if (!window.confirm(t('panel.branch.deleteConfirm', { branch: item.name }))) return
-                                    doDelete(item.name, false)
-                                  },
-                                  disabled: busyNow,
-                                }, t('panel.branch.delete'))
-                              : null,
+                            h('span', { className: 'bf-actions' },
+                              // The current branch is updated by the pull button; every
+                              // other row shows the glyph while it actually has something
+                              // to catch up on, and hides it once it is level.
+                              item.current || !canUpdate(item)
+                                ? null
+                                : h('button', {
+                                    type: 'button',
+                                    className: 'bf-icon-btn bf-row-update' + (updatingBranch === item.name ? ' is-working' : ''),
+                                    onClick: function () { doUpdateBranch(item.name) },
+                                    disabled: busyNow,
+                                    title: t('panel.branch.updateHint'),
+                                    'aria-label': t('panel.branch.update'),
+                                  }, '⤓'),
+                              item.current
+                                ? null
+                                : h('button', {
+                                    type: 'button', className: 'bf-btn quiet',
+                                    onClick: function () { doSwitch(item.name) },
+                                    disabled: busyNow,
+                                  }, t('panel.branch.switch')),
+                              !item.current && !item.protected
+                                ? h('button', {
+                                    type: 'button', className: 'bf-btn danger',
+                                    onClick: function () {
+                                      if (!window.confirm(t('panel.branch.deleteConfirm', { branch: item.name }))) return
+                                      doDelete(item.name, false)
+                                    },
+                                    disabled: busyNow,
+                                  }, t('panel.branch.delete'))
+                                : null,
+                            ),
                           )
                         }),
                     )
@@ -2390,20 +2900,41 @@ window.__ModuleLoader__.load({
                   h('span', { className: 'bf-group-caret' + (showRemote ? ' is-open' : '') }, '▸'),
                   h('span', { className: 'bf-group-name' }, t('panel.branch.groupRemote')),
                   h('span', { className: 'bf-group-count' }, filteredRemote.length),
+                  h('span', { className: 'bf-spacer' }),
+                  h('span', { className: 'bf-group-aside' }, t('panel.branch.remoteAside')),
                 ),
                 showRemote
                   ? h('div', { className: 'bf-list' }, filteredRemote.length === 0
                       ? h('div', { className: 'bf-hint' }, branchQuery !== '' ? t('panel.branch.noMatch') : t('panel.branch.remoteEmpty'))
                       : filteredRemote.map(function (item) {
                           return h('div', { key: 'remote:' + item.name, className: 'bf-item' },
-                            h('span', { className: 'name', title: item.name }, item.name),
-                            h('span', { className: 'bf-spacer' }),
+                            h('div', { className: 'bf-item-head' },
+                              h('span', { className: 'name', title: item.name }, item.name),
+                              h('span', { className: 'bf-tag' }, t('panel.branch.remoteOnly')),
+                            ),
+                            (function () {
+                              const rec = recencyOf(item.committedAt)
+                              if (rec === null) return h('span', { className: 'bf-spark' })
+                              // Three bars: the tall middle one is the recency, the two
+                              // shorter ones give the mark a shape so it reads as a meter
+                              // rather than a stray pixel.
+                              return h('span', { className: 'bf-spark', title: t('panel.branch.lastCommit', { age: rec.label }) },
+                                h('i', { style: { height: Math.max(4, Math.round(rec.px * 0.45)) + 'px' } }),
+                                h('i', { className: rec.level, style: { height: rec.px + 'px' } }),
+                                h('i', { style: { height: Math.max(4, Math.round(rec.px * 0.7)) + 'px' } }),
+                              )
+                            })(),
+                            h('span', { className: 'track' },
+                              h('span', { className: 'flat' }, '·'),
+                            ),
                             h('span', { className: 'meta' }, item.updated),
-                            h('button', {
-                              type: 'button', className: 'bf-btn',
-                              onClick: function () { doSwitch(item.name) },
-                              disabled: busyNow,
-                            }, t('panel.branch.switch')),
+                            h('span', { className: 'bf-actions' },
+                              h('button', {
+                                type: 'button', className: 'bf-btn quiet',
+                                onClick: function () { doSwitch(item.name) },
+                                disabled: busyNow,
+                              }, t('panel.branch.switch')),
+                            ),
                           )
                         }),
                     )
@@ -2412,14 +2943,30 @@ window.__ModuleLoader__.load({
             ),
 
             h('div', { className: 'bf-card' },
-              h('div', { className: 'bf-card-title' }, t('panel.section.create')),
+              h('div', { className: 'bf-card-title' },
+                h('span', { className: 'tick' }),
+                t('panel.section.create'),
+                h('span', { className: 'rule' }),
+              ),
 
               // Describe the requirement in plain language; the model proposes a
               // rule-conforming name that the user then confirms and creates.
-              h('div', { className: 'bf-row' },
+              // Stacked rather than inline: in a flex row the field only gets the
+              // width left over after the button, which reads as cramped.
+              h('div', { className: 'bf-field-block' },
+                h('div', { className: 'bf-field-head' },
+                  h('span', { className: 'bf-hint' }, t('panel.create.describe')),
+                  h('span', { className: 'bf-spacer' }),
+                  h('button', {
+                    type: 'button', className: 'bf-btn bf-btn-ai',
+                    onClick: doSuggestName,
+                    disabled: busyNow || nameBusy || newDescription.trim() === '',
+                  }, nameBusy
+                    ? t('panel.create.aiBusy')
+                    : h(React.Fragment, null, h('span', { className: 'glyph' }, '✦'), t('panel.create.ai'))),
+                ),
                 h('input', {
                   className: 'bf-input',
-                  style: { flex: '1', minWidth: '200px' },
                   value: newDescription,
                   placeholder: t('panel.create.describePlaceholder'),
                   onChange: function (event) { setNewDescription(event.target.value) },
@@ -2432,12 +2979,6 @@ window.__ModuleLoader__.load({
                   spellCheck: false,
                   disabled: busyNow || nameBusy,
                 }),
-                h('button', {
-                  type: 'button', className: 'bf-btn',
-                  onClick: doSuggestName,
-                  disabled: busyNow || nameBusy || newDescription.trim() === '',
-                  title: t('panel.create.aiHint'),
-                }, nameBusy ? t('panel.create.aiBusy') : t('panel.create.ai')),
               ),
 
               h('div', { className: 'bf-row' },
@@ -2468,7 +3009,8 @@ window.__ModuleLoader__.load({
                     onChange: function (event) { setPushOnCreate(event.target.checked) },
                     disabled: busyNow || nameBusy,
                   }),
-                  h('span', null, t('panel.create.pushAfterCreate')),
+                  h('span', { className: 'bf-check-box', 'aria-hidden': 'true' }, '✓'),
+                  h('span', { className: 'bf-check-text' }, t('panel.create.pushAfterCreate')),
                 ),
                 h('span', { className: 'bf-spacer' }),
                 h('button', {
@@ -2534,28 +3076,16 @@ window.__ModuleLoader__.load({
 
       return h(React.Fragment, null,
         h(Styles),
+        h(PanelStyles),
         h('div', { className: 'bf-backdrop', onClick: function () { if (!busyNow) store.set({ open: false }) } }),
         h('div', { className: 'bf-panel', role: 'dialog', 'aria-label': t('panel.title'), 'data-dsh-plugin': 'branch-flow', 'data-dsh-part': 'panel' },
-          h('div', { className: 'bf-head' },
-            h('span', { className: 'bf-title' }, t('panel.title')),
-            view === null ? null : h('span', { className: 'bf-sub' }, t('panel.subtitle', { baseline: baseline, target: target })),
-            view === null ? null : h('span', { className: 'bf-branch-pill' }, branch === '' ? t('bar.detached') : branch),
-            h('span', { className: 'bf-spacer' }),
-            h('button', {
-              type: 'button', className: 'bf-btn',
-              onClick: function () { refresh() },
-              disabled: busyNow,
-            }, t('panel.refresh')),
-            h('button', {
-              type: 'button', className: 'bf-btn bf-close',
-              onClick: function () { store.set({ open: false }) },
-              disabled: busyNow,
-            }, t('panel.close')),
-          ),
-          notice !== null ? h('div', { style: { padding: '10px 16px 0' } },
-            h('div', { className: 'bf-notice ' + (notice.kind === 'ok' ? 'ok' : notice.kind === 'warn' ? 'warn' : 'err') }, notice.text),
-          ) : null,
-          busyNow ? h('div', { style: { padding: '10px 16px 0' } }, h('div', { className: 'bf-notice' }, busy)) : null,
+          heroBlock,
+          // Action feedback sits under the hero: it is the panel's status line, and
+          // without it every verb that reports through `notice` is silent.
+          notice === null || notice.text === ''
+            ? null
+            : h('div', { className: 'bf-notice ' + (notice.kind || '') }, notice.text),
+          stripBlock,
           h('div', { className: 'bf-body' }, body),
         ),
       )
