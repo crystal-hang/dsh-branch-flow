@@ -67,7 +67,7 @@ const VIEW = {
   remotes: ['origin'], remote: 'origin', upstream: 'origin/feature/settlement-approval-workflow',
   ahead: 0, behind: 0, files: [],
   branches: [
-    mk('stage', 1, 71, false, true),
+    mk('develop', 1, 71, false, true),
     mk('production6', 2, 46, false, true),
     mk('feature/offline-course-mini-plan', 2, 2),
     mk('feature/settlement-approval-workflow', 3, 0, true),
@@ -84,8 +84,8 @@ const VIEW = {
     { name: 'feature/inv-isv', head: 'r2', updated: '3 days ago', committedAt: now - 3 * 86400, remote: 'origin' },
   ],
   baselineAvailable: true, baselineCandidates: [],
-  stage: { available: true, source: '', target: 'stage' },
-  settings: {}, productionBranch: 'production6', stageBranch: 'stage',
+  stage: { available: true, source: '', target: 'develop' },
+  settings: {}, productionBranch: 'production6', targetBranch: 'develop',
 }
 
 const responses = new Map([['view', { ok: true, value: VIEW }]])

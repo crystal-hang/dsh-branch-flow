@@ -4,6 +4,23 @@
 
 这里记录所有值得注意的变更。版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 0.4.1 — 2026-12-24
+
+### 调整
+
+- **默认合并目标改为 `develop`，`stage` 停用。** 一键合并、合并按钮与目标下拉都跟随配置的 target，没有覆盖配置的实例重启后即切换。若在 `cordis.patch.yml` 里显式写了 `target: stage`，需要把该覆盖项改成 `develop`。
+- **`develop` 成为受保护的环境分支**（与 `production6` 并列）：命名规则识别它，它作为合并目标出现；分支描述里出现 `develop` 会按环境语义被拒绝。
+- 基线拒绝的错误码从 `error.stage-baseline` 改为 `error.target-baseline`，宿主与中英两份文案同步更新。
+- DSH 版本要求从 `dsh.engines.dsh` 移到 DSH 兼容性检查真正读取的顶层 `engines.dsh`；此前该要求被忽略。范围（`>=0.2.1-rc.2`）接受 0.4.0-alpha.1。
+
+### 修复
+
+- **兼容 DSH 0.4。** DSH 0.4 用「工作区拥有环境」取代了 `Workspace.path`：工作区记录 `defaultEnvironmentId`，环境用 `resources` 列出它的目录。插件的工作区信任围栏仍在比较 `workspace.path`，该字段已不存在，于是所有请求都被拒绝为「不是已注册的工作区」。围栏现在同时读取两种形态（环境资源，以及更早版本的 `Workspace.path` 回退），两侧都做规范化比较。`scripts/verify-workspace-gate.mjs` 覆盖两种形态与拒绝分支。
+
+### 说明
+
+- 仓库里若仍保留 `stage` 分支，它不会被删除或改写，插件只是不再把它当作目标或环境分支；确认不再需要时请自行在 git 中处理。
+
 ## 0.4.0 — 2026-12-04
 
 ### 调整

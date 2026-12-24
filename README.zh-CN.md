@@ -32,7 +32,7 @@
 
 ```sh
 # 1) 从 GitHub 安装（推荐，可锁定版本）
-dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.4.0
+dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.4.1
 
 # 2) 从 GitHub 安装最新 main
 dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow
@@ -46,19 +46,19 @@ dsh plugin --profile <profile> add dsh-branch-flow
 
 也可以把整个目录交给 `plugin_manager` 的 `install_bundle`（`target` 传绝对路径）。
 
-> 用 `#v0.4.0` 这类 tag 安装时，`npm install` 会把仓库切到该 tag 的提交，因此版本可复现；不写 tag 则跟随 `main` 最新提交，适合跟进开发。
+> 用 `#v0.4.1` 这类 tag 安装时，`npm install` 会把仓库切到该 tag 的提交，因此版本可复现；不写 tag 则跟随 `main` 最新提交，适合跟进开发。
 
 安装后需要**刷新页面**，徽标出现在输入框内、模型选择器左侧。
 
 ### 版本
 
-当前版本为 `0.4.0`，同时见 [`package.json`](package.json) 的 `version` 字段与 [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases)。升级时把上面的 tag 换成新版本号即可。
+当前版本为 `0.4.1`，同时见 [`package.json`](package.json) 的 `version` 字段与 [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases)。升级时把上面的 tag 换成新版本号即可。
 
 每个版本改了什么见 [`CHANGELOG.zh-CN.md`](CHANGELOG.zh-CN.md)。0.3.0 加了需求徽标——标明本会话在做哪个分支，从分支徽标旁边一个可搜索的列表里选。0.2.0 修的是"越用越慢"：原来每次 git 调用都走宿主的子进程沙箱，实测固定约 1.3 秒，于是一次刷新要 6.7 秒、并发请求互相排队；现在直接调用 `git`。
 
 ### 依赖
 
-- DSH `>=0.2.1-rc.2`（`dsh.engines.dsh`）
+- DSH `>=0.2.1-rc.2`（`engines.dsh`）。已适配 DSH 0.4 的工作区环境；更早的 `Workspace.path` 形态仍可读取。
 - 宿主需提供 `webServer`、`workspaceRegistry` 两个服务
 - AI 功能（生成分支名 / 提交信息）需要宿主装配了 `llm` 与 `agentDefaultModel`；缺失时会明确报错而不是静默失败
 
@@ -109,11 +109,11 @@ dsh plugin --profile <profile> add dsh-branch-flow
 1. 一律小写，单词之间用 `-`；禁止下划线、驼峰、空格。
 2. 只允许英文、数字、`-`、`/`；禁止中文与特殊符号。
 3. 单名不超过 50 字符。
-4. 除 `production6`、`stage` 外禁止自造环境语义名（`prod`、`test`、`uat`、`release2`、`dev2`…）。
+4. 除 `production6`、`develop` 外禁止自造环境语义名（`prod`、`test`、`uat`、`release2`、`dev2`…）。
 5. 必须表达环境或目的；`test1`、`aaa`、`tmp`、`new` 之类会被拒绝。
 6. 一律用层级前缀：`feature/`、`bugfix/`、`hotfix/`、`release/`，后面接英文简述。
 
-**统一基线**：新分支只从最新 `production6` 切出，面板拒绝从 `stage` 切出（`error.stage-baseline`）。创建前会先 `fetch --prune`，再从 `origin/production6` 起分支。
+**统一基线**：新分支只从最新 `production6` 切出，面板拒绝从 `develop` 切出（`error.target-baseline`）。创建前会先 `fetch --prune`，再从 `origin/production6` 起分支。
 
 > 若某个仓库根本没有 `production6`（例如历史仓库用 `master`），面板不会假装可以创建：它明确提示「当前仓库没有 production6」，并给出该仓库**全部**分支的可搜索列表（带「显示 N / M」计数），你选一次基线后按仓库记住（`localStorage`）。基线是已存在的引用，不再套用新分支的命名规则，所以 `预生产分支` 这类历史名字也能作为基线。
 
@@ -221,7 +221,7 @@ dsh plugin --profile <profile> add dsh-branch-flow
 
 1. **它以你的权限运行。** 安装插件等于允许这段代码在你的机器上执行 git 命令。本插件把能力限制在「对已注册工作区执行 git」，并有回归测试覆盖，但它仍是一个拥有你账号权限的程序——和所有 DSH 插件一样，装之前应当信任来源。
 
-2. **`git push` 会真的改动远端。** 「一键」和「推送」都会推送到你配置的 `origin`，「合并」在成功后会推送目标分支。**第一次使用建议先在测试仓库验证**，确认分支名、合并方向和推送目标都符合预期，再用于正式仓库。`production6` 作为基线受保护（不能作为合并目标、不能删除），但 `stage` 等目标分支的推送是真实的。
+2. **`git push` 会真的改动远端。** 「一键」和「推送」都会推送到你配置的 `origin`，「合并」在成功后会推送目标分支。**第一次使用建议先在测试仓库验证**，确认分支名、合并方向和推送目标都符合预期，再用于正式仓库。`production6` 作为基线受保护（不能作为合并目标、不能删除），但 `develop` 等目标分支的推送是真实的。
 
 3. **AI 功能会把内容发给模型服务商。** 点「AI 优化」（提交信息）会发送 staged diff 片段（最多 12 KB）给你配置的默认模型；点「AI 生成分支名」只发送你输入的需求描述，不含代码。如果 diff 里有密钥、令牌、内网地址等敏感内容，请改用「按改动生成」（纯本地拼接）或手写提交信息。
 
@@ -236,7 +236,7 @@ dsh plugin --profile <profile> add dsh-branch-flow
   name: dsh-branch-flow
   config:
     baseline: production6   # 统一基线
-    target: stage           # 默认合并目标（面板里可改）
+    target: develop         # 默认合并目标（面板里可改）
     remote: origin
     pushAfterMerge: true    # 合并成功后是否自动推送目标分支
 ```
@@ -260,6 +260,9 @@ scripts/verify-css.mjs   校验样式表平衡与控件几何
 scripts/verify-hooks.mjs 校验组件没有 hook 顺序错误
 scripts/verify-branch-name.mjs 校验 AI 分支名的规范化与拒绝规则
 scripts/verify-status-parser.mjs 校验 `git status --porcelain=v2` 的解析（重命名、未跟踪、冲突）
+scripts/verify-worktree-update.mjs 验证快进机制，以及 worktree 里 merge 为何不移动分支引用
+scripts/verify-notice.mjs 点击更新图标并断言通知条渲染
+scripts/verify-workspace-gate.mjs 校验工作区信任围栏对两种工作区形态的处理
 scripts/measure-view.mjs 统计一次 `view` 起了几个进程、每条 git 命令各耗多久
 scripts/soak-view.mjs    反复跑 `view`，观察内存、句柄与耗时漂移
 scripts/probe-view.mjs   只读打印某个仓库的面板视图
@@ -274,6 +277,9 @@ node scripts/verify-css.mjs         # CSS 规则平衡、按钮/输入框/下拉
 node scripts/verify-hooks.mjs       # 组件里没有「提前 return 之后还调 hook」的顺序错误
 node scripts/verify-branch-name.mjs # AI 分支名的清洗、前缀修正、拒绝规则
 node scripts/verify-status-parser.mjs # porcelain=v2 解析：重命名、未跟踪、领先落后、冲突
+node scripts/verify-worktree-update.mjs # 快进证明：update-ref 移动分支，worktree 里 merge 不会
+node scripts/verify-notice.mjs      # 点击更新图标，断言通知渲染
+node scripts/verify-workspace-gate.mjs # 工作区围栏：DSH 0.3 的 path 形态与 DSH 0.4 的环境形态
 ```
 
-六个脚本都以退出码表示结果。
+每个脚本都以退出码表示结果。

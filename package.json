@@ -1,7 +1,7 @@
 {
   "name": "dsh-branch-flow",
-  "version": "0.4.0",
-  "description": "分支流程面板：按规范从 production6 切分支、AI 生成分支名与提交信息、一键提交推送并合并到 stage。",
+  "version": "0.4.1",
+  "description": "分支流程面板：按规范从 production6 切分支、AI 生成分支名与提交信息、一键提交推送并合并到 develop。",
   "type": "module",
   "icon": "icon.svg",
   "main": "index.js",
@@ -41,10 +41,10 @@
     "branch",
     "merge"
   ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.2"
+  },
   "dsh": {
-    "engines": {
-      "dsh": ">=0.2.1-rc.2"
-    },
     "bundle": {
       "patch": "./cordis.patch.yml"
     },

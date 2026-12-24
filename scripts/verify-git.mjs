@@ -51,16 +51,16 @@ try {
   git(work, 'add', '-A')
   git(work, 'commit', '-m', 'chore(app): 初始化仓库')
   git(work, 'push', '-u', 'origin', 'production6')
-  git(work, 'branch', 'stage')
-  git(work, 'push', 'origin', 'stage')
-  git(work, 'switch', 'stage')
-  git(work, 'push', '-u', 'origin', 'stage')
+  git(work, 'branch', 'develop')
+  git(work, 'push', 'origin', 'develop')
+  git(work, 'switch', 'develop')
+  git(work, 'push', '-u', 'origin', 'develop')
   git(work, 'switch', 'production6')
 
   const service = createGit(run, work, {
     remote: 'origin',
     baseline: 'production6',
-    target: 'stage',
+    target: 'develop',
     pushAfterMerge: true,
   })
 
@@ -74,6 +74,8 @@ try {
   check('feature/用户登录 is rejected', !validateBranchName('feature/用户登录').ok)
   check('dev2 is rejected', !validateBranchName('dev2').ok)
   check('production6 itself is allowed', validateBranchName('production6').ok)
+  check('develop itself is allowed', validateBranchName('develop').ok)
+  check('feature/develop-api is rejected as environment semantics', !validateBranchName('feature/develop-api').ok)
   check('over 50 chars is rejected', !validateBranchName('feature/' + 'a'.repeat(50)).ok)
 
   console.log('\ncommit message rules')
@@ -87,8 +89,10 @@ try {
   const initial = await service.view()
   check('view resolves the repository', initial !== null)
   check('branch is production6', initial.branch === 'production6', initial.branch)
-  check('stage plan is unavailable on the baseline', initial.stage.available === false && initial.stage.reason === 'production-protected')
-  check('branch list includes stage', initial.branches.some(branch => branch.name === 'stage'))
+  check('merge-target plan is unavailable on the baseline', initial.stage.available === false && initial.stage.reason === 'production-protected')
+  check('branch list includes develop', initial.branches.some(branch => branch.name === 'develop'))
+  const defaulted = await createGit(run, work).view()
+  check('default merge target is develop', defaulted.settings.target === 'develop', defaulted.settings.target)
 
   console.log('\ncreate branch from the baseline')
   const created = await service.createBranch({ name: 'feature/user-login' })
@@ -108,20 +112,20 @@ try {
   git(work, 'switch', 'feature/user-login')
 
   let refused = null
-  try { await service.createBranch({ name: 'feature/from-stage', baseline: 'stage' }) } catch (error) { refused = error.code }
-  check('creating from stage is refused', refused === 'stage-baseline', refused)
+  try { await service.createBranch({ name: 'feature/from-develop', baseline: 'develop' }) } catch (error) { refused = error.code }
+  check('creating from develop is refused', refused === 'target-baseline', refused)
 
   console.log('\nbaseline picker lists every branch')
   // A repository without the configured baseline must offer its whole branch
   // list, not a truncated sample: the picker used to stop at 12.
-  const pickerService = createGit(run, work, { remote: 'origin', baseline: 'nope-not-here', target: 'stage' })
+  const pickerService = createGit(run, work, { remote: 'origin', baseline: 'nope-not-here', target: 'develop' })
   for (let index = 0; index < 20; index += 1) {
     git(work, 'branch', `feature/sample-${index}`)
   }
   const pickerView = await pickerService.view()
   check('missing baseline is reported', pickerView.baselineAvailable === false)
   check('every branch is offered, not a truncated sample', pickerView.baselineCandidates.length >= 21, String(pickerView.baselineCandidates.length))
-  check('the configured target stays out of the picker', !pickerView.baselineCandidates.includes('stage'))
+  check('the configured target stays out of the picker', !pickerView.baselineCandidates.includes('develop'))
   check('a non-conventional baseline still works', (await pickerService.createBranch({ name: 'feature/legacy-base', baseline: 'feature/sample-3' })).base.length > 0)
   git(work, 'switch', 'feature/user-login')
 
@@ -184,44 +188,44 @@ try {
   check('tracked deletion is committed by the default path', removalCommit.files.includes('AGENTS.md'), JSON.stringify(removalCommit.files))
   rmSync(join(work, 'tools'), { recursive: true, force: true })
 
-  console.log('\nmerge into stage (fast-forward)')
-  const merged = await service.mergeInto({ source: 'feature/user-login', target: 'stage', push: true })
+  console.log('\nmerge into develop (fast-forward)')
+  const merged = await service.mergeInto({ source: 'feature/user-login', target: 'develop', push: true })
   check('merge ok', merged.ok === true, JSON.stringify(merged).slice(0, 200))
   check('pushed to remote', merged.pushed === true)
   check('switched back to the source branch', merged.restored === true)
-  check('remote stage contains the commit', git(remote, 'log', 'stage', '--pretty=%s').includes('新增登录入口'))
+  check('remote develop contains the commit', git(remote, 'log', 'develop', '--pretty=%s').includes('新增登录入口'))
 
-  console.log('\nmerge into stage (real merge, no fast-forward)')
-  git(work, 'switch', 'stage')
-  writeFileSync(join(work, 'src', 'auth', 'stage-only.ts'), 'export const stageOnly = true\n')
+  console.log('\nmerge into develop (real merge, no fast-forward)')
+  git(work, 'switch', 'develop')
+  writeFileSync(join(work, 'src', 'auth', 'develop-only.ts'), 'export const developOnly = true\n')
   git(work, 'add', '-A')
-  git(work, 'commit', '-m', 'chore(stage): stage 侧改动')
-  git(work, 'push', 'origin', 'stage')
+  git(work, 'commit', '-m', 'chore(develop): develop 侧改动')
+  git(work, 'push', 'origin', 'develop')
   git(work, 'switch', 'feature/user-login')
   writeFileSync(join(work, 'src', 'auth', 'feature-only.ts'), 'export const featureOnly = true\n')
   git(work, 'add', '-A')
   git(work, 'commit', '-m', 'chore(auth): 分支侧改动')
   git(work, 'push', 'origin', 'feature/user-login')
-  const merged2 = await service.mergeInto({ source: 'feature/user-login', target: 'stage', push: true })
+  const merged2 = await service.mergeInto({ source: 'feature/user-login', target: 'develop', push: true })
   check('second merge ok', merged2.ok === true, JSON.stringify(merged2).slice(0, 200))
-  check('Merge commit recorded on stage', git(remote, 'log', 'stage', '--pretty=%s', '-1').trim().startsWith('Merge'), git(remote, 'log', 'stage', '--pretty=%s', '-1').trim())
-  check('stage has both files', git(remote, 'ls-tree', '-r', '--name-only', 'stage').includes('feature-only.ts')
-    && git(remote, 'ls-tree', '-r', '--name-only', 'stage').includes('stage-only.ts'))
+  check('Merge commit recorded on develop', git(remote, 'log', 'develop', '--pretty=%s', '-1').trim().startsWith('Merge'), git(remote, 'log', 'develop', '--pretty=%s', '-1').trim())
+  check('develop has both files', git(remote, 'ls-tree', '-r', '--name-only', 'develop').includes('feature-only.ts')
+    && git(remote, 'ls-tree', '-r', '--name-only', 'develop').includes('develop-only.ts'))
 
   console.log('\nconflict handling')
-  git(work, 'switch', 'stage')
-  git(work, 'pull', '--ff-only', 'origin', 'stage')
-  writeFileSync(join(work, 'README.md'), '# demo\nstage line\n')
+  git(work, 'switch', 'develop')
+  git(work, 'pull', '--ff-only', 'origin', 'develop')
+  writeFileSync(join(work, 'README.md'), '# demo\ndevelop line\n')
   git(work, 'add', '-A')
-  git(work, 'commit', '-m', 'chore(app): stage 改 README')
-  git(work, 'push', 'origin', 'stage')
+  git(work, 'commit', '-m', 'chore(app): develop 改 README')
+  git(work, 'push', 'origin', 'develop')
   git(work, 'switch', 'feature/user-login')
   git(work, 'pull', '--ff-only', 'origin', 'feature/user-login')
   writeFileSync(join(work, 'README.md'), '# demo\nfeature line\n')
   git(work, 'add', '-A')
   git(work, 'commit', '-m', 'chore(app): 分支改 README')
   git(work, 'push', 'origin', 'feature/user-login')
-  const conflicted = await service.mergeInto({ source: 'feature/user-login', target: 'stage', push: true })
+  const conflicted = await service.mergeInto({ source: 'feature/user-login', target: 'develop', push: true })
   check('merge reports a conflict', conflicted.ok === false && conflicted.stage === 'conflict', JSON.stringify(conflicted).slice(0, 240))
   check('conflict lists README.md', (conflicted.conflicts ?? []).includes('README.md'), JSON.stringify(conflicted.conflicts))
   const mid = await service.view()
@@ -237,7 +241,7 @@ try {
   // `UU` disappears and `conflicts` drops to 0 — yet MERGE_HEAD remains and the
   // merge still has to be committed. The panel used to lose the "finish the
   // merge" entry here because it inferred the operation from the conflict count.
-  writeFileSync(join(work, 'README.md'), '# demo\nstage line\nfeature line\n')
+  writeFileSync(join(work, 'README.md'), '# demo\ndevelop line\nfeature line\n')
   git(work, 'add', '--', 'README.md')
   const afterStaging = await service.view()
   check('the conflict count drops once the file is staged', afterStaging.conflicts === 0, String(afterStaging.conflicts))
@@ -250,9 +254,9 @@ try {
   check('continue clears the unmerged index entries', git(work, 'ls-files', '--unmerged').trim() === '')
   check('merge commit has two parents', git(work, 'rev-list', '--parents', '-1', 'HEAD').trim().split(/\s+/).length === 3)
   check('continue pushed the merged branch', continued.pushed === true, JSON.stringify(continued))
-  const remoteStageTip = git(remote, 'rev-parse', 'stage').trim()
-  const localStageTip = git(work, 'rev-parse', 'HEAD').trim()
-  check('remote stage now matches the merge commit', remoteStageTip === localStageTip, `${remoteStageTip} vs ${localStageTip}`)
+  const remoteDevelopTip = git(remote, 'rev-parse', 'develop').trim()
+  const localDevelopTip = git(work, 'rev-parse', 'HEAD').trim()
+  check('remote develop now matches the merge commit', remoteDevelopTip === localDevelopTip, `${remoteDevelopTip} vs ${localDevelopTip}`)
 
   console.log('\nproduction6 is protected')
   let protectedCode = null
@@ -268,7 +272,7 @@ try {
     ['delete (--upload-pack)', () => service.deleteBranch({ branch: '--upload-pack=touch /tmp/x' })],
     ['switch (-f)', () => service.switchBranch({ branch: '-f' })],
     ['create (-m)', () => service.createBranch({ name: '-m' })],
-    ['merge (source)', () => service.mergeInto({ source: '--no-verify', target: 'stage' })],
+    ['merge (source)', () => service.mergeInto({ source: '--no-verify', target: 'develop' })],
   ]
   for (const [label, run] of injections) {
     let code = null
@@ -280,15 +284,15 @@ try {
   // fetch moves remote-tracking refs only; pull is the verb that updates local
   // code. The panel used to expose fetch alone, so "拉取远端" looked like a no-op.
   console.log('\nfetch reports distance, pull updates local code')
-  git(work, 'switch', 'stage')
-  git(work, 'pull', '--ff-only', 'origin', 'stage')
-  // The conflict section left an unpushed merge commit on stage; publish it so
+  git(work, 'switch', 'develop')
+  git(work, 'pull', '--ff-only', 'origin', 'develop')
+  // The conflict section left an unpushed merge commit on develop; publish it so
   // the checkout starts level with the remote (otherwise it is already ahead,
   // and the next remote commit would legitimately diverge).
-  git(work, 'push', 'origin', 'stage')
+  git(work, 'push', 'origin', 'develop')
   git(work, 'switch', 'feature/user-login')
   git(work, 'push', 'origin', 'feature/user-login')
-  git(work, 'switch', 'stage')
+  git(work, 'switch', 'develop')
   const level = await service.view()
   check('checkout starts level with the remote', level.ahead === 0 && level.behind === 0, `ahead=${level.ahead} behind=${level.behind}`)
   // A second clone advances the remote behind this checkout's back.
@@ -296,11 +300,11 @@ try {
   git(root, 'clone', remote, other)
   git(other, 'config', 'user.email', 'other@example.com')
   git(other, 'config', 'user.name', 'Other')
-  git(other, 'switch', 'stage')
+  git(other, 'switch', 'develop')
   writeFileSync(join(other, 'remote-only.txt'), 'from the other clone\n')
   git(other, 'add', '-A')
   git(other, 'commit', '-m', 'feat(app): 远端新增文件')
-  git(other, 'push', 'origin', 'stage')
+  git(other, 'push', 'origin', 'develop')
 
   const beforeFetch = await service.view()
   check('local is behind before the fetch', beforeFetch.behind === 0, String(beforeFetch.behind))
@@ -339,11 +343,11 @@ try {
   // A colleague pushes a new branch. The panel's "刷新分支" does fetch + re-read;
   // a local-only re-read could never show the branch, so this pins the order.
   console.log('\nbranch refresh surfaces a colleague new branch')
-  git(work, 'switch', 'stage')
+  git(work, 'switch', 'develop')
   const beforeRefresh = await service.view()
   check('the colleague branch is absent before refreshing', !beforeRefresh.allBranches.some(item => item.name === 'feature/colleague-new'))
   git(other, 'fetch', '--prune', 'origin')
-  git(other, 'switch', '-c', 'feature/colleague-new', 'origin/stage')
+  git(other, 'switch', '-c', 'feature/colleague-new', 'origin/develop')
   writeFileSync(join(other, 'colleague.txt'), 'from a colleague\n')
   git(other, 'add', '-A')
   git(other, 'commit', '-m', 'feat(app): 同事新增功能')
@@ -365,7 +369,7 @@ try {
   git(work, 'switch', 'feature/user-login')
   writeFileSync(join(work, 'src', 'auth', 'login.ts'), 'export const login = () => "dirty"\n')
   let dirtyCode = null
-  try { await service.mergeInto({ source: 'feature/user-login', target: 'stage' }) } catch (error) { dirtyCode = error.code }
+  try { await service.mergeInto({ source: 'feature/user-login', target: 'develop' }) } catch (error) { dirtyCode = error.code }
   check('dirty-worktree refused', dirtyCode === 'dirty-worktree', dirtyCode)
   git(work, 'checkout', '--', 'src/auth/login.ts')
 
@@ -383,12 +387,12 @@ try {
   check('both untracked files are counted', scratchView.untrackedFiles === 2, String(scratchView.untrackedFiles))
   check('untracked rows are flagged', scratchView.files.filter(file => file.untracked).length === 2)
 
-  const switchedWithUntracked = await service.switchBranch({ branch: 'stage' })
+  const switchedWithUntracked = await service.switchBranch({ branch: 'develop' })
   check('switch is allowed with only untracked files', switchedWithUntracked.ok === true, JSON.stringify(switchedWithUntracked))
   check('untracked files survive the switch', existsSync(join(work, 'scratch.txt')))
   git(work, 'switch', 'feature/user-login')
 
-  const mergedWithUntracked = await service.mergeInto({ source: 'feature/user-login', target: 'stage', push: false, fetch: false })
+  const mergedWithUntracked = await service.mergeInto({ source: 'feature/user-login', target: 'develop', push: false, fetch: false })
   check('merge is allowed with only untracked files', mergedWithUntracked.ok === true, JSON.stringify(mergedWithUntracked).slice(0, 240))
 
   // A tracked edit must also survive a switch when git can carry it, and be
@@ -398,7 +402,7 @@ try {
   writeFileSync(join(work, 'src', 'auth', 'login.ts'), 'export const login = () => "tracked"\n')
   const trackedView = await service.view()
   check('tracked edit is counted', trackedView.dirtyFiles > 0, String(trackedView.dirtyFiles))
-  const carried = await service.switchBranch({ branch: 'stage' })
+  const carried = await service.switchBranch({ branch: 'develop' })
   check('non-conflicting tracked edit is carried across', carried.ok === true, JSON.stringify(carried))
   check('the edit is still in the worktree', readFileSync(join(work, 'src', 'auth', 'login.ts'), 'utf8').includes('tracked'))
   git(work, 'checkout', '--', 'src/auth/login.ts')
@@ -406,14 +410,14 @@ try {
 
   // Commit a different version of the same file on both branches, then try to
   // switch with local edits: git must refuse and the host must name the file.
-  writeFileSync(join(work, 'src', 'auth', 'login.ts'), 'export const login = () => "stage-version"\n')
+  writeFileSync(join(work, 'src', 'auth', 'login.ts'), 'export const login = () => "develop-version"\n')
   git(work, 'add', '-A')
-  git(work, 'commit', '-m', 'chore(auth): stage 侧登录实现')
+  git(work, 'commit', '-m', 'chore(auth): develop 侧登录实现')
   git(work, 'switch', 'feature/user-login')
   writeFileSync(join(work, 'src', 'auth', 'login.ts'), 'export const login = () => "local-edit"\n')
   let overwriteCode = null
   let overwriteMessage = ''
-  try { await service.switchBranch({ branch: 'stage' }) } catch (error) { overwriteCode = error.code; overwriteMessage = error.message }
+  try { await service.switchBranch({ branch: 'develop' }) } catch (error) { overwriteCode = error.code; overwriteMessage = error.message }
   check('overwriting edit is refused with its own code', overwriteCode === 'tracked-changes-would-be-overwritten', `${overwriteCode} ${overwriteMessage}`)
   check('refusal names the blocking file', overwriteMessage.includes('login.ts'), overwriteMessage)
   git(work, 'checkout', '--', 'src/auth/login.ts')
@@ -423,7 +427,7 @@ try {
   git(work, 'switch', 'feature/user-login')
   writeFileSync(join(work, 'src', 'auth', 'login.ts'), 'export const login = () => "dirty"\n')
   let mergeBlocked = null
-  try { await service.mergeInto({ source: 'feature/user-login', target: 'stage', push: false }) } catch (error) { mergeBlocked = error.code }
+  try { await service.mergeInto({ source: 'feature/user-login', target: 'develop', push: false }) } catch (error) { mergeBlocked = error.code }
   check('tracked edit blocks the merge', mergeBlocked === 'dirty-worktree', mergeBlocked)
   git(work, 'checkout', '--', 'src/auth/login.ts')
   rmSync(join(work, 'scratch.txt'), { force: true })

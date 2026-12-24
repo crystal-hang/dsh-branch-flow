@@ -26,7 +26,7 @@ async function run(argv, cwd) {
   }
 }
 
-const service = createGit(run, target, { remote: 'origin', baseline: 'production6', target: 'stage' })
+const service = createGit(run, target, { remote: 'origin', baseline: 'production6', target: 'develop' })
 const view = await service.view()
 if (view === null) {
   console.log('not a git repository')
@@ -44,6 +44,6 @@ console.log(JSON.stringify({
   baselineCandidates: view.baselineCandidates,
   stage: view.stage,
   branchCount: view.branches.length,
-  stageExists: view.branches.some(item => item.name === 'stage'),
+  stageExists: view.branches.some(item => item.name === 'develop'),
   productionExists: view.branches.some(item => item.name === 'production6'),
 }, null, 2))

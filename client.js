@@ -7,7 +7,7 @@ window.__ModuleLoader__.load({
 
     //#region rules (browser copy of lib/rules.js)
     const PREFIXES = ['feature', 'bugfix', 'hotfix', 'release']
-    const ENV_BRANCHES = ['production6', 'stage']
+    const ENV_BRANCHES = ['production6', 'develop']
     const COMMIT_TYPES = ['feat', 'fix', 'refactor', 'perf', 'docs', 'style', 'test', 'build', 'ci', 'chore', 'revert']
     const MAX_BRANCH_LENGTH = 50
     const MAX_SUBJECT_LENGTH = 72
@@ -26,7 +26,7 @@ window.__ModuleLoader__.load({
       revert: 'revert', '回滚': 'revert',
     }
     const MEANINGLESS = new Set(['tmp', 'temp', 'test', 'testing', 'new', 'old', 'aaa', 'aaaa', 'abc', 'abcd', 'foo', 'bar', 'baz', 'asdf', 'demo', 'xx', 'xxx', 'dev', 'work', 'change', 'changes', 'update', 'updates', 'fix', 'fixes', 'code', 'stuff'])
-    const ENV_WORDS = /^(prod|production|staging|stage|uat|qa|test|testing|dev|release|sandbox)\d*$/
+    const ENV_WORDS = /^(prod|production|staging|stage|development|develop|uat|qa|test|testing|dev|release|sandbox)\d*$/
 
     const issue = (code, level, field) => ({ code, level, field })
 
@@ -359,7 +359,7 @@ window.__ModuleLoader__.load({
       'error.dirty-worktree': '工作区有未提交改动，请先提交或撤销',
       'error.operation-in-progress': '有未完成的 Git 操作，请先继续或放弃',
       'error.production-protected': '基线分支禁止直接合并或推送',
-      'error.stage-baseline': '统一基线：只能从 production6 切出，禁止从 stage 切出',
+      'error.target-baseline': '统一基线：只能从 production6 切出，禁止从 develop 切出',
       'error.conflicts-present': '还有未解决的冲突',
       'error.branch-already-exists': '分支已存在',
       'error.base-ref-not-found': '基线分支不存在',
@@ -566,7 +566,7 @@ window.__ModuleLoader__.load({
       'error.dirty-worktree': 'The worktree has uncommitted changes',
       'error.operation-in-progress': 'A Git operation is still in progress',
       'error.production-protected': 'The baseline branch cannot be merged or pushed',
-      'error.stage-baseline': 'Always branch from production6, never from stage',
+      'error.target-baseline': 'Always branch from production6, never from develop',
       'error.conflicts-present': 'Unresolved conflicts remain',
       'error.branch-already-exists': 'The branch already exists',
       'error.base-ref-not-found': 'The baseline branch does not exist',
@@ -1776,7 +1776,7 @@ window.__ModuleLoader__.load({
       // active repository), so it starts collapsed and expands on demand.
       const [showRemote, setShowRemote] = useState(false)
       const [branchQuery, setBranchQuery] = useState('')
-      const [mergeTarget, setMergeTarget] = useState('stage')
+      const [mergeTarget, setMergeTarget] = useState('develop')
       const [baselineOverride, setBaselineOverride] = useState('')
       const [baselineQuery, setBaselineQuery] = useState('')
       const [conflict, setConflict] = useState(null)
@@ -1858,7 +1858,7 @@ window.__ModuleLoader__.load({
           if (value === null) return
           setSelected(new Set(value.files.map(function (file) { return file.path })))
           setMessage('')
-          setMergeTarget(value.stageBranch || 'stage')
+          setMergeTarget(value.targetBranch || 'develop')
           // Reopening the panel after a conflict must NOT lose the "finish the
           // merge" entry point. The host reports whether a merge is still open
           // (MERGE_HEAD), which survives the model staging the resolved files —
@@ -1881,7 +1881,7 @@ window.__ModuleLoader__.load({
         if (view === null) return
         const names = view.branches.map(function (item) { return item.name })
         if (names.indexOf(mergeTarget) === -1 || mergeTarget === view.branch) {
-          setMergeTarget(view.stageBranch || 'stage')
+          setMergeTarget(view.targetBranch || 'develop')
         }
       }, [view, mergeTarget])
 
@@ -2403,7 +2403,7 @@ window.__ModuleLoader__.load({
 
       const busyNow = busy !== ''
       const branch = view ? view.branch : ''
-      const target = view ? (view.stageBranch || 'stage') : 'stage'
+      const target = view ? (view.targetBranch || 'develop') : 'develop'
       const baseline = view ? (view.productionBranch || 'production6') : 'production6'
       // The repository may not carry the configured baseline (production6 is a
       // convention, not a fact in every checkout). When it is missing the panel
@@ -2431,7 +2431,6 @@ window.__ModuleLoader__.load({
         }
         push(mergeTarget)
         push(target)
-        push('stage')
         push('master')
         push('main')
         push('develop')

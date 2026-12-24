@@ -4,6 +4,40 @@ English · [中文](CHANGELOG.zh-CN.md)
 
 All notable changes are recorded here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.4.1 — 2026-12-24
+
+### Changed
+
+- **The default merge target is now `develop`; `stage` is retired.** The
+  one-click merge, the merge button and the target picker all follow the
+  configured target, so a profile with no override switches on the next restart.
+  A profile that pins `target: stage` in `cordis.patch.yml` keeps the old value
+  until that override is changed to `develop`.
+- **`develop` is now a protected environment branch**, alongside `production6`:
+  the naming rules recognise it, it is offered as the merge target, and a branch
+  description containing `develop` is refused as environment semantics.
+- The baseline-refusal error code is renamed from `error.stage-baseline` to
+  `error.target-baseline`; the host and both locale dictionaries changed together.
+- The DSH version requirement moved from `dsh.engines.dsh` to the top-level
+  `engines.dsh` that DSH's compatibility check reads; it was previously ignored.
+  The range (`>=0.2.1-rc.2`) accepts 0.4.0-alpha.1.
+
+### Fixed
+
+- **DSH 0.4 compatibility.** DSH 0.4 replaced `Workspace.path` with a
+  workspace-owned environment: a workspace names a `defaultEnvironmentId`, and
+  that environment lists its directories as resources. The plugin's workspace
+  trust fence still compared `workspace.path`, which no longer exists, so every
+  request was refused as "not a registered workspace". The fence now reads both
+  shapes (environment resources, with `Workspace.path` as the fallback for
+  earlier releases) and canonicalizes both sides. `scripts/verify-workspace-gate.mjs`
+  covers both shapes and the refusal cases.
+
+### Notes
+
+- A repository that still has a `stage` branch keeps it. The plugin no longer
+  targets or protects it; rename or delete it in git if it is no longer wanted.
+
 ## 0.4.0 — 2026-12-04
 
 ### Changed

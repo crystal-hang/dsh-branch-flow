@@ -284,20 +284,20 @@ const view = {
   ],
   branches: [
     { name: 'feature/user-login', head: 'abc1234', updated: '2 hours ago', upstream: 'origin/feature/user-login', ahead: 1, behind: 0, current: true, environment: false, protected: false, prefix: 'feature' },
-    { name: 'stage', head: 'def5678', updated: '1 day ago', upstream: 'origin/stage', ahead: 0, behind: 0, current: false, environment: true, protected: true, prefix: '' },
+    { name: 'develop', head: 'def5678', updated: '1 day ago', upstream: 'origin/develop', ahead: 0, behind: 0, current: false, environment: true, protected: true, prefix: '' },
     { name: 'production6', head: '9876fed', updated: '3 days ago', upstream: 'origin/production6', ahead: 0, behind: 0, current: false, environment: true, protected: true, prefix: '' },
   ],
   baselineAvailable: true,
   baselineCandidates: [],
-  stage: { available: true, reason: '', source: 'feature/user-login', target: 'stage' },
-  settings: { remote: 'origin', baseline: 'production6', target: 'stage', pushAfterMerge: true },
+  stage: { available: true, reason: '', source: 'feature/user-login', target: 'develop' },
+  settings: { remote: 'origin', baseline: 'production6', target: 'develop', pushAfterMerge: true },
   productionBranch: 'production6',
-  stageBranch: 'stage',
+  targetBranch: 'develop',
 }
 responses.set('view', { ok: true, value: view })
 responses.set('commit', { ok: true, value: { commit: 'aaa1111', subject: 'feat(auth): 新增登录入口', files: ['src/auth/login.ts'] } })
 responses.set('push', { ok: true, value: { branch: 'feature/user-login', remote: 'origin' } })
-responses.set('merge', { ok: true, value: { ok: true, stage: 'merged', source: 'feature/user-login', target: 'stage', steps: ['fetch origin', 'switch stage'], pushed: true, restored: true, commit: 'bbb2222' } })
+responses.set('merge', { ok: true, value: { ok: true, stage: 'merged', source: 'feature/user-login', target: 'develop', steps: ['fetch origin', 'switch develop'], pushed: true, restored: true, commit: 'bbb2222' } })
 responses.set('draft-message', { ok: true, value: { ok: true, message: 'feat(auth): 新增登录入口', issues: [], provider: 'p', model: 'm' } })
 responses.set('fetch', { ok: true, value: { ok: true } })
 //#endregion
@@ -430,8 +430,8 @@ responses.set('merge', {
     ok: false,
     stage: 'conflict',
     source: 'feature/user-login',
-    target: 'stage',
-    steps: ['switch stage'],
+    target: 'develop',
+    steps: ['switch develop'],
     conflicts: ['src/auth/login.ts'],
     message: 'conflict',
   },
@@ -560,7 +560,7 @@ const pickerElement = await render(picker, { t: (key, vars) => key }, 'picker')
 check('requirement chip opens a picker', pickerElement !== null && pickerElement !== undefined, String(pickerElement))
 const pickerText = JSON.stringify(pickerElement)
 check('picker offers a search field', pickerText.includes('need.search'), pickerText.slice(0, 220))
-check('picker lists local branches', pickerText.includes('stage') && pickerText.includes('production6'))
+check('picker lists local branches', pickerText.includes('develop') && pickerText.includes('production6'))
 // The list is split exactly like the panel's: local group open, remote group
 // collapsed until asked for. Expand it the way a user would before asserting.
 const expandRemote = (() => {
@@ -678,6 +678,20 @@ const otherBar = await render(bar, otherProps, 'bar-other-session')
 const otherChip = findByPart(otherBar, 'requirement')[0]
 check('another conversation renders its own chip', otherChip !== undefined)
 check('another conversation does not inherit the choice', !JSON.stringify(otherChip ?? {}).includes('feature/user-login'))
+
+// The branch rules exist twice: lib/rules.js is authoritative for the host and
+// client.js carries an identical copy because the browser bundle cannot import.
+// The environment-branch list and its lookalike words are the parts most likely
+// to drift when an environment branch is renamed.
+const rulesSource = readFileSync(new URL('../lib/rules.js', import.meta.url), 'utf8')
+const envListOf = source => (/ENV_BRANCHES = \[([^\]]*)\]/.exec(source) ?? [])[1] ?? ''
+const envWordsOf = source => (/ENV_WORDS = (\/[^\n]*?\/)/.exec(source) ?? [])[1] ?? ''
+check('host and client agree on the environment branches',
+  envListOf(rulesSource) === envListOf(clientSource),
+  `${envListOf(rulesSource)} vs ${envListOf(clientSource)}`)
+check('host and client agree on environment lookalike words',
+  envWordsOf(rulesSource) === envWordsOf(clientSource),
+  `${envWordsOf(rulesSource)} vs ${envWordsOf(clientSource)}`)
 
 console.log(failures === 0 ? '\nALL CLIENT CHECKS PASSED' : `\n${failures} CLIENT CHECK(S) FAILED`)
 process.exit(failures === 0 ? 0 : 1)

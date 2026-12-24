@@ -24,7 +24,7 @@ export const inject = ['webServer', 'workspaceRegistry']
  */
 const DEFAULTS = {
   baseline: 'production6',
-  target: 'stage',
+  target: 'develop',
   remote: 'origin',
   pushAfterMerge: true,
 }

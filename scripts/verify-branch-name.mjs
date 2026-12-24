@@ -50,6 +50,7 @@ const rejected = [
   ['no prefix', 'userlogin'],
   ['meaningless', 'feature/test'],
   ['environment word', 'feature/prod-api'],
+  ['environment word develop', 'feature/develop-api'],
 ]
 for (const [label, input] of rejected) {
   const result = normalizeBranchSuggestion(input)

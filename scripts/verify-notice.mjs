@@ -66,19 +66,19 @@ const VIEW = {
   branches: [
     { name: 'feature/current', head: 'a', updated: '1 day ago', committedAt: now - 86400,
       upstream: 'origin/feature/current', ahead: 0, behind: 0, current: true, environment: false, protected: false, prefix: 'feature' },
-    { name: 'stage', head: 'b', updated: '2 days ago', committedAt: now - 2 * 86400,
-      upstream: 'origin/stage', ahead: 0, behind: 127, current: false, environment: true, protected: true, prefix: '' },
+    { name: 'develop', head: 'b', updated: '2 days ago', committedAt: now - 2 * 86400,
+      upstream: 'origin/develop', ahead: 0, behind: 127, current: false, environment: true, protected: true, prefix: '' },
   ],
   remoteBranches: [],
   baselineAvailable: true, baselineCandidates: [],
-  stage: { available: true, source: '', target: 'stage' },
-  settings: {}, productionBranch: 'production6', stageBranch: 'stage',
+  stage: { available: true, source: '', target: 'develop' },
+  settings: {}, productionBranch: 'production6', targetBranch: 'develop',
 }
 
 // The host answers update-branch successfully so the handler reaches its report().
 const responses = new Map([
   ['view', { ok: true, value: VIEW }],
-  ['update-branch', { ok: true, value: { ok: true, branch: 'stage', upstream: 'origin/stage', fastForwarded: true, ahead: 0, behind: 0 } }],
+  ['update-branch', { ok: true, value: { ok: true, branch: 'develop', upstream: 'origin/develop', fastForwarded: true, ahead: 0, behind: 0 } }],
 ])
 async function fetchStub(url) {
   const verb = String(url).replace(/^branch-flow\//, '')

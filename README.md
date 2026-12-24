@@ -32,7 +32,7 @@ This is a DSH profile bundle. Replace `<profile>` below with your profile name (
 
 ```sh
 # 1) From GitHub (recommended, version-pinnable)
-dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.4.0
+dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow#v0.4.1
 
 # 2) From GitHub, latest main
 dsh plugin --profile <profile> add github:crystal-hang/dsh-branch-flow
@@ -46,19 +46,19 @@ dsh plugin --profile <profile> add dsh-branch-flow
 
 You can also hand the whole directory to `plugin_manager`'s `install_bundle` (pass the absolute path as `target`).
 
-> Installing with a tag such as `#v0.4.0` makes `npm install` check out that tag's commit, so the version is reproducible. Omitting the tag follows the latest commit on `main`, which suits tracking development.
+> Installing with a tag such as `#v0.4.1` makes `npm install` check out that tag's commit, so the version is reproducible. Omitting the tag follows the latest commit on `main`, which suits tracking development.
 
 **Reload the page** after installing. The chip appears inside the composer, immediately left of the model selector.
 
 ### Version
 
-The current version is `0.4.0`, also in the `version` field of [`package.json`](package.json) and in [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases). To upgrade, replace the tag above with the new version number.
+The current version is `0.4.1`, also in the `version` field of [`package.json`](package.json) and in [Releases](https://github.com/crystal-hang/dsh-branch-flow/releases). To upgrade, replace the tag above with the new version number.
 
 See [`CHANGELOG.md`](CHANGELOG.md) for what changed in each release. 0.3.0 added the requirement chip — the branch this conversation is about, chosen from a searchable list beside the branch chip. 0.2.0 fixed the panel getting slower over time: every git call went through the host's subprocess sandbox, which costs a fixed ~1.3 s per call, so a refresh took 6.7 s and concurrent requests queued up; it now calls `git` directly.
 
 ### Requirements
 
-- DSH `>=0.2.1-rc.2` (`dsh.engines.dsh`)
+- DSH `>=0.2.1-rc.2` (`engines.dsh`). DSH 0.4's workspace environments are supported; the earlier `Workspace.path` shape is still read.
 - The host must provide the `webServer` and `workspaceRegistry` services
 - AI features (branch-name and commit-message generation) need the host to compose `llm` and `agentDefaultModel`; when either is missing the panel reports an explicit error instead of failing silently
 
@@ -109,11 +109,11 @@ Every colour is derived from **theme tokens** via `color-mix()` (for example `co
 1. Lowercase only, words joined by `-`; no underscores, camelCase, or spaces.
 2. Only English letters, digits, `-`, and `/`; no Chinese characters or special symbols.
 3. A single name stays under 50 characters.
-4. No self-invented environment names beyond `production6` and `stage` (`prod`, `test`, `uat`, `release2`, `dev2`, … are refused).
+4. No self-invented environment names beyond `production6` and `develop` (`prod`, `test`, `uat`, `release2`, `dev2`, … are refused).
 5. The name must express an environment or a purpose; `test1`, `aaa`, `tmp`, `new` and the like are rejected.
 6. Always use a hierarchy prefix: `feature/`, `bugfix/`, `hotfix/`, `release/`, followed by a short English description.
 
-**Unified baseline**: new branches are cut from the latest `production6` only, and the panel refuses to cut from `stage` (`error.stage-baseline`). It runs `fetch --prune` first, then branches from `origin/production6`.
+**Unified baseline**: new branches are cut from the latest `production6` only, and the panel refuses to cut from `develop` (`error.target-baseline`). It runs `fetch --prune` first, then branches from `origin/production6`.
 
 > If a repository has no `production6` at all (say a legacy repository using `master`), the panel does not pretend it can create a branch: it states plainly that this repository lacks production6 and offers a searchable list of **every** branch in the repository (with a "showing N / M" count). Your chosen baseline is remembered per repository (`localStorage`). A baseline is an existing ref, so the new-branch naming rules do not apply to it — historical names like `预生产分支` work as a baseline.
 
@@ -221,7 +221,7 @@ Worth knowing before you use it:
 
 1. **It runs with your privileges.** Installing a plugin means allowing that code to execute git commands on your machine. This plugin confines itself to running git against registered workspaces, with regression tests covering that, but it is still a program holding your account's permissions — as with any DSH plugin, trust the source before installing.
 
-2. **`git push` really changes the remote.** Both "one-click" and "push" push to your configured `origin`, and "merge" pushes the target branch on success. **Verify in a test repository first**, confirming the branch name, merge direction, and push target behave as expected before using it on a real repository. `production6` is protected as a baseline (it cannot be a merge target and cannot be deleted), but pushes to targets such as `stage` are real.
+2. **`git push` really changes the remote.** Both "one-click" and "push" push to your configured `origin`, and "merge" pushes the target branch on success. **Verify in a test repository first**, confirming the branch name, merge direction, and push target behave as expected before using it on a real repository. `production6` is protected as a baseline (it cannot be a merge target and cannot be deleted), but pushes to targets such as `develop` are real.
 
 3. **AI features send content to your model provider.** "AI polish" (commit message) sends a staged diff fragment (up to 12 KB) to your configured default model; "AI suggest name" sends only the requirement description you typed, no code. If a diff contains secrets, tokens, or internal addresses, use "From the diff" (pure local assembly) or write the message by hand.
 
@@ -236,7 +236,7 @@ Override in the profile's `cordis.patch.yml` (every field is optional; defaults 
   name: dsh-branch-flow
   config:
     baseline: production6   # unified baseline
-    target: stage           # default merge target (changeable in the panel)
+    target: develop         # default merge target (changeable in the panel)
     remote: origin
     pushAfterMerge: true    # push the target branch after a successful merge
 ```
@@ -260,6 +260,9 @@ scripts/verify-css.mjs   Checks stylesheet balance and control geometry
 scripts/verify-hooks.mjs Checks components for hook-order mistakes
 scripts/verify-branch-name.mjs Checks AI branch-name normalisation and rejection rules
 scripts/verify-status-parser.mjs Checks `git status --porcelain=v2` parsing (renames, untracked, conflicts)
+scripts/verify-worktree-update.mjs Proves the fast-forward mechanism and why a worktree merge does not move the branch ref
+scripts/verify-notice.mjs Clicks the update glyph and asserts the notice bar renders
+scripts/verify-workspace-gate.mjs Checks the workspace trust fence against both workspace shapes
 scripts/measure-view.mjs  Counts spawns and times each git call behind one `view`
 scripts/soak-view.mjs     Repeats `view` to watch memory, handles and drift
 scripts/probe-view.mjs   Read-only dump of one repository's panel view
@@ -274,6 +277,9 @@ node scripts/verify-css.mjs         # CSS rule balance, button/input/select styl
 node scripts/verify-hooks.mjs       # no hook invoked after an early return inside a component
 node scripts/verify-branch-name.mjs # AI branch-name cleanup, prefix correction, rejection rules
 node scripts/verify-status-parser.mjs # porcelain=v2 parsing: rename, untracked, ahead/behind, conflicts
+node scripts/verify-worktree-update.mjs # fast-forward proof: update-ref moves the branch, a worktree merge does not
+node scripts/verify-notice.mjs      # click the update glyph, assert the notice renders
+node scripts/verify-workspace-gate.mjs # workspace trust fence: DSH 0.3 path shape and DSH 0.4 environment shape
 ```
 
-All six scripts report their result through the exit code.
+Every script reports its result through the exit code.
